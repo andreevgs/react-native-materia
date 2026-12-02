@@ -20,11 +20,9 @@ export const getBottomSheetShadowStyle = (
   tokens: Tokens,
   colors: MateriaScheme,
 ) => ({
-  elevation: tokens.elevation.level1.elevation,
-  shadowOffset: tokens.elevation.level1.shadowOffset,
+  ...tokens.elevation.level1,
+  shadowOffset: { width: 0, height: -1 },
   shadowColor: colors.shadow,
-  shadowOpacity: 0.15,
-  shadowRadius: 3,
 });
 
 export const getScrimContainerStyle = (colors: MateriaScheme) => ({
