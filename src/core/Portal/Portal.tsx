@@ -1,7 +1,7 @@
-import { useContext, useEffect, useId, useRef } from "react";
+import { ReactNode, useContext, useEffect, useId, useRef } from "react";
 import { PortalContext } from "./PortalContext";
-import { PortalProps } from "./types";
 import { DEFAULT_PORTAL_HOST_NAME } from "./const";
+import type { PortalProps } from "./types";
 
 export const Portal = ({
   name,
@@ -12,28 +12,35 @@ export const Portal = ({
   const reactId = useId();
   const portalName = name ?? reactId;
 
-  const isMounted = useRef(false);
+  const childrenRef = useRef<ReactNode>(children);
+  childrenRef.current = children;
+
+  const isMountedRef = useRef(false);
+  const syncedChildrenRef = useRef<ReactNode>(null);
 
   if (!context) {
     throw new Error("Portal must be used within a PortalProvider");
   }
 
   useEffect(() => {
-    context.addPortal(hostName, portalName, children);
-    isMounted.current = true;
+    const currentChildren = childrenRef.current;
+    context.addPortal(hostName, portalName, currentChildren);
+    syncedChildrenRef.current = currentChildren;
+    isMountedRef.current = true;
 
     return () => {
       context.removePortal(hostName, portalName);
-      isMounted.current = false;
+      isMountedRef.current = false;
+      syncedChildrenRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [context, hostName, portalName]);
 
   useEffect(() => {
-    if (isMounted.current) {
+    if (isMountedRef.current && syncedChildrenRef.current !== children) {
+      syncedChildrenRef.current = children;
       context.updatePortal(hostName, portalName, children);
     }
-  }, [children, hostName, portalName, context]);
+  }, [children, context, hostName, portalName]);
 
   return null;
 };

@@ -1,8 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { PortalContext } from "./PortalContext";
-import { PORTAL_ACTIONS, PortalHostProps, type PortalType } from "./types";
-import { DEFAULT_PORTAL_HOST_NAME, DEFAULT_PORTAL_Z_INDEX_STEP } from "./const";
+import { DEFAULT_PORTAL_HOST_NAME } from "./const";
+import type { PortalHostProps, PortalType } from "./types";
 
 export const PortalHost = ({
   name = DEFAULT_PORTAL_HOST_NAME,
@@ -15,30 +15,16 @@ export const PortalHost = ({
   }
 
   useEffect(() => {
-    context.registerHost(name);
-
-    const unsubscribe = context.on(name, (event) => {
-      setPortals((prev) => {
-        switch (event.action) {
-          case PORTAL_ACTIONS.MOUNT:
-            return [...prev, event.portal];
-          case PORTAL_ACTIONS.UPDATE:
-            return prev.map((item) =>
-              item.name === event.portal.name ? event.portal : item,
-            );
-          case PORTAL_ACTIONS.UNMOUNT:
-            return prev.filter((item) => item.name !== event.portal.name);
-          default:
-            return prev;
-        }
-      });
+    return context.subscribe(name, (nextPortals) => {
+      setPortals((prev) =>
+        prev.length === 0 && nextPortals.length === 0 ? prev : nextPortals,
+      );
     });
-
-    return () => {
-      unsubscribe();
-      context.deregisterHost(name);
-    };
   }, [context, name]);
+
+  if (portals.length === 0) {
+    return null;
+  }
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
@@ -49,8 +35,7 @@ export const PortalHost = ({
           style={[
             StyleSheet.absoluteFill,
             {
-              zIndex:
-                index * (context.zIndexStep ?? DEFAULT_PORTAL_Z_INDEX_STEP),
+              zIndex: index * context.zIndexStep,
             },
           ]}
         >

@@ -1,78 +1,90 @@
 import React, { useCallback, useMemo, useRef } from "react";
 import { PortalContext } from "./PortalContext";
-import { PORTAL_ACTIONS, type PortalEvent } from "./types";
+import { DEFAULT_PORTAL_Z_INDEX_STEP } from "./const";
+import type {
+  PortalHostListener,
+  PortalProviderProps,
+  PortalType,
+} from "./types";
 
 export const PortalProvider = ({
   children,
-  zIndexStep = 100,
-}: {
-  children: React.ReactNode;
-  zIndexStep?: number;
-}) => {
-  const hosts = useRef<Set<string>>(new Set());
-  const listeners = useRef<Record<string, Array<(event: PortalEvent) => void>>>(
-    {},
-  );
+  zIndexStep = DEFAULT_PORTAL_Z_INDEX_STEP,
+}: PortalProviderProps) => {
+  const portalsByHost = useRef<Record<string, PortalType[]>>({});
+  const listeners = useRef<Record<string, PortalHostListener[]>>({});
 
-  const registerHost = useCallback((hostName: string) => {
-    hosts.current.add(hostName);
+  const notifyHost = useCallback((hostName: string) => {
+    const hostListeners = listeners.current[hostName];
+    if (!hostListeners) return;
+
+    const currentPortals = portalsByHost.current[hostName] ?? [];
+    hostListeners.forEach((listener) => listener(currentPortals));
   }, []);
-
-  const deregisterHost = useCallback((hostName: string) => {
-    hosts.current.delete(hostName);
-    delete listeners.current[hostName];
-  }, []);
-
-  const notifyListeners = useCallback(
-    (hostName: string, event: PortalEvent) => {
-      if (listeners.current[hostName]) {
-        listeners.current[hostName].forEach((callback) => callback(event));
-      }
-    },
-    [],
-  );
 
   const addPortal = useCallback(
     (hostName: string, name: string, node: React.ReactNode) => {
-      notifyListeners(hostName, {
-        action: PORTAL_ACTIONS.MOUNT,
-        portal: { name, node },
-      });
+      const existing = portalsByHost.current[hostName] ?? [];
+      const exists = existing.some((item) => item.name === name);
+
+      portalsByHost.current[hostName] = exists
+        ? existing.map((item) => (item.name === name ? { name, node } : item))
+        : [...existing, { name, node }];
+
+      notifyHost(hostName);
     },
-    [notifyListeners],
+    [notifyHost],
   );
 
   const updatePortal = useCallback(
     (hostName: string, name: string, node: React.ReactNode) => {
-      notifyListeners(hostName, {
-        action: PORTAL_ACTIONS.UPDATE,
-        portal: { name, node },
-      });
+      const existing = portalsByHost.current[hostName];
+      if (!existing) return;
+
+      portalsByHost.current[hostName] = existing.map((item) =>
+        item.name === name ? { name, node } : item,
+      );
+
+      notifyHost(hostName);
     },
-    [notifyListeners],
+    [notifyHost],
   );
 
   const removePortal = useCallback(
     (hostName: string, name: string) => {
-      notifyListeners(hostName, {
-        action: PORTAL_ACTIONS.UNMOUNT,
-        portal: { name, node: null },
-      });
+      const existing = portalsByHost.current[hostName];
+      if (!existing) return;
+
+      const next = existing.filter((item) => item.name !== name);
+      if (next.length === 0) {
+        delete portalsByHost.current[hostName];
+      } else {
+        portalsByHost.current[hostName] = next;
+      }
+
+      notifyHost(hostName);
     },
-    [notifyListeners],
+    [notifyHost],
   );
 
-  const on = useCallback(
-    (hostName: string, callback: (event: PortalEvent) => void) => {
+  const subscribe = useCallback(
+    (hostName: string, listener: PortalHostListener) => {
       if (!listeners.current[hostName]) {
         listeners.current[hostName] = [];
       }
-      listeners.current[hostName].push(callback);
+      listeners.current[hostName].push(listener);
+      listener(portalsByHost.current[hostName] ?? []);
 
       return () => {
-        listeners.current[hostName] = listeners.current[hostName].filter(
-          (cb) => cb !== callback,
-        );
+        const hostListeners = listeners.current[hostName];
+        if (!hostListeners) return;
+
+        const next = hostListeners.filter((cb) => cb !== listener);
+        if (next.length === 0) {
+          delete listeners.current[hostName];
+        } else {
+          listeners.current[hostName] = next;
+        }
       };
     },
     [],
@@ -80,15 +92,13 @@ export const PortalProvider = ({
 
   const contextValue = useMemo(
     () => ({
-      registerHost,
-      deregisterHost,
       addPortal,
       updatePortal,
       removePortal,
-      on,
+      subscribe,
       zIndexStep,
     }),
-    [registerHost, deregisterHost, addPortal, updatePortal, removePortal, on, zIndexStep],
+    [addPortal, updatePortal, removePortal, subscribe, zIndexStep],
   );
 
   return (
