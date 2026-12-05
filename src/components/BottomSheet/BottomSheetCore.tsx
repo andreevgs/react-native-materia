@@ -1,207 +1,141 @@
-import React, {
-  useMemo,
-  useCallback,
-  useState,
-  forwardRef,
-  useImperativeHandle,
-} from "react";
-import {
-  View,
-  StyleSheet,
-  useWindowDimensions,
-  LayoutChangeEvent,
-} from "react-native";
-import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-  runOnJS,
-} from "react-native-reanimated";
+import React, { useMemo } from "react";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { GestureDetector } from "react-native-gesture-handler";
+import Animated from "react-native-reanimated";
 import { EdgeInsets, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useMateriaColors, useMateriaTokens } from "../../core";
-import { BottomSheetCoreProps } from "./types";
-import {
-  getBottomSheetShadowStyle,
-  getBottomSheetContainerStyle,
-  getBottomSheetDragHandleStyle,
-} from "./utils";
 import { Tokens } from "../../core/theme/types";
+import { BottomSheetDragHandle } from "./BottomSheetDragHandle";
 import {
-  BOTTOM_SHEET_MAX_WIDTH,
+  BOTTOM_SHEET_DRAG_HANDLE_DEFAULT_ACCESSIBILITY_LABEL,
   BOTTOM_SHEET_LARGE_SCREEN_MARGIN,
-  BOTTOM_SHEET_SPRING_CONFIG,
-  BOTTOM_SHEET_OVERSCROLL_SKIRT_HEIGHT,
+  BOTTOM_SHEET_MAX_WIDTH,
+  BOTTOM_SHEET_OVERSCROLL_SPACER_HEIGHT,
+  BOTTOM_SHEET_TOP_MARGIN,
 } from "./const";
+import { BottomSheetCoreProps } from "./types";
+import { useBottomSheetMotion } from "./useBottomSheetMotion";
+import {
+  getBottomSheetContainerStyle,
+  getBottomSheetShadowStyle,
+} from "./utils";
 
-export interface BottomSheetCoreRef {
-  dismiss: () => void;
-  open: () => void;
-}
-
-export const BottomSheetCore = forwardRef<
-  BottomSheetCoreRef,
-  BottomSheetCoreProps
->(({ children, style, onDismiss, onDismissStart, zIndex }, ref) => {
+export const BottomSheetCore = ({
+  children,
+  visible = true,
+  style,
+  onDismiss,
+  onHidden,
+  showDragHandle = true,
+  dragHandleAccessibilityLabel = BOTTOM_SHEET_DRAG_HANDLE_DEFAULT_ACCESSIBILITY_LABEL,
+  zIndex,
+  modal = false,
+}: BottomSheetCoreProps) => {
   const colors = useMateriaColors();
   const tokens = useMateriaTokens();
   const insets = useSafeAreaInsets();
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
 
   const isLargeScreen = windowWidth > BOTTOM_SHEET_MAX_WIDTH;
-  const [sheetHeight, setSheetHeight] = useState(0);
+  const topMargin = Math.max(
+    insets.top,
+    isLargeScreen ? BOTTOM_SHEET_LARGE_SCREEN_MARGIN : BOTTOM_SHEET_TOP_MARGIN,
+  );
+  const maxHeight = Math.max(0, windowHeight - topMargin);
+  const canDismiss = Boolean(onDismiss);
 
-  const translateY = useSharedValue(windowHeight);
-  const dragOffset = useSharedValue(0);
+  const { handleLayout, panGesture, animatedStyle } = useBottomSheetMotion({
+    visible,
+    windowHeight,
+    canDismiss,
+    onDismiss,
+    onHidden,
+  });
 
-  const bottomSheetContainerStyle = useMemo(
+  const containerColorStyle = useMemo(
     () => getBottomSheetContainerStyle(colors),
     [colors],
   );
-  const bottomSheetDragHandleStyle = useMemo(
-    () => getBottomSheetDragHandleStyle(colors),
-    [colors],
-  );
-
   const shadowStyle = useMemo(
     () => getBottomSheetShadowStyle(tokens, colors),
     [tokens, colors],
   );
-
   const styles = useMemo(
-    () => createStyles(tokens, insets, isLargeScreen, zIndex),
-    [tokens, insets, isLargeScreen, zIndex],
+    () =>
+      createStyles(tokens, insets, isLargeScreen, modal, maxHeight, zIndex),
+    [tokens, insets, isLargeScreen, modal, maxHeight, zIndex],
   );
-
-  const handleLayout = useCallback(
-    (event: LayoutChangeEvent) => {
-      const { height } = event.nativeEvent.layout;
-      const actualHeight = height - BOTTOM_SHEET_OVERSCROLL_SKIRT_HEIGHT;
-      if (sheetHeight === 0 && actualHeight > 0) {
-        setSheetHeight(actualHeight);
-        translateY.value = withSpring(0, BOTTOM_SHEET_SPRING_CONFIG);
-      }
-    },
-    [sheetHeight, translateY],
-  );
-
-  const handleDismiss = useCallback(() => {
-    if (onDismiss) onDismiss();
-  }, [onDismiss]);
-
-  useImperativeHandle(ref, () => ({
-    dismiss: () => {
-      translateY.value = withSpring(
-        sheetHeight > 0 ? sheetHeight : windowHeight,
-        BOTTOM_SHEET_SPRING_CONFIG,
-        (finished) => {
-          if (finished) runOnJS(handleDismiss)();
-        },
-      );
-    },
-    open: () => {
-      translateY.value = withSpring(0, BOTTOM_SHEET_SPRING_CONFIG);
-    },
-  }));
-
-  const panGesture = Gesture.Pan()
-    .onStart(() => {
-      dragOffset.value = translateY.value;
-    })
-    .onUpdate((event) => {
-      const newY = event.translationY + dragOffset.value;
-      if (newY < 0) {
-        translateY.value = newY * 0.15;
-      } else {
-        translateY.value = newY;
-      }
-    })
-    .onEnd((event) => {
-      if (event.velocityY > 1000 || translateY.value > sheetHeight * 0.4) {
-        if (onDismissStart) runOnJS(onDismissStart)();
-        translateY.value = withSpring(
-          sheetHeight,
-          { ...BOTTOM_SHEET_SPRING_CONFIG, velocity: event.velocityY },
-          (finished) => {
-            if (finished) runOnJS(handleDismiss)();
-          },
-        );
-      } else {
-        translateY.value = withSpring(0, {
-          ...BOTTOM_SHEET_SPRING_CONFIG,
-          velocity: event.velocityY,
-        });
-      }
-    });
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: translateY.value }],
-  }));
 
   return (
     <View style={styles.wrapper} pointerEvents="box-none">
       <GestureDetector gesture={panGesture}>
-        <Animated.View
-          onLayout={handleLayout}
-          role="dialog"
-          accessibilityViewIsModal={true}
-          importantForAccessibility="yes"
-          style={[
-            styles.container,
-            shadowStyle,
-            bottomSheetContainerStyle,
-            animatedStyle,
-            style,
-          ]}
-        >
-          <View style={styles.dragHandleContainer}>
-            <View style={[styles.dragHandle, bottomSheetDragHandleStyle]} />
-          </View>
+        <Animated.View style={[styles.animatedContainer, animatedStyle]}>
+          <View
+            style={[styles.surface, shadowStyle, containerColorStyle, style]}
+          >
+            <View
+              onLayout={handleLayout}
+              role={modal ? "dialog" : undefined}
+              accessibilityViewIsModal={modal}
+              importantForAccessibility="yes"
+              style={styles.sheet}
+            >
+              {showDragHandle && (
+                <BottomSheetDragHandle
+                  onPress={onDismiss}
+                  accessibilityLabel={dragHandleAccessibilityLabel}
+                />
+              )}
 
-          <View style={styles.content}>{children}</View>
+              <View style={styles.content}>{children}</View>
+            </View>
+
+            <View pointerEvents="none" style={styles.overscrollSpacer} />
+          </View>
         </Animated.View>
       </GestureDetector>
     </View>
   );
-});
+};
 
 const createStyles = (
   tokens: Tokens,
   insets: EdgeInsets,
   isLargeScreen: boolean,
+  modal: boolean,
+  maxHeight: number,
   zIndex?: number,
 ) =>
   StyleSheet.create({
     wrapper: {
-      flex: 1,
-      justifyContent: "flex-end",
-      alignItems: "center",
       width: "100%",
+      alignItems: "center",
+      paddingHorizontal: isLargeScreen ? BOTTOM_SHEET_LARGE_SCREEN_MARGIN : 0,
       zIndex,
+      ...(modal ? { flex: 1, justifyContent: "flex-end" } : {}),
     },
-    container: {
+    animatedContainer: {
+      width: "100%",
+      maxWidth: BOTTOM_SHEET_MAX_WIDTH,
+      marginBottom: -BOTTOM_SHEET_OVERSCROLL_SPACER_HEIGHT,
+    },
+    surface: {
       width: "100%",
       borderBottomLeftRadius: 0,
       borderBottomRightRadius: 0,
-      maxWidth: BOTTOM_SHEET_MAX_WIDTH,
       borderTopLeftRadius: tokens.shape.extraLarge,
       borderTopRightRadius: tokens.shape.extraLarge,
-      paddingBottom: BOTTOM_SHEET_OVERSCROLL_SKIRT_HEIGHT,
-      marginBottom: -BOTTOM_SHEET_OVERSCROLL_SKIRT_HEIGHT,
-      marginHorizontal: isLargeScreen ? BOTTOM_SHEET_LARGE_SCREEN_MARGIN : 0,
     },
-    dragHandleContainer: {
+    sheet: {
       width: "100%",
-      alignItems: "center",
-      paddingVertical: 22,
-    },
-    dragHandle: {
-      width: 32,
-      height: 4,
-      borderRadius: 2,
+      maxHeight,
     },
     content: {
+      flexShrink: 1,
       paddingBottom: insets.bottom,
+    },
+    overscrollSpacer: {
+      height: BOTTOM_SHEET_OVERSCROLL_SPACER_HEIGHT,
     },
   });

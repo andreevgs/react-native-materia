@@ -1,106 +1,50 @@
 import type { ReactNode } from "react";
 
-/**
- * Actions performed on a portal instance.
- */
-export enum PORTAL_ACTIONS {
-  MOUNT = "MOUNT",
-  UPDATE = "UPDATE",
-  UNMOUNT = "UNMOUNT",
-}
-
-export type PortalAction = PORTAL_ACTIONS;
-
-/**
- * Representation of an individual portal item.
- */
+/** Representation of an individual portal item. */
 export interface PortalType {
-  /**
-   * Unique name identifier of the portal.
-   */
+  /** Unique name identifier of the portal. */
   name: string;
-
-  /**
-   * React node content to be rendered inside the portal host.
-   */
+  /** React node content rendered inside the portal host. */
   node: ReactNode;
 }
 
-/**
- * Event payload emitted when a portal is mounted, updated, or unmounted.
- */
-export interface PortalEvent {
-  /**
-   * Action type associated with the portal lifecycle event.
-   */
-  action: PortalAction;
+/** Listener callback invoked with the active portals for a specific host. */
+export type PortalHostListener = (portals: PortalType[]) => void;
 
-  /**
-   * Portal object payload.
-   */
-  portal: PortalType;
+/** Context state and methods for managing portal mounts and host subscriptions. */
+export interface PortalContextType {
+  /** Mounts or replaces a portal node in a specific host. */
+  addPortal: (hostName: string, name: string, node: ReactNode) => void;
+  /** Updates an existing portal node's content. */
+  updatePortal: (hostName: string, name: string, node: ReactNode) => void;
+  /** Removes a portal node from a specific host. */
+  removePortal: (hostName: string, name: string) => void;
+  /** Subscribes to portal list updates for a specific host and syncs existing portals. */
+  subscribe: (hostName: string, listener: PortalHostListener) => () => void;
+  /** Increment step value used to compute dynamic zIndex stacking across host layers. */
+  zIndexStep: number;
 }
 
-/**
- * Context state and methods for managing portal registrations, mounts, and lifecycle events.
- */
-export interface PortalContextType {
-  /**
-   * Registers a new PortalHost by its unique name.
-   */
-  registerHost: (hostName: string) => void;
-
-  /**
-   * Deregisters an existing PortalHost by name.
-   */
-  deregisterHost: (hostName: string) => void;
-
-  /**
-   * Mounts a portal node into a specific host.
-   */
-  addPortal: (hostName: string, name: string, node: ReactNode) => void;
-
-  /**
-   * Updates an existing portal node's content.
-   */
-  updatePortal: (hostName: string, name: string, node: ReactNode) => void;
-
-  /**
-   * Removes a portal node from a specific host.
-   */
-  removePortal: (hostName: string, name: string) => void;
-
-  /**
-   * Subscribes to portal lifecycle events for a specific host. Returns an unsubscribe function.
-   */
-  on: (hostName: string, callback: (event: PortalEvent) => void) => () => void;
-
-  /**
-   * Increment step value used to compute dynamic zIndex stacking across host layers.
-   */
+/** Props for the PortalProvider component. */
+export interface PortalProviderProps {
+  /** Child component tree provided with portal management context. */
+  children: ReactNode;
+  /** Increment step used to calculate zIndex stacking across layers. Defaults to `100`. */
   zIndexStep?: number;
 }
 
+/** Props for the PortalHost component. */
 export interface PortalHostProps {
-  /**
-   * Optional unique name for the portal host. If not provided, defaults to "root".
-   */
+  /** Optional unique name for the portal host. Defaults to `"root"`. */
   name?: string;
 }
 
+/** Props for the Portal component. */
 export interface PortalProps {
-  /**
-   * Unique name identifier of the portal. If not provided, a unique identifier will be generated automatically.
-   */
+  /** Unique name identifier of the portal. Generated automatically via `useId` when omitted. */
   name?: string;
-
-  /**
-   * Name of the portal host where the portal should be rendered. If not provided, defaults to "root".
-   */
+  /** Name of the target portal host. Defaults to `"root"`. */
   hostName?: string;
-
-  /**
-   * The content to be rendered inside the portal.
-   */
-  children: React.ReactNode;
+  /** Content rendered inside the target portal host. */
+  children: ReactNode;
 }
