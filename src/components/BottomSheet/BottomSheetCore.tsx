@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useMemo } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
@@ -11,7 +11,7 @@ import {
   BOTTOM_SHEET_DRAG_HANDLE_DEFAULT_ACCESSIBILITY_LABEL,
   BOTTOM_SHEET_LARGE_SCREEN_MARGIN,
   BOTTOM_SHEET_MAX_WIDTH,
-  BOTTOM_SHEET_OVERSCROLL_SKIRT_HEIGHT,
+  BOTTOM_SHEET_OVERSCROLL_SPACER_HEIGHT,
   BOTTOM_SHEET_TOP_MARGIN,
 } from "./const";
 import { BottomSheetCoreProps } from "./types";
@@ -26,12 +26,11 @@ export const BottomSheetCore = ({
   visible = true,
   style,
   onDismiss,
-  onDismissStart,
-  onDragHandlePress,
+  onHidden,
   showDragHandle = true,
   dragHandleAccessibilityLabel = BOTTOM_SHEET_DRAG_HANDLE_DEFAULT_ACCESSIBILITY_LABEL,
   zIndex,
-  isModal = false,
+  modal = false,
 }: BottomSheetCoreProps) => {
   const colors = useMateriaColors();
   const tokens = useMateriaTokens();
@@ -44,16 +43,15 @@ export const BottomSheetCore = ({
     isLargeScreen ? BOTTOM_SHEET_LARGE_SCREEN_MARGIN : BOTTOM_SHEET_TOP_MARGIN,
   );
   const maxHeight = Math.max(0, windowHeight - topMargin);
-  const canDismiss = Boolean(onDismiss || onDragHandlePress);
+  const canDismiss = Boolean(onDismiss);
 
-  const { dismiss, handleLayout, panGesture, animatedStyle } =
-    useBottomSheetMotion({
-      visible,
-      windowHeight,
-      canDismiss,
-      onDismiss,
-      onDismissStart,
-    });
+  const { handleLayout, panGesture, animatedStyle } = useBottomSheetMotion({
+    visible,
+    windowHeight,
+    canDismiss,
+    onDismiss,
+    onHidden,
+  });
 
   const containerColorStyle = useMemo(
     () => getBottomSheetContainerStyle(colors),
@@ -65,43 +63,36 @@ export const BottomSheetCore = ({
   );
   const styles = useMemo(
     () =>
-      createStyles(tokens, insets, isLargeScreen, isModal, maxHeight, zIndex),
-    [tokens, insets, isLargeScreen, isModal, maxHeight, zIndex],
+      createStyles(tokens, insets, isLargeScreen, modal, maxHeight, zIndex),
+    [tokens, insets, isLargeScreen, modal, maxHeight, zIndex],
   );
-
-  const handleDragHandlePress = useCallback(() => {
-    if (onDragHandlePress) {
-      onDragHandlePress();
-    } else if (onDismiss) {
-      dismiss();
-    }
-  }, [onDragHandlePress, onDismiss, dismiss]);
 
   return (
     <View style={styles.wrapper} pointerEvents="box-none">
       <GestureDetector gesture={panGesture}>
         <Animated.View style={[styles.animatedContainer, animatedStyle]}>
           <View
-            onLayout={handleLayout}
-            role={isModal ? "dialog" : undefined}
-            accessibilityViewIsModal={isModal}
-            importantForAccessibility="yes"
-            style={[styles.container, shadowStyle, containerColorStyle, style]}
+            style={[styles.surface, shadowStyle, containerColorStyle, style]}
           >
-            {showDragHandle && (
-              <BottomSheetDragHandle
-                onPress={canDismiss ? handleDragHandlePress : undefined}
-                accessibilityLabel={dragHandleAccessibilityLabel}
-              />
-            )}
+            <View
+              onLayout={handleLayout}
+              role={modal ? "dialog" : undefined}
+              accessibilityViewIsModal={modal}
+              importantForAccessibility="yes"
+              style={styles.sheet}
+            >
+              {showDragHandle && (
+                <BottomSheetDragHandle
+                  onPress={onDismiss}
+                  accessibilityLabel={dragHandleAccessibilityLabel}
+                />
+              )}
 
-            <View style={styles.content}>{children}</View>
+              <View style={styles.content}>{children}</View>
+            </View>
+
+            <View pointerEvents="none" style={styles.overscrollSpacer} />
           </View>
-
-          <View
-            pointerEvents="none"
-            style={[styles.overscrollSkirt, containerColorStyle]}
-          />
         </Animated.View>
       </GestureDetector>
     </View>
@@ -112,7 +103,7 @@ const createStyles = (
   tokens: Tokens,
   insets: EdgeInsets,
   isLargeScreen: boolean,
-  isModal: boolean,
+  modal: boolean,
   maxHeight: number,
   zIndex?: number,
 ) =>
@@ -122,27 +113,29 @@ const createStyles = (
       alignItems: "center",
       paddingHorizontal: isLargeScreen ? BOTTOM_SHEET_LARGE_SCREEN_MARGIN : 0,
       zIndex,
-      ...(isModal ? { flex: 1, justifyContent: "flex-end" } : {}),
+      ...(modal ? { flex: 1, justifyContent: "flex-end" } : {}),
     },
     animatedContainer: {
       width: "100%",
       maxWidth: BOTTOM_SHEET_MAX_WIDTH,
+      marginBottom: -BOTTOM_SHEET_OVERSCROLL_SPACER_HEIGHT,
     },
-    container: {
+    surface: {
       width: "100%",
-      maxHeight,
       borderBottomLeftRadius: 0,
       borderBottomRightRadius: 0,
       borderTopLeftRadius: tokens.shape.extraLarge,
       borderTopRightRadius: tokens.shape.extraLarge,
     },
+    sheet: {
+      width: "100%",
+      maxHeight,
+    },
     content: {
       flexShrink: 1,
       paddingBottom: insets.bottom,
     },
-    overscrollSkirt: {
-      width: "100%",
-      height: BOTTOM_SHEET_OVERSCROLL_SKIRT_HEIGHT,
-      marginBottom: -BOTTOM_SHEET_OVERSCROLL_SKIRT_HEIGHT,
+    overscrollSpacer: {
+      height: BOTTOM_SHEET_OVERSCROLL_SPACER_HEIGHT,
     },
   });

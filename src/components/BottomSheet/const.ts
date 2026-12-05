@@ -15,8 +15,8 @@ export const BOTTOM_SHEET_LARGE_SCREEN_MARGIN = 56;
 /** Minimum top margin from the viewport edge on compact screens (72dp). */
 export const BOTTOM_SHEET_TOP_MARGIN = 72;
 
-/** Height of the bottom overscroll skirt preventing gaps during upward spring bounce (1000dp). */
-export const BOTTOM_SHEET_OVERSCROLL_SKIRT_HEIGHT = 1000;
+/** Height of the bottom overscroll spacer preventing gaps during upward spring bounce (300dp). */
+export const BOTTOM_SHEET_OVERSCROLL_SPACER_HEIGHT = 300;
 
 // --- Drag Handle Specs ---
 
@@ -50,10 +50,7 @@ export const BOTTOM_SHEET_SPRING_CONFIG = {
   restSpeedThreshold: 5,
 };
 
-// --- Portal & Accessibility Defaults ---
-
-/** Default portal host name used by ModalBottomSheet. */
-export const BOTTOM_SHEET_DEFAULT_PORTAL_NAME = "root";
+// --- Accessibility Defaults ---
 
 /** Default accessibility label for the modal scrim button. */
 export const BOTTOM_SHEET_SCRIM_DEFAULT_ACCESSIBILITY_LABEL =

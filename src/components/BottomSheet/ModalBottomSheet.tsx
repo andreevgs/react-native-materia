@@ -15,7 +15,6 @@ import Animated, {
 import { Portal, useMateriaColors, useMateriaTokens } from "../../core";
 import { BottomSheetCore } from "./BottomSheetCore";
 import {
-  BOTTOM_SHEET_DEFAULT_PORTAL_NAME,
   BOTTOM_SHEET_SCRIM_DEFAULT_ACCESSIBILITY_LABEL,
   webScrimStyle,
 } from "./const";
@@ -24,7 +23,7 @@ import { getScrimContainerStyle } from "./utils";
 
 export const ModalBottomSheet = ({
   visible,
-  hostName = BOTTOM_SHEET_DEFAULT_PORTAL_NAME,
+  hostName,
   onDismiss,
   scrimAccessibilityLabel = BOTTOM_SHEET_SCRIM_DEFAULT_ACCESSIBILITY_LABEL,
   ...props
@@ -34,11 +33,8 @@ export const ModalBottomSheet = ({
     setMounted(true);
   }
 
-  const visibleRef = useRef(visible);
-  visibleRef.current = visible;
   const onDismissRef = useRef(onDismiss);
   onDismissRef.current = onDismiss;
-  const isDismissingFromGestureRef = useRef(false);
 
   const colors = useMateriaColors();
   const tokens = useMateriaTokens();
@@ -52,35 +48,25 @@ export const ModalBottomSheet = ({
     opacity: scrimOpacity.value,
   }));
 
-  const animateScrim = useCallback(
-    (toValue: number) => {
-      scrimOpacity.value = withTiming(toValue, {
-        duration: tokens.duration.medium1,
-      });
-    },
-    [scrimOpacity, tokens.duration.medium1],
-  );
+  useEffect(() => {
+    if (!mounted) return;
+
+    scrimOpacity.value = withTiming(visible ? 1 : 0, {
+      duration: tokens.duration.medium1,
+    });
+  }, [visible, mounted, scrimOpacity, tokens.duration.medium1]);
 
   useEffect(() => {
-    if (visible) {
-      isDismissingFromGestureRef.current = false;
-      animateScrim(1);
-    } else if (mounted && !isDismissingFromGestureRef.current) {
-      animateScrim(0);
-    }
-  }, [visible, mounted, animateScrim]);
+    if (!visible || !onDismiss) return;
 
-  const handleRequestDismiss = useCallback(() => {
-    onDismissRef.current?.();
-  }, []);
-
-  useEffect(() => {
-    if (!visible) return;
+    const triggerDismiss = () => {
+      onDismissRef.current?.();
+    };
 
     if (Platform.OS === "web") {
       const webGlobal = globalThis as typeof globalThis & WebKeyboardGlobal;
       const handleKeyDown = (event: WebKeyEvent) => {
-        if (event.key === "Escape") handleRequestDismiss();
+        if (event.key === "Escape") triggerDismiss();
       };
 
       webGlobal.addEventListener?.("keydown", handleKeyDown);
@@ -90,25 +76,16 @@ export const ModalBottomSheet = ({
     const backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
       () => {
-        handleRequestDismiss();
+        triggerDismiss();
         return true;
       },
     );
 
     return () => backHandler.remove();
-  }, [visible, handleRequestDismiss]);
+  }, [visible, onDismiss]);
 
-  const handleDismissStart = useCallback(() => {
-    isDismissingFromGestureRef.current = true;
-    animateScrim(0);
-    onDismissRef.current?.();
-  }, [animateScrim]);
-
-  const handleSheetClosed = useCallback(() => {
-    isDismissingFromGestureRef.current = false;
-    if (!visibleRef.current) {
-      setMounted(false);
-    }
+  const handleHidden = useCallback(() => {
+    setMounted(false);
   }, []);
 
   if (!mounted) return null;
@@ -125,19 +102,19 @@ export const ModalBottomSheet = ({
       >
         <Pressable
           style={[styles.scrim, webScrimStyle]}
-          onPress={handleRequestDismiss}
-          accessibilityRole="button"
-          accessibilityLabel={scrimAccessibilityLabel}
+          onPress={onDismiss}
+          disabled={!onDismiss}
+          accessibilityRole={onDismiss ? "button" : undefined}
+          accessibilityLabel={onDismiss ? scrimAccessibilityLabel : undefined}
         />
       </Animated.View>
 
       <BottomSheetCore
         {...props}
         visible={visible}
-        isModal
-        onDismissStart={handleDismissStart}
-        onDismiss={handleSheetClosed}
-        onDragHandlePress={handleRequestDismiss}
+        modal
+        onDismiss={onDismiss}
+        onHidden={handleHidden}
         zIndex={2}
       />
     </Portal>

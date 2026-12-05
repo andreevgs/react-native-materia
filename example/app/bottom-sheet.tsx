@@ -26,7 +26,9 @@ const BottomSheetDemo = () => {
   return (
     <ScreenWrapper>
       <AppBar
-        leading={<IconButton icon="arrow-back-rounded" onPress={() => router.back()} />}
+        leading={
+          <IconButton icon="arrow-back-rounded" onPress={() => router.back()} />
+        }
         headline="Bottom Sheet"
       />
 
@@ -69,6 +71,7 @@ const BottomSheetDemo = () => {
 
       <ModalBottomSheet
         visible={modalVisible}
+        showDragHandle={true}
         onDismiss={() => setModalVisible(false)}
       >
         <View style={styles.sheetContent}>

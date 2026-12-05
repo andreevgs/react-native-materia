@@ -9,10 +9,10 @@ export interface UseBottomSheetMotionParams {
   windowHeight: number;
   /** Whether swipe-to-dismiss gestures are allowed. */
   canDismiss: boolean;
-  /** Callback invoked after the dismiss spring finishes. */
+  /** Callback invoked when a swipe gesture requests dismissal. */
   onDismiss?: () => void;
-  /** Callback invoked when a swipe gesture initiates dismissal. */
-  onDismissStart?: () => void;
+  /** Callback invoked after the exit animation finishes while hidden. */
+  onHidden?: () => void;
 }
 
 /** Props for the BottomSheetDragHandle sub-component. */
@@ -27,14 +27,12 @@ export interface BottomSheetDragHandleProps {
 export interface BottomSheetCoreProps {
   /** Content rendered inside the bottom sheet container. */
   children: ReactNode;
-  /** Internal visibility flag controlling open and close animations. Defaults to `true`. */
+  /** Whether the bottom sheet is currently visible. Defaults to `true`. */
   visible?: boolean;
-  /** Callback invoked when the bottom sheet is dismissed. */
+  /** Callback invoked when the user requests dismissal. */
   onDismiss?: () => void;
-  /** Internal callback invoked when a swipe gesture initiates dismissal. */
-  onDismissStart?: () => void;
-  /** Internal callback invoked when an interactive drag handle is pressed. */
-  onDragHandlePress?: () => void;
+  /** Internal callback invoked after the exit animation finishes while hidden. */
+  onHidden?: () => void;
   /** Whether the optional MD3 drag handle is displayed. Defaults to `true`. */
   showDragHandle?: boolean;
   /** Accessibility label for the interactive drag handle. Defaults to `"Close bottom sheet"`. */
@@ -44,13 +42,13 @@ export interface BottomSheetCoreProps {
   /** Z-order of the bottom sheet wrapper container. */
   zIndex?: number;
   /** Internal flag indicating modal dialog semantics and full-height bottom alignment. Defaults to `false`. */
-  isModal?: boolean;
+  modal?: boolean;
 }
 
 /** Public props for the standalone standard BottomSheet component. */
 export type BottomSheetProps = Omit<
   BottomSheetCoreProps,
-  "visible" | "isModal" | "onDismissStart" | "onDragHandlePress"
+  "modal" | "onHidden"
 >;
 
 /** Minimal web keyboard event shape for Escape key handling without DOM lib dependency. */
@@ -74,7 +72,8 @@ export interface WebKeyboardGlobal {
 }
 
 /** Public props for the ModalBottomSheet component rendered inside a Portal. */
-export interface ModalBottomSheetProps extends Omit<BottomSheetProps, "zIndex"> {
+export interface ModalBottomSheetProps
+  extends Omit<BottomSheetProps, "zIndex" | "visible"> {
   /** Whether the modal bottom sheet is currently visible. */
   visible: boolean;
   /** Optional target portal host name. Defaults to `"root"`. */

@@ -21,7 +21,7 @@ export const useBottomSheetMotion = ({
   windowHeight,
   canDismiss,
   onDismiss,
-  onDismissStart,
+  onHidden,
 }: UseBottomSheetMotionParams) => {
   const translateY = useSharedValue(windowHeight);
   const dragOffset = useSharedValue(0);
@@ -32,30 +32,28 @@ export const useBottomSheetMotion = ({
   visibleRef.current = visible;
   const onDismissRef = useRef(onDismiss);
   onDismissRef.current = onDismiss;
-  const onDismissStartRef = useRef(onDismissStart);
-  onDismissStartRef.current = onDismissStart;
+  const onHiddenRef = useRef(onHidden);
+  onHiddenRef.current = onHidden;
   const isDismissingFromGestureRef = useRef(false);
 
-  const notifyDismiss = useCallback(() => {
-    isDismissingFromGestureRef.current = false;
+  const handleGestureDismiss = useCallback(() => {
+    isDismissingFromGestureRef.current = true;
     onDismissRef.current?.();
   }, []);
 
-  const notifyDismissStart = useCallback(() => {
-    isDismissingFromGestureRef.current = true;
-    onDismissStartRef.current?.();
-  }, []);
+  const handleExitFinished = useCallback(
+    (finished: boolean) => {
+      isDismissingFromGestureRef.current = false;
+      if (!finished) return;
 
-  const dismiss = useCallback(() => {
-    const targetY = sheetHeight.value > 0 ? sheetHeight.value : windowHeight;
-    translateY.value = withSpring(
-      targetY,
-      BOTTOM_SHEET_SPRING_CONFIG,
-      (finished) => {
-        if (finished) runOnJS(notifyDismiss)();
-      },
-    );
-  }, [sheetHeight, windowHeight, translateY, notifyDismiss]);
+      if (visibleRef.current) {
+        translateY.value = withSpring(0, BOTTOM_SHEET_SPRING_CONFIG);
+      } else {
+        onHiddenRef.current?.();
+      }
+    },
+    [translateY],
+  );
 
   useEffect(() => {
     if (!hasLaidOutRef.current) return;
@@ -64,9 +62,16 @@ export const useBottomSheetMotion = ({
       isDismissingFromGestureRef.current = false;
       translateY.value = withSpring(0, BOTTOM_SHEET_SPRING_CONFIG);
     } else if (!isDismissingFromGestureRef.current) {
-      dismiss();
+      const targetY = sheetHeight.value > 0 ? sheetHeight.value : windowHeight;
+      translateY.value = withSpring(
+        targetY,
+        BOTTOM_SHEET_SPRING_CONFIG,
+        (finished) => {
+          runOnJS(handleExitFinished)(Boolean(finished));
+        },
+      );
     }
-  }, [visible, translateY, dismiss]);
+  }, [visible, windowHeight, sheetHeight, translateY, handleExitFinished]);
 
   const handleLayout = useCallback(
     (event: LayoutChangeEvent) => {
@@ -82,7 +87,7 @@ export const useBottomSheetMotion = ({
         if (visibleRef.current) {
           translateY.value = withSpring(0, BOTTOM_SHEET_SPRING_CONFIG);
         } else {
-          onDismissRef.current?.();
+          onHiddenRef.current?.();
         }
       }
     },
@@ -112,7 +117,7 @@ export const useBottomSheetMotion = ({
                 sheetHeight.value * BOTTOM_SHEET_DISMISS_THRESHOLD);
 
           if (shouldDismiss) {
-            runOnJS(notifyDismissStart)();
+            runOnJS(handleGestureDismiss)();
             translateY.value = withSpring(
               sheetHeight.value,
               {
@@ -120,7 +125,7 @@ export const useBottomSheetMotion = ({
                 velocity: event.velocityY,
               },
               (finished) => {
-                if (finished) runOnJS(notifyDismiss)();
+                runOnJS(handleExitFinished)(Boolean(finished));
               },
             );
           } else {
@@ -129,14 +134,16 @@ export const useBottomSheetMotion = ({
               velocity: event.velocityY,
             });
           }
-        }),
+        })
+        .enabled(visible),
     [
-      canDismiss,
+      visible,
       dragOffset,
       translateY,
+      canDismiss,
       sheetHeight,
-      notifyDismissStart,
-      notifyDismiss,
+      handleGestureDismiss,
+      handleExitFinished,
     ],
   );
 
@@ -145,7 +152,6 @@ export const useBottomSheetMotion = ({
   }));
 
   return {
-    dismiss,
     handleLayout,
     panGesture,
     animatedStyle,
