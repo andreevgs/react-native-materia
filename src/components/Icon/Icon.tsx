@@ -1,10 +1,9 @@
-import React from "react";
 import { View } from "react-native";
 import {
   useMateriaIconography,
   useMateriaColors,
   useMateriaTokens,
-} from "../../core/MateriaProvider";
+} from "../../core";
 import { IconProps } from "./types";
 import { getIconAccessibilityProps } from "./utils";
 
@@ -22,7 +21,6 @@ export const Icon = ({
 
   const iconColor = color ?? colors.onSurfaceVariant;
   const iconSize = size ?? tokens.iconSize["24dp"];
-  const iconSizeStyle = { width: iconSize, height: iconSize };
 
   const a11yProps = getIconAccessibilityProps(
     accessibilityLabel,
@@ -35,12 +33,12 @@ export const Icon = ({
     if (!Component) {
       if (__DEV__) {
         console.warn(
-          `[Materia] Icon "${String(Source)}" not found. Check your MateriaIconography.`,
+          `[Materia] Icon "${Source}" not found. Check your MateriaIconography.`,
         );
       }
       return (
         <View
-          style={[iconSizeStyle, { backgroundColor: "transparent" }, style]}
+          style={[{ width: iconSize, height: iconSize }, style]}
           {...a11yProps}
         />
       );
@@ -48,7 +46,7 @@ export const Icon = ({
 
     return (
       <Component
-        color={iconColor as string}
+        color={iconColor}
         size={iconSize}
         style={style}
         {...a11yProps}
@@ -58,12 +56,7 @@ export const Icon = ({
 
   if (Source) {
     return (
-      <Source
-        color={iconColor as string}
-        size={iconSize}
-        style={style}
-        {...a11yProps}
-      />
+      <Source color={iconColor} size={iconSize} style={style} {...a11yProps} />
     );
   }
 

@@ -4,7 +4,8 @@ export const getIconAccessibilityProps = (
   accessibilityLabel?: string,
   accessibilityProps?: AccessibilityProps,
 ) => {
-  const isAccessible = !!accessibilityLabel;
+  const label = accessibilityLabel ?? accessibilityProps?.["aria-label"];
+  const isAccessible = !!label;
 
   const {
     accessible: _accessible,
@@ -18,7 +19,7 @@ export const getIconAccessibilityProps = (
       "aria-hidden": !isAccessible,
       ...(isAccessible
         ? {
-            "aria-label": accessibilityLabel,
+            "aria-label": label,
             role: "img" as const,
           }
         : {}),
@@ -27,7 +28,7 @@ export const getIconAccessibilityProps = (
     default: {
       ...restA11yProps,
       accessible: isAccessible,
-      accessibilityLabel,
+      accessibilityLabel: label,
       accessibilityElementsHidden: !isAccessible,
       importantForAccessibility: isAccessible
         ? ("yes" as const)

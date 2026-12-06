@@ -138,7 +138,7 @@ A descriptive text label announced by screen readers. When provided, the icon be
 
 ## Inherited Props
 
-In addition to the component-specific props above, `IconProps` extends `AccessibilityProps`, providing full support for standard React Native accessibility attributes such as `accessibilityHint`, `accessibilityRole`, and `testID`.
+In addition to the component-specific props above, `IconProps` extends `AccessibilityProps`, providing full support for standard React Native accessibility attributes such as `accessibilityHint`, `accessibilityRole`, and `aria-label`.
 
 ## Types
 
