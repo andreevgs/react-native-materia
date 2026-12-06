@@ -116,7 +116,7 @@ Custom view styles applied to the outer container.
 
 ## Inherited Props
 
-In addition to the component-specific props above, `IconButtonProps` extends `Omit<PressableProps, "style">`, providing full support for standard React Native touch events and accessibility attributes such as `onPress`, `onLongPress`, `testID`, and `accessibilityLabel`.
+In addition to the component-specific props above, `IconButtonProps` extends `Omit<PressableProps, "style" | "children">`, providing full support for standard React Native touch events and accessibility attributes such as `onPress`, `onLongPress`, `testID`, and `accessibilityLabel`.
 
 ## Types
 
@@ -135,7 +135,7 @@ type IconButtonMode = "filled" | "tonal" | "outlined" | "standard";
 Interface defining all props accepted by the `IconButton` component.
 
 ```typescript
-interface IconButtonProps extends Omit<PressableProps, "style"> {
+interface IconButtonProps extends Omit<PressableProps, "style" | "children"> {
   icon: IconSource;
   mode?: IconButtonMode;
   loading?: boolean;
