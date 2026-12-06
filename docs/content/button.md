@@ -119,12 +119,6 @@ Defines the visual appearance and emphasis level of the button. Accepts `"filled
 
 Default value: `"filled"`
 
-### onPress
-
-`() => void`
-
-Callback function invoked when the user presses the button.
-
 ### disabled
 
 `boolean`
@@ -159,15 +153,9 @@ Custom view styles applied to the outer button container.
 
 Custom text styles applied to the inner button label.
 
-### elevationLevel
-
-`number`
-
-Custom elevation level applied when rendering `"elevated"` mode to adjust shadow depth.
-
 ## Inherited Props
 
-In addition to the component-specific props above, `ButtonProps` extends `Omit<PressableProps, "style">`, providing full support for standard React Native touch events and accessibility attributes such as `onLongPress`, `testID`, and `accessibilityLabel`.
+In addition to the component-specific props above, `ButtonProps` extends `Omit<PressableProps, "style">`, providing full support for standard React Native touch events and accessibility attributes such as `onPress`, `onLongPress`, `testID`, and `accessibilityLabel`.
 
 ## Types
 
@@ -189,13 +177,11 @@ Interface defining all props accepted by the `Button` component.
 interface ButtonProps extends Omit<PressableProps, "style"> {
   children: ReactNode;
   mode?: ButtonMode;
-  onPress?: () => void;
   disabled?: boolean;
   loading?: boolean;
   icon?: IconSource;
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
-  elevationLevel?: number;
 }
 ```
 
@@ -208,6 +194,5 @@ interface ButtonStyleConfig {
   backgroundColor: string;
   textColor: string;
   borderColor: string;
-  rippleColor: string;
 }
 ```

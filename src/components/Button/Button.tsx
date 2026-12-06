@@ -1,14 +1,14 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { View, StyleSheet, ActivityIndicator } from "react-native";
 
 import { useMateriaColors, useMateriaTokens } from "../../core/MateriaProvider";
 import { ButtonProps } from "./types";
 import { Icon } from "../Icon";
-import { TouchableRipple } from "../TouchableRipple/TouchableRipple";
+import { TouchableRipple } from "../TouchableRipple";
 import { MateriaText } from "../Text";
 
 import { getButtonColors, getButtonShadowStyle } from "./utils";
-import { Tokens } from "../../types";
+import { Tokens } from "../../core/theme/types";
 
 export const Button = ({
   children,
@@ -19,6 +19,8 @@ export const Button = ({
   icon,
   style,
   labelStyle,
+  accessibilityRole,
+  accessibilityState,
   ...props
 }: ButtonProps) => {
   const colors = useMateriaColors();
@@ -53,6 +55,8 @@ export const Button = ({
         onPress={onPress}
         disabled={disabled || loading}
         rippleColor={textColor}
+        accessibilityRole={accessibilityRole ?? "button"}
+        accessibilityState={{ busy: loading, ...accessibilityState }}
         style={styles.touchable}
         contentContainerStyle={styles.content}
         contentPointerEvents="none"

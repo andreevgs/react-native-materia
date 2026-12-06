@@ -27,7 +27,6 @@ export const getButtonColors = (
       backgroundColor: hasContainer ? disabledContainerColor : "transparent",
       textColor: disabledContentColor,
       borderColor: hasBorder ? disabledContainerColor : "transparent",
-      rippleColor: "transparent",
     };
   }
 
@@ -36,46 +35,26 @@ export const getButtonColors = (
       backgroundColor: colors.primary,
       textColor: colors.onPrimary,
       borderColor: "transparent",
-      rippleColor: Color(colors.onPrimary)
-        .alpha(tokens.stateOpacity.pressed)
-        .rgb()
-        .string(),
     },
     tonal: {
       backgroundColor: colors.secondaryContainer,
       textColor: colors.onSecondaryContainer,
       borderColor: "transparent",
-      rippleColor: Color(colors.onSecondaryContainer)
-        .alpha(tokens.stateOpacity.pressed)
-        .rgb()
-        .string(),
     },
     outlined: {
       backgroundColor: "transparent",
       textColor: colors.onSurfaceVariant,
       borderColor: colors.outlineVariant,
-      rippleColor: Color(colors.onSurfaceVariant)
-        .alpha(tokens.stateOpacity.pressed)
-        .rgb()
-        .string(),
     },
     elevated: {
       backgroundColor: colors.surfaceContainerLow,
       textColor: colors.primary,
       borderColor: "transparent",
-      rippleColor: Color(colors.primary)
-        .alpha(tokens.stateOpacity.pressed)
-        .rgb()
-        .string(),
     },
     text: {
       backgroundColor: "transparent",
       textColor: colors.primary,
       borderColor: "transparent",
-      rippleColor: Color(colors.primary)
-        .alpha(tokens.stateOpacity.pressed)
-        .rgb()
-        .string(),
     },
   };
 
