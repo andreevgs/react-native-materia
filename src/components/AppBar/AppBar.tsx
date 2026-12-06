@@ -1,16 +1,17 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { View, StyleSheet } from "react-native";
 import Animated, {
   useAnimatedStyle,
-  useDerivedValue,
+  useSharedValue,
   withTiming,
   Easing,
   interpolateColor,
 } from "react-native-reanimated";
-import { AppBarProps } from "./types";
-import { useMateriaColors, useMateriaTokens } from "../../core/MateriaProvider";
 import { EdgeInsets, useSafeAreaInsets } from "react-native-safe-area-context";
+import { AppBarProps } from "./types";
+import { APP_BAR_HEIGHT } from "./const";
 import { TextSlot } from "./TextSlot";
+import { useMateriaColors, useMateriaTokens } from "../../core/MateriaProvider";
 import { Tokens } from "../../types";
 
 export const AppBar = ({
@@ -25,17 +26,21 @@ export const AppBar = ({
   const tokens = useMateriaTokens();
   const insets = useSafeAreaInsets();
 
-  const progress = useDerivedValue(() => {
-    return withTiming(isScrolled ? 1 : 0, {
+  const isFirstRender = useRef(true);
+  const progress = useSharedValue(isScrolled ? 1 : 0);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      progress.value = isScrolled ? 1 : 0;
+      return;
+    }
+
+    progress.value = withTiming(isScrolled ? 1 : 0, {
       duration: tokens.duration.medium1,
-      easing: Easing.bezier(
-        tokens.easing.standard[0],
-        tokens.easing.standard[1],
-        tokens.easing.standard[2],
-        tokens.easing.standard[3],
-      ),
+      easing: Easing.bezier(...tokens.easing.standard),
     });
-  }, [isScrolled, tokens]);
+  }, [isScrolled, tokens, progress]);
 
   const animatedStyle = useAnimatedStyle(() => {
     const backgroundColor = interpolateColor(
@@ -46,7 +51,7 @@ export const AppBar = ({
     return {
       backgroundColor,
     };
-  }, [colors]);
+  }, [colors, progress]);
 
   const styles = useMemo(() => createStyles(tokens, insets), [tokens, insets]);
 
@@ -59,6 +64,7 @@ export const AppBar = ({
           content={headline}
           variant="titleLarge"
           color={colors.onSurface}
+          accessibilityRole="header"
         />
         <TextSlot
           content={subtitle}
@@ -79,7 +85,7 @@ const createStyles = (tokens: Tokens, insets: EdgeInsets) =>
       alignItems: "center",
       columnGap: tokens.spacing.xs,
       width: "100%",
-      minHeight: 64 + insets.top,
+      minHeight: APP_BAR_HEIGHT + insets.top,
       paddingTop: insets.top,
       paddingHorizontal: tokens.spacing.xs,
     },

@@ -1,2 +1,2 @@
 export { AppBar } from "./AppBar";
-export * from "./types";
+export type { AppBarProps } from "./types";

@@ -1,19 +1,23 @@
-import React, { ReactNode } from "react";
+import React from "react";
 import { MateriaText } from "../Text";
-import { TypographyVariant } from "../../core/typography/types";
+import { TextSlotProps } from "./types";
 
-export interface TextSlotProps {
-  content?: string | ReactNode;
-  variant: TypographyVariant;
-  color: string;
-}
-
-export const TextSlot = ({ content, variant, color }: TextSlotProps) => {
+export const TextSlot = ({
+  content,
+  variant,
+  color,
+  accessibilityRole,
+}: TextSlotProps) => {
   if (!content) return null;
 
   if (typeof content === "string") {
     return (
-      <MateriaText variant={variant} style={{ color }} numberOfLines={1}>
+      <MateriaText
+        variant={variant}
+        style={{ color }}
+        numberOfLines={1}
+        accessibilityRole={accessibilityRole}
+      >
         {content}
       </MateriaText>
     );
