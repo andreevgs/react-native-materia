@@ -1,6 +1,8 @@
-import { TextProps as RNTextProps } from "react-native";
+import { TextProps } from "react-native";
 import { TypographyVariant } from "../../core/typography/types";
 
-export interface MateriaTextProps extends RNTextProps {
+/** Props for the MateriaText component. */
+export interface MateriaTextProps extends TextProps {
+  /** Typographic scale variant applied to the text. Defaults to `"bodyMedium"`. */
   variant?: TypographyVariant;
 }
