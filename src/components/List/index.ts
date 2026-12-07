@@ -5,4 +5,4 @@ export const List = Object.assign(ListComponent, {
   Item: ListItem,
 });
 
-export * from "./types";
+export type { ListProps, ListItemProps, ListVariant } from "./types";
