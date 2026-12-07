@@ -1,5 +1,4 @@
-import React from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, Text } from "react-native";
 import Animated, {
   useAnimatedStyle,
   interpolate,
@@ -65,7 +64,7 @@ export const TextFieldLabel = ({
       accessibilityElementsHidden={true}
       style={[styles.label, labelAnimatedStyle]}
     >
-      <Animated.Text
+      <Text
         onLayout={(e) => {
           labelWidth.value = e.nativeEvent.layout.width;
         }}
@@ -79,7 +78,7 @@ export const TextFieldLabel = ({
         numberOfLines={1}
       >
         {label}
-      </Animated.Text>
+      </Text>
     </Animated.View>
   );
 };

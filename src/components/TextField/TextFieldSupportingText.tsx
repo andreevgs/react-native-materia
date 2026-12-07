@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState, useCallback } from "react";
-import { View, StyleSheet } from "react-native";
+import { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import { StyleSheet } from "react-native";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -9,8 +9,9 @@ import Animated, {
   runOnJS,
 } from "react-native-reanimated";
 import { useMateriaTokens, useMateriaTypography } from "../../core";
-import { Tokens } from "../../types";
+import { Tokens } from "../../core/theme/types";
 import { TextFieldSupportingTextProps } from "./types";
+import { SUPPORTING_TEXT_MAX_HEIGHT } from "./const";
 
 export const TextFieldSupportingText = ({
   supportingText,
@@ -31,13 +32,12 @@ export const TextFieldSupportingText = ({
     setDisplayedSupportingText(text);
   }, []);
 
+  const clearDisplayedText = useCallback(() => {
+    setDisplayedSupportingText(undefined);
+  }, []);
+
   useEffect(() => {
-    const bezier = Easing.bezier(
-      tokens.easing.standard[0],
-      tokens.easing.standard[1],
-      tokens.easing.standard[2],
-      tokens.easing.standard[3],
-    );
+    const bezier = Easing.bezier(...tokens.easing.standard);
 
     if (supportingText) {
       if (
@@ -69,15 +69,23 @@ export const TextFieldSupportingText = ({
         });
       }
     } else {
-      supportingTextAnim.value = withTiming(0, {
-        duration: tokens.duration.short3,
-        easing: bezier,
-      });
+      displayedSupportingTextRef.current = supportingText;
+      supportingTextAnim.value = withTiming(
+        0,
+        {
+          duration: tokens.duration.short3,
+          easing: bezier,
+        },
+        (finished) => {
+          if (finished) {
+            runOnJS(clearDisplayedText)();
+          }
+        },
+      );
       supportingTextOpacityAnim.value = withTiming(0, {
         duration: tokens.duration.short3,
         easing: bezier,
       });
-      displayedSupportingTextRef.current = supportingText;
     }
   }, [
     supportingText,
@@ -85,11 +93,16 @@ export const TextFieldSupportingText = ({
     supportingTextAnim,
     supportingTextOpacityAnim,
     updateDisplayedText,
+    clearDisplayedText,
   ]);
 
   const supportingTextAnimatedStyle = useAnimatedStyle(() => {
     return {
-      maxHeight: interpolate(supportingTextAnim.value, [0, 1], [0, 24]),
+      maxHeight: interpolate(
+        supportingTextAnim.value,
+        [0, 1],
+        [0, SUPPORTING_TEXT_MAX_HEIGHT],
+      ),
       opacity: supportingTextOpacityAnim.value,
       marginTop: interpolate(
         supportingTextAnim.value,
@@ -99,7 +112,7 @@ export const TextFieldSupportingText = ({
     };
   });
 
-  const styles = createStyles(tokens);
+  const styles = useMemo(() => createStyles(tokens), [tokens]);
 
   if (!supportingText && !displayedSupportingText) {
     return null;
@@ -120,8 +133,6 @@ export const TextFieldSupportingText = ({
       >
         {displayedSupportingText}
       </Animated.Text>
-      {/* Placeholder for future character counter (e.g. 0/10) */}
-      <View />
     </Animated.View>
   );
 };

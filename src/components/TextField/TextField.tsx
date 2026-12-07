@@ -23,9 +23,10 @@ import {
   useMateriaTypography,
 } from "../../core";
 import { TextFieldProps } from "./types";
-import { getTextFieldColors, webInputStyle } from "./utils";
+import { getTextFieldColors } from "./utils";
+import { CONTAINER_HEIGHT, webInputStyle } from "./const";
 import { Icon } from "../Icon";
-import { Tokens } from "../../types";
+import { Tokens } from "../../core/theme/types";
 import { TextFieldSupportingText } from "./TextFieldSupportingText";
 import { TextFieldLabel } from "./TextFieldLabel";
 import { TextFieldIndicator } from "./TextFieldIndicator";
@@ -50,6 +51,11 @@ const TextFieldComponent = forwardRef<TextInput, TextFieldProps>(
       onFocus,
       onBlur,
       placeholder,
+      editable = true,
+      selectionColor,
+      accessibilityLabel,
+      accessibilityHint,
+      accessibilityState,
       ...props
     },
     ref,
@@ -104,19 +110,17 @@ const TextFieldComponent = forwardRef<TextInput, TextFieldProps>(
     const styles = useMemo(() => createStyles(tokens), [tokens]);
 
     // lineHeight in TextInput causes caret jumping and layout shifts on empty inputs in React Native.
-    const inputTypography = { ...typography.bodyLarge, lineHeight: undefined };
+    const inputTypography = useMemo(
+      () => ({ ...typography.bodyLarge, lineHeight: undefined }),
+      [typography.bodyLarge],
+    );
 
     const populateAnim = useSharedValue(isPopulated ? 1 : 0);
     const activeAnim = useSharedValue(isFocused ? 1 : 0);
     const labelWidth = useSharedValue(0);
 
     useEffect(() => {
-      const bezier = Easing.bezier(
-        tokens.easing.standard[0],
-        tokens.easing.standard[1],
-        tokens.easing.standard[2],
-        tokens.easing.standard[3],
-      );
+      const bezier = Easing.bezier(...tokens.easing.standard);
 
       populateAnim.value = withTiming(isPopulated ? 1 : 0, {
         duration: tokens.duration.short3,
@@ -136,10 +140,6 @@ const TextFieldComponent = forwardRef<TextInput, TextFieldProps>(
     const handleBlur = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
       setIsFocused(false);
       onBlur?.(e);
-    };
-
-    const handleChangeText = (text: string) => {
-      onChangeText?.(text);
     };
 
     return (
@@ -194,33 +194,31 @@ const TextFieldComponent = forwardRef<TextInput, TextFieldProps>(
             )}
 
             <TextInput
+              {...props}
               ref={setRefs}
               value={value}
-              onChangeText={handleChangeText}
+              onChangeText={onChangeText}
               onFocus={handleFocus}
               onBlur={handleBlur}
-              editable={!disabled}
-              placeholder={
-                isFocused && !label ? placeholder : isFocused ? placeholder : ""
-              }
+              editable={!disabled && editable}
+              placeholder={!label || isFocused ? placeholder : ""}
               placeholderTextColor={colors.onSurfaceVariant}
               cursorColor={caretColor}
-              selectionColor={colors.primary}
+              selectionColor={selectionColor ?? caretColor}
               style={[
                 inputTypography,
                 styles.input,
-                mode === "outlined" && { paddingTop: 0, paddingBottom: 0 },
+                mode === "outlined" && styles.inputOutlined,
                 { color: inputColor },
                 inputStyle,
               ]}
-              accessibilityLabel={props.accessibilityLabel || label}
-              accessibilityHint={props.accessibilityHint || supportingText}
+              accessibilityLabel={accessibilityLabel || label}
+              accessibilityHint={accessibilityHint || supportingText}
               accessibilityState={{
-                disabled: disabled,
-                ...props.accessibilityState,
+                ...accessibilityState,
+                disabled,
               }}
               aria-invalid={error}
-              {...props}
             />
           </View>
 
@@ -259,7 +257,7 @@ const createStyles = (tokens: Tokens) =>
       width: "100%",
     },
     container: {
-      height: 56,
+      height: CONTAINER_HEIGHT,
       flexDirection: "row",
       alignItems: "center",
       borderTopLeftRadius: tokens.shape.extraSmall,
@@ -278,6 +276,10 @@ const createStyles = (tokens: Tokens) =>
       paddingHorizontal: 0,
       textAlignVertical: "center",
       ...webInputStyle,
+    },
+    inputOutlined: {
+      paddingTop: 0,
+      paddingBottom: 0,
     },
     leadingIcon: {
       marginRight: tokens.spacing.m,

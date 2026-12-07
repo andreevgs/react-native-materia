@@ -1,4 +1,4 @@
-import React from "react";
+import { useMemo } from "react";
 import { View, StyleSheet } from "react-native";
 import Animated, {
   useAnimatedStyle,
@@ -6,8 +6,15 @@ import Animated, {
   interpolateColor,
 } from "react-native-reanimated";
 import { useMateriaTokens } from "../../core";
+import { Tokens } from "../../core/theme/types";
 import { TextFieldOutlineProps } from "./types";
-import { LABEL_SCALE, NOTCH_PADDING, OUTLINED_NOTCH_LEAD_WIDTH } from "./const";
+import {
+  INDICATOR_HEIGHT_ACTIVE,
+  INDICATOR_HEIGHT_INACTIVE,
+  LABEL_SCALE,
+  NOTCH_PADDING,
+  OUTLINED_NOTCH_LEAD_WIDTH,
+} from "./const";
 
 export const TextFieldOutline = ({
   populateAnim,
@@ -18,9 +25,14 @@ export const TextFieldOutline = ({
   hasLabel,
 }: TextFieldOutlineProps) => {
   const tokens = useMateriaTokens();
+  const styles = useMemo(() => createStyles(tokens), [tokens]);
 
   const leftAnimatedStyle = useAnimatedStyle(() => {
-    const width = interpolate(activeAnim.value, [0, 1], [1, 2]);
+    const width = interpolate(
+      activeAnim.value,
+      [0, 1],
+      [INDICATOR_HEIGHT_INACTIVE, INDICATOR_HEIGHT_ACTIVE],
+    );
     return {
       borderTopWidth: width,
       borderBottomWidth: width,
@@ -30,7 +42,11 @@ export const TextFieldOutline = ({
   });
 
   const rightAnimatedStyle = useAnimatedStyle(() => {
-    const width = interpolate(activeAnim.value, [0, 1], [1, 2]);
+    const width = interpolate(
+      activeAnim.value,
+      [0, 1],
+      [INDICATOR_HEIGHT_INACTIVE, INDICATOR_HEIGHT_ACTIVE],
+    );
     return {
       borderTopWidth: width,
       borderBottomWidth: width,
@@ -56,7 +72,11 @@ export const TextFieldOutline = ({
         )
       : 0;
 
-    const activeWidth = interpolate(activeAnim.value, [0, 1], [1, 2]);
+    const activeWidth = interpolate(
+      activeAnim.value,
+      [0, 1],
+      [INDICATOR_HEIGHT_INACTIVE, INDICATOR_HEIGHT_ACTIVE],
+    );
     const topWidth = interpolate(
       populateAnim.value,
       [0, 0.5, 1],
@@ -80,41 +100,30 @@ export const TextFieldOutline = ({
       accessibilityElementsHidden={true}
     >
       <Animated.View
-        style={[
-          styles.left,
-          {
-            borderTopLeftRadius: tokens.shape.extraSmall,
-            borderBottomLeftRadius: tokens.shape.extraSmall,
-          },
-          leftAnimatedStyle,
-          borderColorAnim,
-        ]}
+        style={[styles.left, leftAnimatedStyle, borderColorAnim]}
       />
       <Animated.View style={[borderColorAnim, notchStyle]} />
       <Animated.View
-        style={[
-          styles.right,
-          {
-            borderTopRightRadius: tokens.shape.extraSmall,
-            borderBottomRightRadius: tokens.shape.extraSmall,
-          },
-          rightAnimatedStyle,
-          borderColorAnim,
-        ]}
+        style={[styles.right, rightAnimatedStyle, borderColorAnim]}
       />
     </View>
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    ...StyleSheet.absoluteFillObject,
-    flexDirection: "row",
-  },
-  left: {
-    width: OUTLINED_NOTCH_LEAD_WIDTH,
-  },
-  right: {
-    flex: 1,
-  },
-});
+const createStyles = (tokens: Tokens) =>
+  StyleSheet.create({
+    container: {
+      ...StyleSheet.absoluteFillObject,
+      flexDirection: "row",
+    },
+    left: {
+      width: OUTLINED_NOTCH_LEAD_WIDTH,
+      borderTopLeftRadius: tokens.shape.extraSmall,
+      borderBottomLeftRadius: tokens.shape.extraSmall,
+    },
+    right: {
+      flex: 1,
+      borderTopRightRadius: tokens.shape.extraSmall,
+      borderBottomRightRadius: tokens.shape.extraSmall,
+    },
+  });

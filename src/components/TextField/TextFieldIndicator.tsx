@@ -1,4 +1,3 @@
-import React from "react";
 import { StyleSheet } from "react-native";
 import Animated, {
   useAnimatedStyle,
@@ -6,6 +5,7 @@ import Animated, {
   interpolateColor,
 } from "react-native-reanimated";
 import { TextFieldIndicatorProps } from "./types";
+import { INDICATOR_HEIGHT_ACTIVE, INDICATOR_HEIGHT_INACTIVE } from "./const";
 
 export const TextFieldIndicator = ({
   activeAnim,
@@ -14,7 +14,11 @@ export const TextFieldIndicator = ({
 }: TextFieldIndicatorProps) => {
   const indicatorAnimatedStyle = useAnimatedStyle(() => {
     return {
-      height: interpolate(activeAnim.value, [0, 1], [1, 2]),
+      height: interpolate(
+        activeAnim.value,
+        [0, 1],
+        [INDICATOR_HEIGHT_INACTIVE, INDICATOR_HEIGHT_ACTIVE],
+      ),
       backgroundColor: interpolateColor(
         activeAnim.value,
         [0, 1],
@@ -27,7 +31,8 @@ export const TextFieldIndicator = ({
     <Animated.View
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden={true}
-      style={[styles.activeIndicator, indicatorAnimatedStyle]} />
+      style={[styles.activeIndicator, indicatorAnimatedStyle]}
+    />
   );
 };
 
