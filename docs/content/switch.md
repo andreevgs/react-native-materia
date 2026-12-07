@@ -120,7 +120,8 @@ Type definitions associated with the `Switch` component:
 Interface defining all properties accepted by the `Switch` component.
 
 ```typescript
-interface SwitchProps {
+interface SwitchProps
+  extends Omit<PressableProps, "style" | "children" | "onPress"> {
   value: boolean;
   onValueChange: (value: boolean) => void;
   disabled?: boolean;

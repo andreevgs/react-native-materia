@@ -1,30 +1,38 @@
 import Color from "color";
-import { MateriaScheme } from "../../types";
+import { MateriaScheme, Tokens } from "../../types";
 import { SwitchStyleConfig } from "./types";
 
 export const getSwitchColors = (
   value: boolean,
   disabled: boolean,
   colors: MateriaScheme,
+  tokens: Tokens,
 ): SwitchStyleConfig => {
   if (disabled) {
+    const disabledContainer = Color(colors.onSurface)
+      .alpha(tokens.stateOpacity.disabledContainer)
+      .rgb()
+      .string();
+
     if (value) {
-      const disabledTrack = Color(colors.onSurface).alpha(0.12).rgb().string();
       return {
-        trackColor: disabledTrack,
+        trackColor: disabledContainer,
         thumbColor: colors.surface,
         borderColor: "transparent",
       };
-    } else {
-      return {
-        trackColor: Color(colors.surfaceContainerHighest)
-          .alpha(0.12)
-          .rgb()
-          .string(),
-        thumbColor: Color(colors.onSurface).alpha(0.38).rgb().string(),
-        borderColor: Color(colors.onSurface).alpha(0.12).rgb().string(),
-      };
     }
+
+    return {
+      trackColor: Color(colors.surfaceContainerHighest)
+        .alpha(tokens.stateOpacity.disabledContainer)
+        .rgb()
+        .string(),
+      thumbColor: Color(colors.onSurface)
+        .alpha(tokens.stateOpacity.disabledContent)
+        .rgb()
+        .string(),
+      borderColor: disabledContainer,
+    };
   }
 
   if (value) {
@@ -33,11 +41,11 @@ export const getSwitchColors = (
       thumbColor: colors.onPrimary,
       borderColor: colors.primary,
     };
-  } else {
-    return {
-      trackColor: colors.surfaceContainerHighest,
-      thumbColor: colors.outline,
-      borderColor: colors.outline,
-    };
   }
+
+  return {
+    trackColor: colors.surfaceContainerHighest,
+    thumbColor: colors.outline,
+    borderColor: colors.outline,
+  };
 };

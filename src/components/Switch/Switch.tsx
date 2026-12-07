@@ -8,10 +8,24 @@ import Animated, {
   interpolateColor,
 } from "react-native-reanimated";
 
+import { useMateriaColors, useMateriaTokens } from "../../core";
+import { Tokens } from "../../types";
+import {
+  THUMB_OFFSET_UNSELECTED,
+  THUMB_SIZE_PRESSED,
+  THUMB_SIZE_SELECTED,
+  THUMB_SIZE_UNSELECTED,
+  THUMB_STRETCH_MAX,
+  THUMB_TRAVEL,
+  TRACK_BORDER_WIDTH,
+  TRACK_HEIGHT,
+  TRACK_VERTICAL_HIT_SLOP_INSETS,
+  TRACK_WIDTH,
+  webDisabledStyle,
+  webTouchStyle,
+} from "./const";
 import { SwitchProps } from "./types";
 import { getSwitchColors } from "./utils";
-import { useMateriaColors, useMateriaTokens } from "../../core/MateriaProvider";
-import { Tokens } from "../../types";
 
 export const Switch = ({
   value,
@@ -19,71 +33,71 @@ export const Switch = ({
   disabled = false,
   style,
   pressed,
+  hitSlop,
+  accessibilityRole = "switch",
+  accessibilityState,
+  onPressIn,
+  onPressOut,
+  ...rest
 }: SwitchProps) => {
   const colors = useMateriaColors();
   const tokens = useMateriaTokens();
   const styles = useMemo(() => createStyles(tokens), [tokens]);
 
-  const animationConfig = useMemo(() => {
-    return {
+  const animationConfig = useMemo(
+    () => ({
       duration: tokens.duration.medium1,
-      easing: Easing.bezier(
-        tokens.easing.emphasized[0],
-        tokens.easing.emphasized[1],
-        tokens.easing.emphasized[2],
-        tokens.easing.emphasized[3],
-      ),
-    };
-  }, [tokens]);
+      easing: Easing.bezier(...tokens.easing.emphasized),
+    }),
+    [tokens],
+  );
 
   const activeColors = useMemo(
-    () => getSwitchColors(true, disabled, colors),
-    [disabled, colors],
+    () => getSwitchColors(true, disabled, colors, tokens),
+    [disabled, colors, tokens],
   );
   const inactiveColors = useMemo(
-    () => getSwitchColors(false, disabled, colors),
-    [disabled, colors],
+    () => getSwitchColors(false, disabled, colors, tokens),
+    [disabled, colors, tokens],
   );
 
   const thumbPosition = useSharedValue(value ? 1 : 0);
-  const pressedProgress = useSharedValue(0);
+  const pressedProgress = useSharedValue(pressed && !disabled ? 1 : 0);
 
   useEffect(() => {
     thumbPosition.value = withTiming(value ? 1 : 0, animationConfig);
   }, [value, thumbPosition, animationConfig]);
 
   useEffect(() => {
-    if (pressed !== undefined) {
+    if (disabled) {
+      pressedProgress.value = withTiming(0, animationConfig);
+    } else if (pressed !== undefined) {
       pressedProgress.value = withTiming(pressed ? 1 : 0, animationConfig);
     }
-  }, [pressed, pressedProgress, animationConfig]);
+  }, [pressed, disabled, pressedProgress, animationConfig]);
 
   const animatedThumbStyle = useAnimatedStyle(() => {
-    // MD3 Spec: Unselected thumb is 16x16, Selected is 24x24
-    const baseSize = thumbPosition.value * tokens.spacing.s + tokens.spacing.l;
+    const baseSize =
+      THUMB_SIZE_UNSELECTED +
+      thumbPosition.value * (THUMB_SIZE_SELECTED - THUMB_SIZE_UNSELECTED);
 
-    // MD3 Spec: Unselected margin is 8dp (6 inner + 2 border), Selected margin is 4dp from right
-    const baseLeft = thumbPosition.value * tokens.spacing.l + 6;
+    const baseLeft =
+      thumbPosition.value * THUMB_TRAVEL + THUMB_OFFSET_UNSELECTED;
 
-    // Organic stretch effect during transition (+12dp max width)
     const stretchProgress = Math.pow(
       Math.sin(thumbPosition.value * Math.PI),
       0.5,
     );
-    const stretch = stretchProgress * tokens.spacing.m;
+    const stretch = stretchProgress * THUMB_STRETCH_MAX;
 
-    // MD3 Spec: State layer expands to 28x28 when pressed
-    const targetPressedSize = tokens.shape.extraLarge;
     const height =
-      baseSize + (targetPressedSize - baseSize) * pressedProgress.value;
+      baseSize + (THUMB_SIZE_PRESSED - baseSize) * pressedProgress.value;
     const width = height + stretch;
 
-    // MD3 Spec: Thumb always expands from its center
-    const topOffset = (targetPressedSize - height) / 2;
+    const topOffset = (THUMB_SIZE_PRESSED - height) / 2;
     const sizeIncreaseWidth = width - baseSize;
     const adjustedLeft = baseLeft - sizeIncreaseWidth / 2;
 
-    // Interpolate thumb color based on thumb position
     const backgroundColor = interpolateColor(
       thumbPosition.value,
       [0, 1],
@@ -100,7 +114,6 @@ export const Switch = ({
   });
 
   const animatedTrackStyle = useAnimatedStyle(() => {
-    // Interpolate track and border colors based on thumb position
     const backgroundColor = interpolateColor(
       thumbPosition.value,
       [0, 1],
@@ -118,21 +131,33 @@ export const Switch = ({
     };
   });
 
+  const resolvedHitSlop = hitSlop ?? TRACK_VERTICAL_HIT_SLOP_INSETS;
+
   return (
     <Pressable
+      {...rest}
       onPress={() => onValueChange(!value)}
       disabled={disabled}
-      onPressIn={() => {
+      hitSlop={resolvedHitSlop}
+      accessibilityRole={accessibilityRole}
+      accessibilityState={{
+        ...accessibilityState,
+        checked: value,
+        disabled,
+      }}
+      onPressIn={(event) => {
         if (pressed === undefined) {
           pressedProgress.value = withTiming(1, animationConfig);
         }
+        onPressIn?.(event);
       }}
-      onPressOut={() => {
+      onPressOut={(event) => {
         if (pressed === undefined) {
           pressedProgress.value = withTiming(0, animationConfig);
         }
+        onPressOut?.(event);
       }}
-      style={style}
+      style={[webTouchStyle, disabled && webDisabledStyle, style]}
     >
       <Animated.View style={[styles.track, animatedTrackStyle]}>
         <Animated.View style={[styles.thumb, animatedThumbStyle]} />
@@ -144,10 +169,10 @@ export const Switch = ({
 const createStyles = (tokens: Tokens) =>
   StyleSheet.create({
     track: {
-      width: 52,
-      height: 32,
+      width: TRACK_WIDTH,
+      height: TRACK_HEIGHT,
       borderRadius: tokens.shape.full,
-      borderWidth: tokens.spacing.xxs,
+      borderWidth: TRACK_BORDER_WIDTH,
       borderStyle: "solid",
     },
     thumb: {
