@@ -331,67 +331,8 @@ For pressable surfaces:
 
 ---
 
-## 9. TypeScript Strictness (Zero-Pain Type Safety)
+## 9. Shared Code Standards (TypeScript & JSDoc)
 
-**Rule: If `unknown` or `any` (or `@ts-ignore`) can be avoided without pain, they MUST be avoided.**
+Follow the workspace-wide rules in `.agents/rules/code-standards.md` for all TypeScript strictness requirements (no `any`, no `as unknown as`, no unused `_param`) and JSDoc formatting/scope rules (`types.ts` and `const.ts` only, single-line `/** ... */`, `dp`/`ms` units, `// --- Section Name ---` headers).
 
-Always prefer clean, idiomatic TypeScript solutions over type-widening or compiler suppression:
-1. **No double casts via `as unknown as ...`**:
-   Use intersection types (`Event & CustomEvent`) when extending standard native events with platform-specific fields:
-   ```typescript
-   interface WebPointerEvent {
-     nativeEvent?: { pointerType?: string };
-   }
-   // Clean intersection instead of `e as unknown as { ... }`
-   const nativeEvent = (e as MouseEvent & WebPointerEvent).nativeEvent;
-   ```
-2. **Targeted interfaces instead of `any` / `@ts-ignore`**:
-   When checking optional DOM methods on Web event targets, declare a lightweight interface:
-   ```typescript
-   interface MatchableElement {
-     matches?: (selector: string) => boolean;
-   }
-   const target = (e.currentTarget || e.target) as
-     | (EventTarget & MatchableElement)
-     | null
-     | undefined;
-
-   if (typeof target?.matches === "function") {
-     return target.matches(":focus-visible");
-   }
-   ```
-3. **Record indexing instead of `@ts-ignore`**:
-   When dynamically populating an object by iterating over a list of typed keys:
-   ```typescript
-   // Use Record<string, T> instead of `@ts-ignore`
-   (result as Record<string, string | number>)[prop] = val;
-   ```
-4. **Clean type narrowing instead of `unknown` / `any`**:
-   Use TypeScript type guards (`typeof`, `in`, `instanceof`, `Array.isArray`) and optional chaining (`target?.matches`) to narrow down types cleanly without loose casting.
-5. **No dummy / unused parameters (`_param`)**:
-   Never declare or pass dummy arguments prefixed with `_` to suppress unused warnings (e.g. `_tokens: Tokens`, `_props`). If a function, callback, or factory does not need an argument, omit it from the signature completely, and do not call unnecessary hooks in the component.
-   *The ONLY exception*: Object rest destructuring when deliberately extracting and isolating properties before passing `rest` (e.g., `const { style: _style, ...restProps } = props;`).
-
----
-
-## 10. JSDoc & Documentation Standards
-
-**Strict Scope Rule**: JSDoc comments MUST ONLY be written in `const.ts` and `types.ts`.
-- **Allowed in**: `src/components/<ComponentName>/types.ts` and `src/components/<ComponentName>/const.ts`.
-- **Forbidden in**: `<ComponentName>.tsx`, sub-components (`<SubComponent>.tsx`), `utils.ts`, and `index.ts`. Do not write JSDoc comments for React components, hooks, utility functions, or barrel exports; keep them clean and self-documenting through TypeScript types and clear naming.
-
-### Formatting Rules for `types.ts` and `const.ts`:
-1. **Single-line format**:
-   Use `/** Concise description. */`. Avoid bulky multi-line blocks (`/**\n * ...\n */`) for simple props, type properties, and constants. Multi-line is reserved for header spec links (`@see ...`) in `const.ts`.
-2. **100% Coverage in Scope**:
-   Every exported interface, prop, type alias, and constant in `types.ts` and `const.ts` MUST have a JSDoc comment explaining its role.
-3. **Units of Measurement**:
-   - Physical dimensions (paddings, margins, sizes, radiuses, offsets): ALWAYS use **`dp`** (e.g. `8dp`, `16dp`), NEVER `px`. We are mobile-first.
-   - Durations and intervals: ALWAYS use **`ms`** (e.g. `150ms`, `250ms`).
-4. **Props & Interfaces (`types.ts`)**:
-   - Explicitly state default values where applicable (e.g. `Defaults to "none"`, `Defaults to 0`).
-5. **Constants (`const.ts`)**:
-   - Group constants into anatomical sections with `// --- Section Name ---` headers.
-   - Always leave an **empty blank line** between the section header and the first constant's JSDoc comment.
-   - Use anatomical prefixes (e.g., `STATE_LAYER_*`, `RIPPLE_*`, `LABEL_*`, `NOTCH_*`).
 
