@@ -19,13 +19,31 @@ import {
 
 const mdc = new MaterialDynamicColors();
 
+const TONAL_PALETTE_KEYS = [
+  "0",
+  "5",
+  "10",
+  "15",
+  "20",
+  "25",
+  "30",
+  "35",
+  "40",
+  "50",
+  "60",
+  "70",
+  "80",
+  "90",
+  "95",
+  "98",
+  "99",
+  "100",
+] as const satisfies readonly (keyof MateriaTonalPalette)[];
+
 const mapPaletteToMateria = (palette: TonalPalette): MateriaTonalPalette => {
-  const tones = [
-    0, 5, 10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 95, 98, 99, 100,
-  ];
-  const output: any = {};
-  tones.forEach((tone) => {
-    output[tone.toString()] = hexFromArgb(palette.tone(tone));
+  const output: Partial<MateriaTonalPalette> = {};
+  TONAL_PALETTE_KEYS.forEach((key) => {
+    output[key] = hexFromArgb(palette.tone(Number(key)));
   });
   return output as MateriaTonalPalette;
 };

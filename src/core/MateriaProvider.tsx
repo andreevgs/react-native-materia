@@ -1,4 +1,5 @@
-import { createContext, useContext, useMemo } from "react";
+import { createContext, type ReactNode, useContext, useMemo } from "react";
+import { StyleSheet, useColorScheme } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { MateriaIconography } from "./iconography/types";
 import { defaultMateriaIconography } from "./iconography/const";
@@ -9,7 +10,6 @@ import {
   MateriaThemeMode,
   MateriaContrastLevel,
 } from "./theme/types";
-import { useColorScheme } from "react-native";
 import { MateriaTypography } from "./typography/types";
 import * as materiaTokens from "./theme/tokens";
 import { defaultMateriaTheme } from "./theme/const";
@@ -28,8 +28,8 @@ interface MateriaContextType {
 
 const MateriaContext = createContext<MateriaContextType | null>(null);
 
-interface MateriaProviderProps {
-  children: React.ReactNode;
+export interface MateriaProviderProps {
+  children: ReactNode;
   theme?: MateriaTheme;
   typography?: MateriaTypography;
   mode?: MateriaThemeMode;
@@ -90,12 +90,18 @@ export const MateriaProvider = ({
 
   return (
     <MateriaContext.Provider value={contextValue}>
-      <GestureHandlerRootView style={{ flex: 1 }}>
+      <GestureHandlerRootView style={styles.root}>
         {children}
       </GestureHandlerRootView>
     </MateriaContext.Provider>
   );
 };
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+});
 
 export const useMateriaTheme = () => {
   const context = useContext(MateriaContext);
@@ -129,15 +135,26 @@ export const useMateriaMode = () => {
   const context = useContext(MateriaContext);
   if (!context)
     throw new Error("useMateriaMode must be used within MateriaProvider");
-  return { isDark: context.isDark, mode: context.mode };
+  return useMemo(
+    () => ({ isDark: context.isDark, mode: context.mode }),
+    [context.isDark, context.mode],
+  );
 };
 
-export const useMateriaIconography = (): MateriaIconography => {
+export const useMateriaContrastLevel = () => {
   const context = useContext(MateriaContext);
-  if (!context) {
+  if (!context)
     throw new Error(
-      "useMateriaIconography must be used within a MateriaProvider",
+      "useMateriaContrastLevel must be used within MateriaProvider",
     );
-  }
+  return context.contrastLevel;
+};
+
+export const useMateriaIconography = () => {
+  const context = useContext(MateriaContext);
+  if (!context)
+    throw new Error(
+      "useMateriaIconography must be used within MateriaProvider",
+    );
   return context.icons;
 };

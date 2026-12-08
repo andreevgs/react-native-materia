@@ -4,6 +4,7 @@ export {
   useMateriaIconography,
   useMateriaColors,
   useMateriaMode,
+  useMateriaContrastLevel,
   useMateriaTypography,
   useMateriaTokens,
 } from "./MateriaProvider";

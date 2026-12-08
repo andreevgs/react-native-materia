@@ -1,145 +1,108 @@
 /**
- * Design Tokens for Materia UI Library.
- * * This file contains the foundational values for the design system, including
- * spacing, shapes, elevation (shadows), and interaction state opacities.
- * * These tokens are implementation-agnostic and strictly follow Material Design 3 guidelines.
- * * @module core/theme/tokens
+ * Foundational Material Design 3 design tokens for React Native Materia.
+ * Includes spacing, shape, elevation, state opacities, component sizing, and motion scales.
  */
 
-// ---------------------------------------------------------------------------
-// 1. SPACING
-// ---------------------------------------------------------------------------
+// --- Spacing ---
 
 /**
- * Spacing tokens based on the 8dp baseline grid (with 4dp for smaller nuances).
- * * Material Design uses a consistent spacing scale to assist in the alignment
- * of layouts. The baseline grid is 8dp.
- * * @see https://m3.material.io/foundations/layout/understanding-layout/spacing
+ * Spacing tokens based on the 8dp baseline grid (with 4dp increments for finer nuances).
+ * @see https://m3.material.io/foundations/layout/grids-spacing/spacing
  */
 export const spacing = {
-  /** No spacing (0dp) */
+  /** No spacing (0dp). */
   none: 0,
-  /** Extra extra small spacing (2dp) - Rare, for fine-tuning */
+  /** Extra extra small spacing for fine-tuning (2dp). */
   xxs: 2,
-  /** Extra small spacing (4dp) - Used for small elements */
+  /** Extra small spacing for compact elements (4dp). */
   xs: 4,
-  /** Extra-small-small spacing (6dp) - In-between size */
+  /** Intermediate spacing between xs and s (6dp). */
   xss: 6,
-  /** Small spacing (8dp) - Base unit */
+  /** Small spacing base grid unit (8dp). */
   s: 8,
-  /** Small-medium spacing (10dp) - In-between size */
+  /** Intermediate spacing between s and m (10dp). */
   sm: 10,
-  /** Medium spacing (12dp) - Often used for internal padding */
+  /** Medium spacing for internal padding (12dp). */
   m: 12,
-  /** Large spacing (16dp) - Standard content padding (screen edges) */
+  /** Large spacing for standard screen margins and content padding (16dp). */
   l: 16,
-  /** Extra large spacing (24dp) */
+  /** Extra large spacing for visual separation (24dp). */
   xl: 24,
-  /** Extra extra large spacing (32dp) */
+  /** Extra extra large spacing between major sections (32dp). */
   xxl: 32,
-  /** (48dp) - Used for large gaps */
+  /** Large layout gap spacing (48dp). */
   xxxl: 48,
-  /** (64dp) - Significant whitespace */
+  /** Significant hero whitespace spacing (64dp). */
   xxxxl: 64,
 } as const;
 
-// ---------------------------------------------------------------------------
-// 2. SHAPE (CORNER RADIUS)
-// ---------------------------------------------------------------------------
+// --- Shape ---
 
 /**
- * Shape scale tokens for component corner rounding.
- * * Material Design 3 categorizes shapes by size (XS to XL) and Full (Stadium).
- * * @see https://m3.material.io/styles/shape/corner-radius-scale
+ * Shape scale tokens for component corner rounding in dp.
+ * @see https://m3.material.io/styles/shape/corner-radius-scale
  */
 export const shape = {
-  /** Rectangular shape (0dp) */
+  /** Sharp rectangular corners (0dp). */
   none: 0,
-  /** * Extra small rounding (4dp).
-   * Used for: Autocomplete menu, Snackbars (sometimes), Text fields (active indicator).
-   */
+  /** Extra small corner radius for autocomplete menus, snackbars, and text field indicators (4dp). */
   extraSmall: 4,
-  /** * Small rounding (8dp).
-   * Used for: Chips, Rich tooltips, Cards (compact).
-   */
+  /** Small corner radius for chips, rich tooltips, and compact cards (8dp). */
   small: 8,
-  /** * Medium rounding (12dp).
-   * Used for: Cards (default), Small FABs.
-   */
+  /** Medium corner radius for default cards and small FABs (12dp). */
   medium: 12,
-  /** * Large rounding (16dp).
-   * Used for: Navigation drawers, Large FABs, Extended FABs.
-   */
+  /** Large corner radius for navigation drawers, large FABs, and extended FABs (16dp). */
   large: 16,
-  /** * Extra large rounding (28dp).
-   * Used for: Dialogs, Time pickers, Large FABs.
-   */
+  /** Extra large corner radius for dialogs, time pickers, and sheets (28dp). */
   extraLarge: 28,
-  /** * Full rounding (9999dp).
-   * Used for: Buttons (Stadium shape), Badges, Sliders, Switch.
-   */
+  /** Full stadium rounding for pill buttons, badges, sliders, and switches (9999dp). */
   full: 9999,
 } as const;
 
-// ---------------------------------------------------------------------------
-// 3. ELEVATION (SHADOWS)
-// ---------------------------------------------------------------------------
+// --- Elevation ---
 
 /**
- * Elevation levels mapping to platform-specific shadow styles.
- * * MD3 defines 6 levels of elevation (0-5).
- * * Note regarding iOS: The `shadowColor` property is intentionally omitted or set to generic
- * because it should be supplied by the active theme (e.g., `theme.colors.shadow`).
- * * @see https://m3.material.io/styles/elevation/tokens
+ * Elevation levels mapping MD3 depth (0-5) to Android elevation and iOS shadow metrics.
+ * `shadowColor` is intentionally omitted and should be supplied via `colors.shadow`.
+ * @see https://m3.material.io/styles/elevation/tokens
  */
 export const elevation = {
-  /** Level 0: No elevation. Used for flat layouts. */
+  /** Level 0: no elevation for flat layouts. */
   level0: {
     elevation: 0,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0,
     shadowRadius: 0,
   },
-  /** * Level 1.
-   * Used for: Cards (elevated), Switch (thumb).
-   */
+  /** Level 1: elevated cards and switch thumbs (1dp). */
   level1: {
     elevation: 1,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.18,
     shadowRadius: 1.0,
   },
-  /** * Level 2.
-   * Used for: Contained Buttons, Cards (hover/focus).
-   * Note: Android elevation 3 is roughly equivalent to MD3 Level 2 visually.
-   */
+  /** Level 2: contained buttons and hovered/focused cards (3dp). */
   level2: {
     elevation: 3,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.2,
     shadowRadius: 1.41,
   },
-  /** * Level 3.
-   * Used for: Dropdown menus, Top App Bar (scrolled), Dialogs.
-   */
+  /** Level 3: dropdown menus, scrolled top app bars, and dialogs (6dp). */
   level3: {
     elevation: 6,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.22,
     shadowRadius: 2.22,
   },
-  /** * Level 4.
-   * Used for: Dialogs (high priority), FAB (hover).
-   */
+  /** Level 4: high-priority dialogs and hovered FABs (8dp). */
   level4: {
     elevation: 8,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.24,
     shadowRadius: 2.62,
   },
-  /** * Level 5.
-   * Used for: Modal sheets, Toast notifications.
-   */
+  /** Level 5: modal sheets and toast notifications (12dp). */
   level5: {
     elevation: 12,
     shadowOffset: { width: 0, height: 4 },
@@ -148,156 +111,129 @@ export const elevation = {
   },
 } as const;
 
-// ---------------------------------------------------------------------------
-// 4. STATE LAYERS (OPACITY)
-// ---------------------------------------------------------------------------
+// --- State Layers ---
 
 /**
- * Opacity values for state layers (visual indicators for interactions).
- * * These values represent the alpha channel applied to the State Layer color
- * (usually Primary or OnSurface) overlaid on top of the content.
- * * @see https://m3.material.io/foundations/interaction/states/applying-states
+ * State layer opacity values applied over interactive surfaces to indicate interaction states.
+ * @see https://m3.material.io/foundations/interaction/states/applying-states
  */
 export const stateOpacity = {
-  /** Opacity for hover state (mostly web/desktop). */
+  /** Opacity for hover state (web/desktop). */
   hover: 0.08,
-  /** Opacity for focus state (e.g., text fields). */
+  /** Opacity for focus state. */
   focus: 0.1,
-  /** Opacity for pressed state (Ripple effect). */
+  /** Opacity for pressed state and ripple overlays. */
   pressed: 0.1,
   /** Opacity for dragged state. */
   dragged: 0.16,
-
-  /** * Opacity for the CONTAINER of a disabled element.
-   * Example: A disabled button's background opacity relative to OnSurface.
-   */
+  /** Container background opacity for disabled elements relative to `onSurface`. */
   disabledContainer: 0.12,
-
-  /** * Opacity for the CONTENT of a disabled element.
-   * Example: A disabled button's text or icon opacity relative to OnSurface.
-   */
+  /** Foreground text and icon opacity for disabled elements relative to `onSurface`. */
   disabledContent: 0.38,
-
-  /**
-   * Opacity for the CONTAINER of a disabled filled element (e.g., Filled TextField).
-   * M3 spec defines this as significantly lighter (0.04) than standard disabled containers (0.12).
-   */
+  /** Lighter container opacity for disabled filled inputs (e.g., filled TextField). */
   disabledFilledContainer: 0.04,
 } as const;
 
-// ---------------------------------------------------------------------------
-// 5. COMPONENT SIZING (LAYOUT CONSTANTS)
-// ---------------------------------------------------------------------------
+// --- Component Sizing ---
 
+/** Standard MD3 button container height scale in dp. */
 export const buttonScale = {
+  /** Extra small button height (32dp). */
   xs: { height: 32 },
+  /** Small button height (40dp). */
   s: { height: 40 },
+  /** Medium button height (56dp). */
   m: { height: 56 },
+  /** Large button height (96dp). */
   l: { height: 96 },
+  /** Extra large button height (136dp). */
   xl: { height: 136 },
 } as const;
 
+/** Standard MD3 icon button container size scale in dp. */
 export const iconButtonScale = {
+  /** Extra small icon button dimensions (32dp x 32dp). */
   xs: { width: 32, height: 32 },
+  /** Small icon button dimensions (40dp x 40dp). */
   s: { width: 40, height: 40 },
+  /** Medium icon button dimensions (56dp x 56dp). */
   m: { width: 56, height: 56 },
+  /** Large icon button dimensions (96dp x 96dp). */
   l: { width: 96, height: 96 },
+  /** Extra large icon button dimensions (136dp x 136dp). */
   xl: { width: 136, height: 136 },
 } as const;
 
+/** Standard MD3 chip container height scale in dp. */
 export const chipScale = {
+  /** Default chip height (32dp). */
   default: { height: 32 },
 } as const;
 
+/** Standardized icon dimensions in dp. */
 export const iconSize = {
+  /** Compact icon size for chips and dense elements (18dp). */
   "18dp": 18,
+  /** Standard icon size for buttons and inline actions (20dp). */
   "20dp": 20,
+  /** Default icon size for standalone icons, text fields, and navigation items (24dp). */
   "24dp": 24,
+  /** Medium graphic and avatar placeholder icon size (40dp). */
   "40dp": 40,
+  /** Hero and empty-state icon size (48dp). */
   "48dp": 48,
-};
+} as const;
 
-// ---------------------------------------------------------------------------
-// 6. MOTION (ANIMATION & TRANSITIONS)
-// ---------------------------------------------------------------------------
+// --- Motion ---
 
 /**
- * Motion duration tokens based on Material Design 3 (in milliseconds).
- * * @see https://m3.material.io/styles/motion/speed/duration
+ * Motion duration tokens based on Material Design 3 (in ms).
+ * @see https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
  */
 export const duration = {
-  /** 50ms - Used for micro-animations like checkbox checks */
+  /** Micro-animations such as checkbox checks (50ms). */
   short1: 50,
-  /** 100ms - Used for small, simple transitions */
+  /** Small, simple transitions (100ms). */
   short2: 100,
-  /** 150ms - Used for small component state transitions */
+  /** Small component state transitions (150ms). */
   short3: 150,
-  /** 200ms - Standard duration for simple component state transitions */
+  /** Standard duration for simple component state transitions (200ms). */
   short4: 200,
-  /** 250ms - Used for entering transitions of small components */
+  /** Entering transitions of small components (250ms). */
   medium1: 250,
-  /** 300ms - Used for standard component state transitions */
+  /** Standard component state transitions (300ms). */
   medium2: 300,
-  /** 350ms - Used for entering transitions of medium components */
+  /** Entering transitions of medium components (350ms). */
   medium3: 350,
-  /** 400ms - Used for exiting/collapsing transitions */
+  /** Exiting and collapsing transitions (400ms). */
   medium4: 400,
-  /** 450ms - Used for entering transitions of large components */
+  /** Entering transitions of large components (450ms). */
   long1: 450,
-  /** 500ms - Used for complex animations */
+  /** Complex animations (500ms). */
   long2: 500,
-  /** 550ms - Used for heavy screen transitions */
+  /** Heavy screen transitions (550ms). */
   long3: 550,
-  /** 600ms - Max standard duration for transitions */
+  /** Maximum standard duration for transitions (600ms). */
   long4: 600,
 } as const;
 
 /**
- * Easing curve tokens based on Material Design 3.
- * * MD3 defines specific easing curves to coordinate natural movement:
- * * - Emphasized: The default, expressive easing for primary transitions (e.g. sheet expansion).
- * * - Standard: Utilitarian easing for simple transitions.
- * * @see https://m3.material.io/styles/motion/speed/easing
+ * Cubic-bezier easing curve tokens based on Material Design 3.
+ * @see https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
  */
 export const easing = {
-  /**
-   * Emphasized Easing.
-   * * Used for transitions that draw attention, with a snappy takeoff and a very soft landing.
-   * * Equivalent to Cubic Bezier (0.2, 0.0, 0.0, 1.0)
-   */
+  /** Emphasized easing for primary transitions: cubic-bezier(0.2, 0.0, 0.0, 1.0). */
   emphasized: [0.2, 0.0, 0.0, 1.0] as const,
-  /**
-   * Emphasized Decelerate Easing.
-   * * Used for incoming elements that enter the screen.
-   * * Equivalent to Cubic Bezier (0.05, 0.7, 0.1, 1.0)
-   */
+  /** Emphasized decelerate easing for incoming elements: cubic-bezier(0.05, 0.7, 0.1, 1.0). */
   emphasizedDecelerate: [0.05, 0.7, 0.1, 1.0] as const,
-  /**
-   * Emphasized Accelerate Easing.
-   * * Used for outgoing elements that leave the screen permanently.
-   * * Equivalent to Cubic Bezier (0.3, 0.0, 0.8, 0.15)
-   */
+  /** Emphasized accelerate easing for outgoing elements: cubic-bezier(0.3, 0.0, 0.8, 0.15). */
   emphasizedAccelerate: [0.3, 0.0, 0.8, 0.15] as const,
-
-  /**
-   * Standard Easing.
-   * * Used for utilitarian transitions where elements begin and end on screen.
-   * * Equivalent to Cubic Bezier (0.2, 0.0, 0.0, 1.0)
-   */
+  /** Standard easing for utilitarian on-screen transitions: cubic-bezier(0.2, 0.0, 0.0, 1.0). */
   standard: [0.2, 0.0, 0.0, 1.0] as const,
-  /**
-   * Standard Decelerate Easing (formerly LinearOutSlowIn).
-   * * Used for utilitarian incoming elements.
-   * * Equivalent to Cubic Bezier (0.0, 0.0, 0.0, 1.0)
-   */
+  /** Standard decelerate easing for utilitarian incoming elements: cubic-bezier(0.0, 0.0, 0.0, 1.0). */
   standardDecelerate: [0.0, 0.0, 0.0, 1.0] as const,
-  /**
-   * Standard Accelerate Easing (formerly FastOutLinearIn).
-   * * Used for utilitarian outgoing elements.
-   * * Equivalent to Cubic Bezier (0.3, 0.0, 1.0, 1.0)
-   */
+  /** Standard accelerate easing for utilitarian outgoing elements: cubic-bezier(0.3, 0.0, 1.0, 1.0). */
   standardAccelerate: [0.3, 0.0, 1.0, 1.0] as const,
-
-  /** Linear easing (constant velocity) */
+  /** Linear constant-velocity easing: cubic-bezier(0.0, 0.0, 1.0, 1.0). */
   linear: [0.0, 0.0, 1.0, 1.0] as const,
 } as const;

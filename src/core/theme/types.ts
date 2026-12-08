@@ -107,11 +107,4 @@ export interface MateriaTheme {
 export type MateriaThemeMode = "system" | "light" | "dark";
 export type MateriaContrastLevel = "standard" | "medium" | "high";
 
-// TO-DO: extended colors for theme
-export interface ExtendedColorsInput {
-  name: string;
-  value: string; // hex
-  blend: boolean;
-}
-
 export type Tokens = typeof tokens;

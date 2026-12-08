@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { PortalContext } from "./PortalContext";
 import { DEFAULT_PORTAL_HOST_NAME } from "./const";
@@ -11,7 +11,7 @@ export const PortalHost = ({
   const [portals, setPortals] = useState<PortalType[]>([]);
 
   if (!context) {
-    throw new Error("PortalHost must be wrapped in a PortalProvider");
+    throw new Error("PortalHost must be used within a PortalProvider");
   }
 
   useEffect(() => {

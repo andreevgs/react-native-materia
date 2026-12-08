@@ -94,7 +94,7 @@ export const baseScale: TypographyScale = {
   },
 };
 
-export const defaultFontFamily = Platform.select({
+const defaultFontFamily = Platform.select({
   ios: undefined,
   android: "Roboto",
   default: "System",

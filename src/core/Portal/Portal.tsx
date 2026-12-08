@@ -22,25 +22,27 @@ export const Portal = ({
     throw new Error("Portal must be used within a PortalProvider");
   }
 
+  const { addPortal, updatePortal, removePortal } = context;
+
   useEffect(() => {
     const currentChildren = childrenRef.current;
-    context.addPortal(hostName, portalName, currentChildren);
+    addPortal(hostName, portalName, currentChildren);
     syncedChildrenRef.current = currentChildren;
     isMountedRef.current = true;
 
     return () => {
-      context.removePortal(hostName, portalName);
+      removePortal(hostName, portalName);
       isMountedRef.current = false;
       syncedChildrenRef.current = null;
     };
-  }, [context, hostName, portalName]);
+  }, [addPortal, removePortal, hostName, portalName]);
 
   useEffect(() => {
     if (isMountedRef.current && syncedChildrenRef.current !== children) {
       syncedChildrenRef.current = children;
-      context.updatePortal(hostName, portalName, children);
+      updatePortal(hostName, portalName, children);
     }
-  }, [children, context, hostName, portalName]);
+  }, [children, updatePortal, hostName, portalName]);
 
   return null;
 };

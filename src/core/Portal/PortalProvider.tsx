@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from "react";
+import { type ReactNode, useCallback, useMemo, useRef } from "react";
 import { PortalContext } from "./PortalContext";
 import { DEFAULT_PORTAL_Z_INDEX_STEP } from "./const";
 import type {
@@ -23,7 +23,7 @@ export const PortalProvider = ({
   }, []);
 
   const addPortal = useCallback(
-    (hostName: string, name: string, node: React.ReactNode) => {
+    (hostName: string, name: string, node: ReactNode) => {
       const existing = portalsByHost.current[hostName] ?? [];
       const exists = existing.some((item) => item.name === name);
 
@@ -37,7 +37,7 @@ export const PortalProvider = ({
   );
 
   const updatePortal = useCallback(
-    (hostName: string, name: string, node: React.ReactNode) => {
+    (hostName: string, name: string, node: ReactNode) => {
       const existing = portalsByHost.current[hostName];
       if (!existing) return;
 

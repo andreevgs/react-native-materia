@@ -1,3 +1,5 @@
+export type { MateriaProviderProps } from "../core/MateriaProvider";
+
 export type {
   MateriaScheme,
   MateriaSchemes,
@@ -5,6 +7,7 @@ export type {
   MateriaPalettes,
   MateriaCoreColors,
   MateriaThemeMode,
+  MateriaContrastLevel,
   MateriaTheme,
   Tokens,
 } from "../core/theme/types";
@@ -23,5 +26,11 @@ export type {
   MateriaIcon,
   IconSource,
 } from "../core/iconography/types";
+
+export type {
+  PortalProps,
+  PortalHostProps,
+  PortalProviderProps,
+} from "../core/Portal/types";
 
 export type { MateriaIconProps } from "../icons/types";

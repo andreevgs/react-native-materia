@@ -162,6 +162,21 @@ export const ThemeStatus = () => {
 };
 ```
 
+### useMateriaContrastLevel
+
+Returns the active contrast level (`"standard"`, `"medium"`, or `"high"`).
+
+```tsx
+import { useMateriaContrastLevel } from "react-native-materia";
+import { Text } from "react-native";
+
+export const ContrastBadge = () => {
+  const contrastLevel = useMateriaContrastLevel();
+
+  return <Text>Contrast: {contrastLevel}</Text>;
+};
+```
+
 ### useMateriaTypography
 
 Returns the active type scale configurations, including font families, sizes, weights, and line heights.
@@ -186,7 +201,7 @@ import { useMateriaIconography } from "react-native-materia";
 
 export const IconChecker = () => {
   const icons = useMateriaIconography();
-  const CheckIcon = icons.check;
+  const CheckIcon = icons["check-rounded"];
 
   return <CheckIcon />;
 };
