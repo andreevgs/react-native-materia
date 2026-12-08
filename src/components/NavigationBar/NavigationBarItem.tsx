@@ -7,7 +7,7 @@ import Animated, {
   Easing,
 } from "react-native-reanimated";
 import { NavigationBarItemProps } from "./types";
-import { useMateriaColors, useMateriaTokens } from "../../core/MateriaProvider";
+import { useMateriaColors, useMateriaTokens } from "../../core";
 import { Icon } from "../Icon";
 import { useRipple, RippleHost } from "../TouchableRipple";
 import { MateriaText } from "../Text";

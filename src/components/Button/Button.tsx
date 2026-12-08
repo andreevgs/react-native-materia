@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { View, StyleSheet, ActivityIndicator } from "react-native";
 
-import { useMateriaColors, useMateriaTokens } from "../../core/MateriaProvider";
+import { useMateriaColors, useMateriaTokens } from "../../core";
 import { ButtonProps } from "./types";
 import { Icon } from "../Icon";
 import { TouchableRipple } from "../TouchableRipple";

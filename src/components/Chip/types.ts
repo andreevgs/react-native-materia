@@ -46,7 +46,7 @@ export interface FilterChipProps extends BaseChipProps {
   trailingIcon?: IconSource;
   /** Optional handler making the trailing icon an independent button. */
   onTrailingIconPress?: (e: GestureResponderEvent) => void;
-  /** Accessibility label for the interactive trailing icon button. */
+  /** Accessibility label for the interactive trailing icon button. Defaults to `"More options"`. */
   trailingAccessibilityLabel?: string;
 }
 

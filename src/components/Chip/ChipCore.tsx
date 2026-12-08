@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { View, StyleSheet } from "react-native";
 
-import { useMateriaColors, useMateriaTokens } from "../../core/MateriaProvider";
+import { useMateriaColors, useMateriaTokens } from "../../core";
 import { Tokens } from "../../core/theme/types";
 import { RippleHost, useRipple } from "../TouchableRipple";
 import { extractBorderRadiusStyles } from "../TouchableRipple/utils";

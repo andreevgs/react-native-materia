@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
 
-import { useMateriaTokens } from "../../core/MateriaProvider";
+import { useMateriaTokens } from "../../core";
 import { Tokens } from "../../core/theme/types";
 import { Icon } from "../Icon";
-import { TouchableRipple } from "../TouchableRipple/TouchableRipple";
+import { TouchableRipple } from "../TouchableRipple";
 import {
   CHIP_TRAILING_BUTTON_SIZE,
   CHIP_TRAILING_HIT_SLOP_INSETS,

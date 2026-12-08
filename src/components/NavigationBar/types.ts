@@ -8,9 +8,9 @@ export type NavigationRoute = {
   label: string;
   /** Inactive or default icon source. */
   icon?: IconSource;
-  /** Active icon source displayed when tab is selected. */
+  /** Active icon source displayed when tab is selected. Defaults to `icon`. */
   activeIcon?: IconSource;
-  /** Accessibility label for assistive technologies. */
+  /** Accessibility label for assistive technologies. Defaults to `label`. */
   accessibilityLabel?: string;
 };
 

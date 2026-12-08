@@ -1,6 +1,12 @@
 import { Platform, TextStyle } from "react-native";
 import { MateriaTypography, TypographyScale, TypographyVariant } from "./types";
 
+// --- Type Scale ---
+
+/**
+ * Base Material Design 3 typography scale metrics across all 15 text roles.
+ * @see https://m3.material.io/styles/typography/type-scale-tokens
+ */
 export const baseScale: TypographyScale = {
   displayLarge: {
     fontSize: 57,
@@ -94,15 +100,19 @@ export const baseScale: TypographyScale = {
   },
 };
 
+// --- Platform Defaults ---
+
 const defaultFontFamily = Platform.select({
   ios: undefined,
   android: "Roboto",
   default: "System",
 });
 
+/** Common platform text styles applied to normalize vertical rhythm on Android. */
 export const defaultCommonStyles: TextStyle =
   Platform.OS === "android" ? { includeFontPadding: false } : {};
 
+/** Default Material Design 3 typography styles using the platform system font. */
 export const defaultMateriaTypography: MateriaTypography = (
   Object.keys(baseScale) as TypographyVariant[]
 ).reduce((acc, variant) => {

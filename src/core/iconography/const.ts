@@ -20,6 +20,9 @@ import {
   ContentCopyOutlineRoundedIcon,
 } from "../../icons";
 
+// --- Default Iconography ---
+
+/** Built-in Material Symbols rounded iconography registry used by default in MateriaProvider. */
 export const defaultMateriaIconography: MateriaIconography = {
   "arrow-back-rounded": ArrowBackRoundedIcon,
   "arrow-forward-rounded": ArrowForwardRoundedIcon,

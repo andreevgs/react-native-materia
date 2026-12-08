@@ -3,7 +3,7 @@ import { View, StyleSheet } from "react-native";
 import { EdgeInsets, useSafeAreaInsets } from "react-native-safe-area-context";
 import { NavigationBarProps } from "./types";
 import { NavigationBarItem } from "./NavigationBarItem";
-import { useMateriaColors } from "../../core/MateriaProvider";
+import { useMateriaColors } from "../../core";
 import { MateriaScheme } from "../../types";
 import { NAVIGATION_BAR_HEIGHT } from "./const";
 

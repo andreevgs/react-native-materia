@@ -47,7 +47,7 @@ export interface RippleItem {
   uniqueKey: string;
   /** Whether the touch gesture is currently active. */
   isActive: boolean;
-  /** Whether the ripple should accelerate its exit due to newer taps. */
+  /** Whether the ripple should accelerate its exit due to newer taps. Defaults to `false`. */
   isExiting?: boolean;
   /** Touch X coordinate relative to container in dp. */
   x: number;
@@ -79,7 +79,7 @@ export interface RippleProps {
   uniqueKey: string;
   /** Whether the press gesture is still active. */
   isActive: boolean;
-  /** Whether the ripple should accelerate its exit due to newer taps. */
+  /** Whether the ripple should accelerate its exit due to newer taps. Defaults to `false`. */
   isExiting?: boolean;
 }
 

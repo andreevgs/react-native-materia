@@ -11,7 +11,7 @@ import { EdgeInsets, useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppBarProps } from "./types";
 import { APP_BAR_HEIGHT } from "./const";
 import { TextSlot } from "./TextSlot";
-import { useMateriaColors, useMateriaTokens } from "../../core/MateriaProvider";
+import { useMateriaColors, useMateriaTokens } from "../../core";
 import { Tokens } from "../../types";
 
 export const AppBar = ({

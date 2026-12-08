@@ -1,5 +1,11 @@
 import { MateriaTheme } from "./types";
 
+// --- Default Theme ---
+
+/**
+ * Built-in default Material Design 3 theme generated from seed `#769CDF`.
+ * @see https://m3.material.io/styles/color/system/overview
+ */
 export const defaultMateriaTheme: MateriaTheme = {
   description: "Default Materia Theme. Generated using Material Theme Builder.",
   seed: "#769CDF",
