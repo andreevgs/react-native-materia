@@ -31,6 +31,7 @@ export const BottomSheetCore = ({
   dragHandleAccessibilityLabel = BOTTOM_SHEET_DRAG_HANDLE_DEFAULT_ACCESSIBILITY_LABEL,
   zIndex,
   modal = false,
+  animateOnMount = true,
 }: BottomSheetCoreProps) => {
   const colors = useMateriaColors();
   const tokens = useMateriaTokens();
@@ -51,6 +52,7 @@ export const BottomSheetCore = ({
     canDismiss,
     onDismiss,
     onHidden,
+    animateOnMount,
   });
 
   const containerColorStyle = useMemo(

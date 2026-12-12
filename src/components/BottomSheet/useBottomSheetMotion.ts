@@ -22,12 +22,14 @@ export const useBottomSheetMotion = ({
   canDismiss,
   onDismiss,
   onHidden,
+  animateOnMount = true,
 }: UseBottomSheetMotionParams) => {
-  const translateY = useSharedValue(windowHeight);
+  const translateY = useSharedValue(animateOnMount ? windowHeight : 0);
   const dragOffset = useSharedValue(0);
   const sheetHeight = useSharedValue(0);
 
   const hasLaidOutRef = useRef(false);
+  const animateOnMountRef = useRef(animateOnMount);
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
   const onDismissRef = useRef(onDismiss);
@@ -82,6 +84,14 @@ export const useBottomSheetMotion = ({
 
       if (!hasLaidOutRef.current) {
         hasLaidOutRef.current = true;
+
+        if (!animateOnMountRef.current) {
+          if (!visibleRef.current) {
+            onHiddenRef.current?.();
+          }
+          return;
+        }
+
         translateY.value = height;
 
         if (visibleRef.current) {

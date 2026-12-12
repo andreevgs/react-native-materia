@@ -1,10 +1,14 @@
 import { useMemo } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import {
   EdgeInsets,
   SafeAreaInsetsContext,
 } from "react-native-safe-area-context";
-import { useMateriaColors } from "react-native-materia";
+import {
+  PortalHost,
+  PortalProvider,
+  useMateriaColors,
+} from "react-native-materia";
 import { MateriaScheme } from "react-native-materia/types";
 
 const BOTTOM_FRAME_INSETS: EdgeInsets = {
@@ -16,17 +20,24 @@ const BOTTOM_FRAME_INSETS: EdgeInsets = {
 
 interface DeviceFrameBottomProps {
   children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
 }
 
-export const DeviceFrameBottom = ({ children }: DeviceFrameBottomProps) => {
+export const DeviceFrameBottom = ({
+  children,
+  style,
+}: DeviceFrameBottomProps) => {
   const colors = useMateriaColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
   return (
-    <View style={styles.deviceFrame}>
-      <SafeAreaInsetsContext.Provider value={BOTTOM_FRAME_INSETS}>
-        {children}
-      </SafeAreaInsetsContext.Provider>
+    <View style={[styles.deviceFrame, style]}>
+      <PortalProvider>
+        <SafeAreaInsetsContext.Provider value={BOTTOM_FRAME_INSETS}>
+          {children}
+          <PortalHost />
+        </SafeAreaInsetsContext.Provider>
+      </PortalProvider>
       <View style={styles.gestureBar} pointerEvents="none">
         <View style={styles.gestureHandle} />
       </View>
@@ -54,7 +65,7 @@ const createStyles = (colors: MateriaScheme) =>
       position: "absolute",
       bottom: 0,
       left: 0,
-      zIndex: 1,
+      zIndex: 1000,
       height: 24,
       alignItems: "center",
       justifyContent: "center",

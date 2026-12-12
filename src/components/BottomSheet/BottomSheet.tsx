@@ -7,17 +7,24 @@ export const BottomSheet = ({
   ...props
 }: BottomSheetProps) => {
   const [mounted, setMounted] = useState(visible);
+  const [animateOnMount, setAnimateOnMount] = useState(!visible);
   if (visible && !mounted) {
     setMounted(true);
   }
 
   const handleHidden = useCallback(() => {
     setMounted(false);
+    setAnimateOnMount(true);
   }, []);
 
   if (!mounted) return null;
 
   return (
-    <BottomSheetCore {...props} visible={visible} onHidden={handleHidden} />
+    <BottomSheetCore
+      {...props}
+      visible={visible}
+      animateOnMount={animateOnMount}
+      onHidden={handleHidden}
+    />
   );
 };
