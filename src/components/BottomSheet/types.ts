@@ -13,6 +13,8 @@ export interface UseBottomSheetMotionParams {
   onDismiss?: () => void;
   /** Callback invoked after the exit animation finishes while hidden. */
   onHidden?: () => void;
+  /** Whether the sheet animates in from offscreen on initial layout. Defaults to `true`. */
+  animateOnMount?: boolean;
 }
 
 /** Props for the BottomSheetDragHandle sub-component. */
@@ -43,12 +45,14 @@ export interface BottomSheetCoreProps {
   zIndex?: number;
   /** Internal flag indicating modal dialog semantics and full-height bottom alignment. Defaults to `false`. */
   modal?: boolean;
+  /** Internal flag controlling whether the sheet animates in on initial layout. Defaults to `true`. */
+  animateOnMount?: boolean;
 }
 
 /** Public props for the standalone standard BottomSheet component. */
 export type BottomSheetProps = Omit<
   BottomSheetCoreProps,
-  "modal" | "onHidden"
+  "modal" | "onHidden" | "animateOnMount"
 >;
 
 /** Minimal web keyboard event shape for Escape key handling without DOM lib dependency. */
