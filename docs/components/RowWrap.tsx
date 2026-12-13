@@ -16,5 +16,6 @@ const createStyles = (tokens: Tokens) =>
       flexDirection: "row",
       gap: tokens.spacing.m,
       flexWrap: "wrap",
+      flexShrink: 1,
     },
   });

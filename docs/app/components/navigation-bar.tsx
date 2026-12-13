@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { StyleSheet } from "react-native";
 import Head from "expo-router/head";
 import Svg, { Path } from "react-native-svg";
 import { NavigationBar } from "react-native-materia";
@@ -146,7 +147,7 @@ const NavigationBarPage = () => {
         content={navigationBarContent}
         slots={{
           DEMO_MAIN: (
-            <Figure style={{ paddingTop: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom>
                 <NavigationBar
                   routes={MAIN_ROUTES}
@@ -157,7 +158,7 @@ const NavigationBarPage = () => {
             </Figure>
           ),
           DEMO_ICONS: (
-            <Figure style={{ paddingTop: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom>
                 <NavigationBar
                   routes={ICON_VARIATION_ROUTES}
@@ -168,7 +169,7 @@ const NavigationBarPage = () => {
             </Figure>
           ),
           DEMO_FIVE_ROUTES: (
-            <Figure style={{ paddingTop: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom>
                 <NavigationBar
                   routes={FIVE_ROUTES}
@@ -179,7 +180,7 @@ const NavigationBarPage = () => {
             </Figure>
           ),
           DEMO_CUSTOM_ICONS: (
-            <Figure style={{ paddingTop: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom>
                 <NavigationBar
                   routes={CUSTOM_ICON_ROUTES}
@@ -194,5 +195,11 @@ const NavigationBarPage = () => {
     </PageContent>
   );
 };
+
+const styles = StyleSheet.create({
+  figure: {
+    paddingTop: 0,
+  },
+});
 
 export default NavigationBarPage;

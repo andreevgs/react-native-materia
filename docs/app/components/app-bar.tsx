@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import Head from "expo-router/head";
-import { NativeScrollEvent, NativeSyntheticEvent, View } from "react-native";
+import {
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  View,
+  StyleSheet,
+} from "react-native";
 import { AppBar, IconButton } from "react-native-materia";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
@@ -26,7 +31,7 @@ const AppBarPage = () => {
         content={appBarContent}
         slots={{
           DEMO_MAIN: (
-            <Figure style={{ paddingBottom: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
                   style={{
@@ -42,7 +47,7 @@ const AppBarPage = () => {
             </Figure>
           ),
           DEMO_LEADING: (
-            <Figure style={{ paddingBottom: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
                   style={{
@@ -58,7 +63,7 @@ const AppBarPage = () => {
             </Figure>
           ),
           DEMO_SUBTITLE: (
-            <Figure style={{ paddingBottom: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
                   style={{
@@ -75,7 +80,7 @@ const AppBarPage = () => {
             </Figure>
           ),
           DEMO_TRAILING: (
-            <Figure style={{ paddingBottom: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
                   style={{
@@ -98,7 +103,7 @@ const AppBarPage = () => {
             </Figure>
           ),
           DEMO_SCROLLED: (
-            <Figure style={{ paddingBottom: 0 }}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
                   style={{
@@ -133,5 +138,11 @@ const AppBarPage = () => {
     </PageContent>
   );
 };
+
+const styles = StyleSheet.create({
+  figure: {
+    paddingBottom: 0,
+  },
+});
 
 export default AppBarPage;

@@ -37,7 +37,7 @@ const BottomSheetPage = () => {
         content={bottomSheetContent}
         slots={{
           DEMO_MAIN: (
-            <Figure style={styles.figure}>
+            <Figure contentContainerStyle={styles.figure}>
               <RowWrap style={styles.deviceRow}>
                 <DeviceFrameBottom style={styles.frame}>
                   <BottomSheet style={styles.compactSheet}>
@@ -69,7 +69,7 @@ const BottomSheetPage = () => {
             </Figure>
           ),
           DEMO_MAIN_SMALL_SECONDARY: isSmallScreen ? (
-            <Figure style={styles.figure}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom style={styles.frame}>
                 <View style={styles.frameContent}>
                   <Button
@@ -91,7 +91,7 @@ const BottomSheetPage = () => {
             </Figure>
           ) : null,
           DEMO_STANDARD: (
-            <Figure style={styles.figure}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom style={styles.frame}>
                 <BottomSheet style={styles.compactSheet}>
                   <View style={styles.emptySheet} />
@@ -100,7 +100,7 @@ const BottomSheetPage = () => {
             </Figure>
           ),
           DEMO_MODAL: (
-            <Figure style={styles.figure}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom style={styles.frame}>
                 <View style={styles.frameContent}>
                   <Button mode="filled" onPress={() => setModalVisible(true)}>
@@ -119,7 +119,7 @@ const BottomSheetPage = () => {
             </Figure>
           ),
           DEMO_DRAG_HANDLE: (
-            <Figure style={styles.figure}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom style={styles.frame}>
                 <BottomSheet showDragHandle={false} style={styles.compactSheet}>
                   <View style={styles.emptySheet} />
@@ -128,7 +128,7 @@ const BottomSheetPage = () => {
             </Figure>
           ),
           DEMO_NON_DISMISSIBLE: (
-            <Figure style={styles.figure}>
+            <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameBottom style={styles.frame}>
                 <ModalBottomSheet visible style={styles.compactSheet}>
                   <View style={styles.emptySheet} />
