@@ -9,7 +9,7 @@ import {
   AccessibilityState,
 } from "react-native";
 import type { IconSource } from "../../types";
-import type { RippleTriggerHandlers } from "../TouchableRipple";
+import type { RippleTriggerHandlers } from "../TouchableRipple/types";
 
 /** Semantic Material Design 3 chip variants. */
 export type ChipVariant = "assist" | "filter" | "input" | "suggestion";

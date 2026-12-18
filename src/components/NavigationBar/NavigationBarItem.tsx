@@ -9,7 +9,8 @@ import Animated, {
 import { NavigationBarItemProps } from "./types";
 import { useMateriaColors, useMateriaTokens } from "../../core";
 import { Icon } from "../Icon";
-import { useRipple, RippleHost } from "../TouchableRipple";
+import { useRipple } from "../TouchableRipple/useRipple";
+import { RippleHost } from "../TouchableRipple/RippleHost";
 import { MateriaText } from "../Text";
 import { Tokens } from "../../types";
 import { INDICATOR_WIDTH, INDICATOR_HEIGHT, webTouchStyle } from "./const";
