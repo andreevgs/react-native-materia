@@ -53,9 +53,11 @@ The markdown file handles text explanations, conceptual architecture, and static
   - Open `# <TopicTitle>` with 1–2 direct sentences stating what the subsystem does and what problem or capability it handles.
   - Avoid boilerplate phrasing and hype adjectives (`"seamlessly"`, `"mathematically balanced"`, `"fluid"`, `"comprehensive suite"`, `"total control"`).
 - **Code Snippets**:
-  - Use standard markdown code fences (e.g., ` ```tsx `, ` ```bash `, ` ```js `).
-  - Always write complete, copy-pasteable snippets rather than truncating with `...`.
-  - When examples define layout spacing or `StyleSheet` rules, prefer `useMateriaTokens()` with a memoized `createStyles(tokens)` factory over hardcoded magic numbers, and reuse `styles.<name>` in follow-up snippets on the same page instead of repeating style blocks.
+  - Use standard markdown code fences (e.g., ` ```tsx `, ` ```bash `, ` ```js `), never truncate with `...`, use `import type` for type-only imports, and omit redundant `import React from "react"` (React 18+ automatic JSX runtime; import only hooks when used).
+  - **Complete snippets**: About pages (Getting Started, Provider, Theming, Portal, Typography, etc.) generally use complete, self-contained snippets (imports + component) because the surrounding setup is itself the subject of the example. Complete snippets must never reference undefined `styles` or `colors`.
+  - **Styles and colors**: Omit styles unrelated to the topic of the example. When layout styling is unavoidable, use a plain `StyleSheet.create` at the bottom of the snippet without hooks. Use `createStyles(tokens)` (or `createStyles(tokens, colors)`) with `useMemo` only when the example specifically demonstrates styling with theme colors or design tokens. Never hardcode `rgba` or hex colors—always read colors from the theme so dark mode works.
+  - **Numbers and default props**: Keep numeric literals that are the subject of the example. In `createStyles(tokens)`, use tokens for spacing/radii; in plain `StyleSheet.create`, one-off layout numbers (`gap: 16`, `padding: 16`) may stay as literals—extract named constants only for repeated or non-obvious semantic values (e.g., `SCRIM_OPACITY = 0.32`). Omit default prop values unless the example is specifically about that prop.
+  - **Brevity**: Never bloat a snippet just to satisfy rules mechanically (for example, do not introduce `useMemo` + `useMateriaTokens` or extract helper wrapper components just to replace one `gap` or `padding` value in a provider setup snippet). Prefer a targeted edit (plain `StyleSheet.create`) over expanding a simple example into a large component.
 
 ## 3. React Page Guidelines (`docs/app/about/*.tsx`)
 The React page imports the markdown content and renders it via `MarkdownRenderer`, optionally providing live components for defined slots.
