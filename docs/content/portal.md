@@ -1,6 +1,6 @@
 # Portal
 
-The portal system allows floating and overlay UI elements to render at the top of the component tree without losing React context or breaking component lifecycle. It solves view clipping and z-index stacking constraints in complex user interfaces.
+The portal system renders floating and overlay UI elements at the top of the view hierarchy while their props, state, and lifecycle stay owned by the component that declares them. It solves view clipping and z-index stacking constraints in complex user interfaces.
 
 ## Overview
 
@@ -15,7 +15,6 @@ The system consists of three coordinated primitives. `PortalProvider` manages po
 To enable portals across your application, wrap your view hierarchy with `PortalProvider` and mount a `PortalHost` at the root of your layout, typically just inside your `MateriaProvider`:
 
 ```tsx
-import React from "react";
 import { MateriaProvider, PortalProvider, PortalHost } from "react-native-materia";
 import { StatusBar } from "react-native";
 import { MainNavigation } from "./navigation";
@@ -42,9 +41,8 @@ Portals are the foundational primitive for creating overlay components such as d
 The following example demonstrates building a reusable `CustomDialog` component and consuming it from a screen:
 
 ```tsx
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { View, StyleSheet } from "react-native";
-import Color from "color";
 import {
   Portal,
   Button,
@@ -52,7 +50,9 @@ import {
   useMateriaColors,
   useMateriaTokens,
 } from "react-native-materia";
-import { Tokens, MateriaScheme } from "react-native-materia/types";
+import type { Tokens, MateriaScheme } from "react-native-materia/types";
+
+const SCRIM_OPACITY = 0.32;
 
 interface CustomDialogProps {
   visible: boolean;
@@ -62,16 +62,17 @@ interface CustomDialogProps {
 export const CustomDialog = ({ visible, onDismiss }: CustomDialogProps) => {
   const colors = useMateriaColors();
   const tokens = useMateriaTokens();
-  const styles = useMemo(() => createStyle(tokens, colors), [tokens, colors]);
+  const styles = useMemo(() => createStyles(tokens, colors), [tokens, colors]);
 
   if (!visible) return null;
 
   return (
     <Portal>
-      <View style={styles.scrim}>
+      <View style={styles.overlay}>
+        <View style={styles.scrim} />
         <View style={styles.dialog}>
           <MateriaText variant="headlineSmall">Confirm Action</MateriaText>
-          <MateriaText variant="bodyMedium">
+          <MateriaText>
             This dialog is declared inside the local component, but renders into the root host.
           </MateriaText>
           <Button mode="text" onPress={onDismiss}>
@@ -83,16 +84,22 @@ export const CustomDialog = ({ visible, onDismiss }: CustomDialogProps) => {
   );
 };
 
-const createStyle = (tokens: Tokens, colors: MateriaScheme) =>
+const createStyles = (tokens: Tokens, colors: MateriaScheme) =>
   StyleSheet.create({
-    scrim: {
+    overlay: {
       ...StyleSheet.absoluteFillObject,
-      backgroundColor: Color(colors.scrim).alpha(0.32).rgb().string(),
       justifyContent: "center",
       alignItems: "center",
+      padding: tokens.spacing.xl,
+    },
+    scrim: {
+      ...StyleSheet.absoluteFillObject,
+      backgroundColor: colors.scrim,
+      opacity: SCRIM_OPACITY,
     },
     dialog: {
-      width: 320,
+      width: "100%",
+      maxWidth: 560,
       padding: tokens.spacing.xl,
       borderRadius: tokens.shape.extraLarge,
       backgroundColor: colors.surfaceContainerHigh,
@@ -104,7 +111,7 @@ const createStyle = (tokens: Tokens, colors: MateriaScheme) =>
 Screen components can now render `CustomDialog` directly in their JSX tree without worrying about layout boundaries, parent clipping, or `zIndex` conflicts:
 
 ```tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { Button } from "react-native-materia";
 import { CustomDialog } from "./CustomDialog";
@@ -138,7 +145,6 @@ By default, portals target the default root host named `"root"`. When building c
 To target a custom host, specify matching names on `PortalHost` and `Portal`:
 
 ```tsx
-import React from "react";
 import { View, StyleSheet } from "react-native";
 import { Portal, PortalHost, MateriaText } from "react-native-materia";
 
@@ -185,6 +191,14 @@ Each portal mounted into a host receives an incremental `zIndex` based on its mo
 ### Non-blocking Touch Handling
 
 The host container and individual portal wrappers use `pointerEvents="box-none"`. Touches over transparent areas pass directly through to underlying views, while interactive elements within the portal capture touch events normally.
+
+## Context Boundaries
+
+Portal content is rendered by `PortalHost`, so it reads React context from the host's position in the tree rather than from the place where `Portal` is declared.
+
+Because the root `PortalHost` is mounted inside `MateriaProvider`, theme hooks such as `useMateriaColors` and `useMateriaTokens` work inside portal content as usual. Context providers declared between `PortalHost` and `Portal`, such as navigation containers or screen-level state providers, are not available inside the portal.
+
+To use values from those providers, read them in the component that declares `Portal` and pass them down as props, or mount a named `PortalHost` inside the required providers and target it with `hostName`.
 
 ## Portal Props
 

@@ -8,7 +8,7 @@ React Native Materia is a React Native UI library built on the [Material Design 
 
 Material Design 3 emphasizes expressive, dynamic, and accessible interfaces. React Native Materia is engineered around these core tenets by treating color, motion, shape, and spatial elevation as unified primitives rather than disconnected styling rules.
 
-Components are designed to be composable and predictable. Rather than imposing rigid constraints, the design system provides flexible primitives that seamlessly adapt to custom branding requirements and user accessibility preferences.
+Components are designed to be composable and predictable. Rather than imposing rigid constraints, the design system provides flexible primitives that adapt to custom branding requirements and user accessibility preferences.
 
 ## Following Design Guidelines
 
@@ -20,7 +20,7 @@ The library handles the technical implementation, such as contrast balancing, to
 
 At the center of the library is `MateriaProvider`, an unopinionated runtime root that coordinates dynamic theme schemes, the 8dp baseline grid spacing scale, fifteen typography roles, and a centralized iconography registry.
 
-Overlay elements such as modal dialogs, menus, and bottom sheets are managed through the built-in portal subsystem. This ensures floating elements render at the top of the view hierarchy without detached React contexts or layout clipping issues.
+Overlay elements such as modal bottom sheets are managed through the built-in portal subsystem. This ensures floating elements render at the top of the view hierarchy without parent clipping or z-index conflicts.
 
 ## Performance and Native Motion
 
@@ -34,4 +34,4 @@ To begin building with React Native Materia, visit the [Getting Started](/about/
 
 Understand the foundational architecture through dedicated guides covering the [Provider](/about/provider), the dynamic [Theming](/about/theming) engine, spatial [Tokens](/about/tokens), the fifteen-variant [Typography](/about/typography) scale, extensible [Iconography](/about/iconography), and the [Portal](/about/portal) overlay subsystem.
 
-Explore the component library through comprehensive references for [App Bar](/components/app-bar), [Bottom Sheet](/components/bottom-sheet), [Button](/components/button), [Chip](/components/chip), [Icon Button](/components/icon-button), [Icon](/components/icon), [List](/components/list), [Navigation Bar](/components/navigation-bar), [Switch](/components/switch), [Text](/components/text), [TextField](/components/text-field), and [Touchable Ripple](/components/touchable-ripple).
+Explore the component library through references for [App Bar](/components/app-bar), [Bottom Sheet](/components/bottom-sheet), [Button](/components/button), [Chip](/components/chip), [Icon Button](/components/icon-button), [Icon](/components/icon), [List](/components/list), [Navigation Bar](/components/navigation-bar), [Switch](/components/switch), [Text](/components/text), [Text Field](/components/text-field), and [Touchable Ripple](/components/touchable-ripple).

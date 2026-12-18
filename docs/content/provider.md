@@ -8,15 +8,15 @@ Wrapping your application in `MateriaProvider` enables dynamic theme switching b
 
 It distributes design tokens across your component tree for consistent spacing, shape radii, state opacities, and animation durations according to Material Design 3 specifications.
 
-The provider also initializes typography scales, manages a global iconography registry for overriding default icons, and wraps the application in `GestureHandlerRootView` to ensure swipe gestures and bottom sheet interactions work out of the box.
+The provider also initializes typography scales, manages a global iconography registry for overriding default icons, and wraps the application in `GestureHandlerRootView` so swipe gestures and bottom sheet interactions work without additional setup.
 
 ## Usage
 
 Place `MateriaProvider` at the very root of your component tree, typically in `App.tsx` or your root layout:
 
 ```tsx
-import { MateriaProvider, Button, MateriaText } from "react-native-materia";
 import { View, StyleSheet } from "react-native";
+import { MateriaProvider, Button, MateriaText } from "react-native-materia";
 
 export default function App() {
   return (
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
 
 ## Gesture Handling
 
-`MateriaProvider` automatically wraps its children with `GestureHandlerRootView` from `react-native-gesture-handler` with style `flex: 1`. This ensures touch events, pan gestures, and sheet dismissal interactions operate seamlessly without requiring manual gesture root setup in your application.
+`MateriaProvider` automatically wraps its children with `GestureHandlerRootView` from `react-native-gesture-handler` with style `flex: 1`. Touch events, pan gestures, and sheet dismissal interactions therefore work without a manual gesture root setup in your application.
 
 ## Props
 
@@ -213,11 +213,16 @@ Returns the complete raw theme object containing light and dark schemes, core se
 
 ```tsx
 import { useMateriaTheme } from "react-native-materia";
+import { Text } from "react-native";
 
 export const ThemeInspector = () => {
   const theme = useMateriaTheme();
 
-  return null;
+  return (
+    <Text>
+      Seed: {theme.seed}, primary tone 40: {theme.palettes.primary["40"]}
+    </Text>
+  );
 };
 ```
 

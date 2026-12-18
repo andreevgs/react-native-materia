@@ -1,6 +1,6 @@
 # Text
 
-The `Text` component is exported as `MateriaText` to avoid naming collisions with React Native's built-in `Text`. It applies typographic roles from the active theme's type scale and defaults text color to `colors.onSurface`.
+The `Text` component is exported as `MateriaText` to avoid naming collisions with React Native's built-in `Text`. It applies typographic roles from the active theme's type scale and applies the primary content color of the active theme.
 
 <!-- SLOT: DEMO_MAIN -->
 
@@ -9,7 +9,6 @@ The `Text` component is exported as `MateriaText` to avoid naming collisions wit
 Import `MateriaText` from `react-native-materia`. When rendered without an explicit variant, the component defaults to the standard `"bodyMedium"` style:
 
 ```tsx
-import React from "react";
 import { MateriaText } from "react-native-materia";
 
 export const Example = () => (
@@ -85,12 +84,11 @@ Label styles are utilitarian styles applied to button text, chips, input field l
 
 ## Colors and Styling
 
-By default, `MateriaText` inherits the primary content color `colors.onSurface` from the active theme. You can tint text using colors from `useMateriaColors()` or override styling via the `style` prop.
+By default, `MateriaText` uses the primary content color of the active theme. You can tint text using colors from `useMateriaColors()` or override styling via the `style` prop.
 
 <!-- SLOT: DEMO_COLORS -->
 
 ```tsx
-import React from "react";
 import { MateriaText, useMateriaColors } from "react-native-materia";
 
 export const ColoredTextExample = () => {
@@ -98,13 +96,13 @@ export const ColoredTextExample = () => {
 
   return (
     <>
-      <MateriaText variant="bodyMedium" style={{ color: colors.primary }}>
+      <MateriaText style={{ color: colors.primary }}>
         Primary colored text
       </MateriaText>
-      <MateriaText variant="bodyMedium" style={{ color: colors.error }}>
+      <MateriaText style={{ color: colors.error }}>
         Error colored text
       </MateriaText>
-      <MateriaText variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>
+      <MateriaText style={{ color: colors.onSurfaceVariant }}>
         Secondary variant text
       </MateriaText>
     </>
@@ -119,7 +117,7 @@ Accessibility font scaling is enabled by default. The component sets `maxFontSiz
 You can customize or lift this ceiling by specifying `maxFontSizeMultiplier` directly on the component:
 
 ```tsx
-<MateriaText variant="bodyMedium" maxFontSizeMultiplier={2.0}>
+<MateriaText maxFontSizeMultiplier={2.0}>
   Accessible scalable text
 </MateriaText>
 ```

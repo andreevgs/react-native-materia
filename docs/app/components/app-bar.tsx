@@ -14,6 +14,9 @@ import appBarContent from "@/content/app-bar.md";
 import { DeviceFrameTop } from "@/components/DeviceFrameTop";
 import { ScrollView } from "react-native-gesture-handler";
 
+const STATUS_BAR_HEIGHT = 32;
+const APP_BAR_HEIGHT = 64;
+
 const AppBarPage = () => {
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -34,10 +37,7 @@ const AppBarPage = () => {
             <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
-                  style={{
-                    minHeight: 96,
-                    paddingTop: 32,
-                  }}
+                  style={styles.appBar}
                   headline="App Bar"
                   leading={
                     <IconButton icon="arrow-back-rounded" onPress={() => {}} />
@@ -50,10 +50,7 @@ const AppBarPage = () => {
             <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
-                  style={{
-                    minHeight: 96,
-                    paddingTop: 32,
-                  }}
+                  style={styles.appBar}
                   headline="App Bar"
                   leading={
                     <IconButton icon="menu-rounded" onPress={() => {}} />
@@ -66,10 +63,7 @@ const AppBarPage = () => {
             <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
-                  style={{
-                    minHeight: 96,
-                    paddingTop: 32,
-                  }}
+                  style={styles.appBar}
                   headline="App Bar"
                   subtitle="With Subtitle"
                   leading={
@@ -83,10 +77,7 @@ const AppBarPage = () => {
             <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
-                  style={{
-                    minHeight: 96,
-                    paddingTop: 32,
-                  }}
+                  style={styles.appBar}
                   headline="App Bar"
                   subtitle="With Subtitle"
                   leading={
@@ -106,10 +97,7 @@ const AppBarPage = () => {
             <Figure contentContainerStyle={styles.figure}>
               <DeviceFrameTop>
                 <AppBar
-                  style={{
-                    minHeight: 96,
-                    paddingTop: 32,
-                  }}
+                  style={styles.appBar}
                   isScrolled={isScrolled}
                   headline="App Bar"
                   subtitle="With Subtitle"
@@ -142,6 +130,10 @@ const AppBarPage = () => {
 const styles = StyleSheet.create({
   figure: {
     paddingBottom: 0,
+  },
+  appBar: {
+    minHeight: STATUS_BAR_HEIGHT + APP_BAR_HEIGHT,
+    paddingTop: STATUS_BAR_HEIGHT,
   },
 });
 

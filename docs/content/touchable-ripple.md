@@ -9,27 +9,39 @@ TouchableRipple is a pressable surface primitive that renders interaction state 
 Import `TouchableRipple` from `react-native-materia` and wrap any content or surface component:
 
 ```tsx
-import React from "react";
-import { StyleSheet, View } from "react-native";
-import { TouchableRipple, MateriaText } from "react-native-materia";
+import { useMemo } from "react";
+import { StyleSheet } from "react-native";
+import {
+  TouchableRipple,
+  MateriaText,
+  useMateriaColors,
+  useMateriaTokens,
+} from "react-native-materia";
+import type { MateriaScheme, Tokens } from "react-native-materia/types";
 
-export const Example = () => (
-  <TouchableRipple
-    onPress={() => console.log("Pressed")}
-    style={styles.surface}
-  >
-    <MateriaText variant="bodyLarge">Tap anywhere on surface</MateriaText>
-  </TouchableRipple>
-);
+export const Example = () => {
+  const colors = useMateriaColors();
+  const tokens = useMateriaTokens();
+  const styles = useMemo(() => createStyles(tokens, colors), [tokens, colors]);
 
-const styles = StyleSheet.create({
-  surface: {
-    padding: 24,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "rgba(0, 0, 0, 0.12)",
-  },
-});
+  return (
+    <TouchableRipple
+      onPress={() => console.log("Pressed")}
+      style={styles.surface}
+    >
+      <MateriaText variant="bodyLarge">Tap anywhere on surface</MateriaText>
+    </TouchableRipple>
+  );
+};
+
+const createStyles = (tokens: Tokens, colors: MateriaScheme) =>
+  StyleSheet.create({
+    surface: {
+      padding: tokens.spacing.l,
+      borderRadius: tokens.shape.large,
+      backgroundColor: colors.surfaceContainer,
+    },
+  });
 ```
 
 ## Bounded and Borderless
@@ -43,7 +55,7 @@ By default, the ripple animation is bounded and strictly clipped to the containe
 <!-- SLOT: DEMO_BOUNDED -->
 
 ```tsx
-<TouchableRipple style={styles.card} onPress={() => {}}>
+<TouchableRipple style={styles.surface} onPress={() => {}}>
   <MateriaText variant="titleMedium">Bounded Surface</MateriaText>
 </TouchableRipple>
 ```
@@ -55,52 +67,95 @@ Setting `borderless` to `true` allows the ripple to expand outside the component
 <!-- SLOT: DEMO_BORDERLESS -->
 
 ```tsx
-<TouchableRipple borderless style={styles.circle} onPress={() => {}}>
-  <Icon source="settings-outline-rounded" size={24} />
-</TouchableRipple>
+import { StyleSheet } from "react-native";
+import { TouchableRipple, Icon } from "react-native-materia";
+
+const CIRCLE_SIZE = 48;
+
+export const BorderlessRippleExample = () => (
+  <TouchableRipple borderless style={styles.circle} onPress={() => {}}>
+    <Icon source="settings-outline-rounded" />
+  </TouchableRipple>
+);
+
+const styles = StyleSheet.create({
+  circle: {
+    width: CIRCLE_SIZE,
+    height: CIRCLE_SIZE,
+    borderRadius: CIRCLE_SIZE / 2,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});
 ```
 
 ## Custom Colors
 
-By default, the ripple wave and state layers inherit `colors.onSurface` from the active theme. You can provide any custom color string using the `rippleColor` prop. The component automatically computes the appropriate semi-transparent state layer opacities for hover, focus, and press states.
+By default, the ripple wave and state layers use the default content color of the active theme. You can provide any custom color string using the `rippleColor` prop. The component automatically computes the appropriate semi-transparent state layer opacities for hover, focus, and press states.
 
 <!-- SLOT: DEMO_COLORS -->
 
 ```tsx
-import React from "react";
+import { useMemo } from "react";
+import { StyleSheet } from "react-native";
 import {
   TouchableRipple,
   MateriaText,
   useMateriaColors,
+  useMateriaTokens,
 } from "react-native-materia";
+import type { MateriaScheme, Tokens } from "react-native-materia/types";
 
 export const ColoredRippleDemo = () => {
   const colors = useMateriaColors();
+  const tokens = useMateriaTokens();
+  const styles = useMemo(() => createStyles(tokens, colors), [tokens, colors]);
 
   return (
     <>
       <TouchableRipple
         rippleColor={colors.primary}
-        style={styles.surface}
+        style={[styles.card, styles.primaryCard]}
         onPress={() => {}}
       >
-        <MateriaText variant="bodyMedium" style={{ color: colors.primary }}>
+        <MateriaText variant="labelLarge" style={styles.primaryLabel}>
           Primary Color
         </MateriaText>
       </TouchableRipple>
 
       <TouchableRipple
         rippleColor={colors.error}
-        style={styles.surface}
+        style={[styles.card, styles.errorCard]}
         onPress={() => {}}
       >
-        <MateriaText variant="bodyMedium" style={{ color: colors.error }}>
+        <MateriaText variant="labelLarge" style={styles.errorLabel}>
           Error Color
         </MateriaText>
       </TouchableRipple>
     </>
   );
 };
+
+const createStyles = (tokens: Tokens, colors: MateriaScheme) =>
+  StyleSheet.create({
+    card: {
+      paddingHorizontal: tokens.spacing.l,
+      paddingVertical: tokens.spacing.m,
+      borderRadius: tokens.shape.medium,
+    },
+    primaryCard: {
+      backgroundColor: colors.primaryContainer,
+    },
+    primaryLabel: {
+      color: colors.onPrimaryContainer,
+    },
+    errorCard: {
+      backgroundColor: colors.errorContainer,
+    },
+    errorLabel: {
+      color: colors.onErrorContainer,
+    },
+  });
 ```
 
 ## State Layers
@@ -111,7 +166,7 @@ TouchableRipple incorporates the Material Design 3 interaction state model. On d
 
 ```tsx
 <TouchableRipple style={styles.surface} disabled onPress={() => {}}>
-  <MateriaText variant="bodyMedium">Disabled Surface</MateriaText>
+  <MateriaText>Disabled Surface</MateriaText>
 </TouchableRipple>
 ```
 
@@ -131,7 +186,7 @@ Default value: `false`
 
 `string`
 
-Custom color applied to the ripple wave and interaction state layers. When omitted, defaults to `colors.onSurface` from the active theme.
+Custom color applied to the ripple wave and interaction state layers. When omitted, the default content color of the active theme is used.
 
 ### disabled
 
@@ -181,7 +236,7 @@ Default value: `"none"`
 
 Delay in milliseconds before showing the ripple wave on touch down. Useful on touch screens to prevent ripples from triggering during scroll gestures.
 
-Default value: `150` on mobile, `0` on web
+Default value: `0` on web and Android when native ripple is enabled, `150` on iOS or when using the SVG fallback
 
 ## Inherited Props
 

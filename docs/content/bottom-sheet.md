@@ -11,7 +11,7 @@ Bottom sheets are surfaces anchored to the bottom edge of the screen that displa
 Import `BottomSheet` from `react-native-materia` and place it at the bottom of your screen layout:
 
 ```tsx
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { BottomSheet, useMateriaTokens } from "react-native-materia";
 import type { Tokens } from "react-native-materia/types";
@@ -53,17 +53,11 @@ Bottom sheets are available as an inline standard sheet and a modal overlay shee
 <!-- SLOT: DEMO_STANDARD -->
 
 ```tsx
-import React from "react";
-import { View } from "react-native";
-import { BottomSheet } from "react-native-materia";
-
-export const StandardSheetExample = () => (
-  <View style={styles.screen}>
-    <BottomSheet>
-      <View style={styles.content} />
-    </BottomSheet>
-  </View>
-);
+<View style={styles.screen}>
+  <BottomSheet>
+    <View style={styles.content} />
+  </BottomSheet>
+</View>
 ```
 
 ### Modal
@@ -73,8 +67,8 @@ export const StandardSheetExample = () => (
 <!-- SLOT: DEMO_MODAL -->
 
 ```tsx
-import React, { useState } from "react";
-import { View } from "react-native";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 import { Button, ModalBottomSheet } from "react-native-materia";
 
 export const ModalSheetExample = () => {
@@ -92,6 +86,13 @@ export const ModalSheetExample = () => {
     </>
   );
 };
+
+const styles = StyleSheet.create({
+  content: {
+    height: 104,
+    padding: 16,
+  },
+});
 ```
 
 ## Drag Handle
@@ -103,17 +104,11 @@ Set `showDragHandle` to `false` when the sheet supplies its own header or does n
 <!-- SLOT: DEMO_DRAG_HANDLE -->
 
 ```tsx
-import React from "react";
-import { View } from "react-native";
-import { BottomSheet } from "react-native-materia";
-
-export const NoDragHandleExample = () => (
-  <View style={styles.screen}>
-    <BottomSheet showDragHandle={false}>
-      <View style={styles.content} />
-    </BottomSheet>
-  </View>
-);
+<View style={styles.screen}>
+  <BottomSheet showDragHandle={false}>
+    <View style={styles.content} />
+  </BottomSheet>
+</View>
 ```
 
 ## Dismissal and Persistence
@@ -125,22 +120,16 @@ Omitting `onDismiss` keeps the sheet persistent and disables gesture and backdro
 <!-- SLOT: DEMO_NON_DISMISSIBLE -->
 
 ```tsx
-import React from "react";
-import { View } from "react-native";
-import { ModalBottomSheet } from "react-native-materia";
-
-export const NonDismissibleExample = () => (
-  <ModalBottomSheet visible>
-    <View style={styles.content} />
-  </ModalBottomSheet>
-);
+<ModalBottomSheet visible>
+  <View style={styles.content} />
+</ModalBottomSheet>
 ```
 
 ## Layout and Safe Area
 
 On compact screens up to 640dp wide, bottom sheets span the full viewport width with at least 72dp of clearance from the top edge. On wider screens above 640dp, the sheet centers horizontally with 56dp horizontal and minimum top margins and caps its width at 640dp.
 
-Both components integrate with `react-native-safe-area-context` to respect top and bottom safe area insets automatically. Bottom inset padding is applied inside the content container so actions stay clear of home indicators and gesture bars. When placing a standard `BottomSheet` inside a container shorter than the viewport, enable overflow clipping on that container so the extra space below the sheet stays hidden when it bounces upward.
+Both components integrate with `react-native-safe-area-context` to respect top and bottom safe area insets automatically. Bottom inset padding is applied inside the content container so actions stay clear of home indicators and gesture bars. Ensure your application root is wrapped in `SafeAreaProvider` (see [Getting Started](/about/getting-started)). When placing a standard `BottomSheet` inside a container shorter than the viewport, enable overflow clipping on that container so the extra space below the sheet stays hidden when it bounces upward.
 
 ## Accessibility
 

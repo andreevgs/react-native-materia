@@ -8,7 +8,7 @@ const TokensPage = () => {
   return (
     <PageContent>
       <Head>
-        <title>React Native Materia - Tokens</title>
+        <title>React Native Materia - Design Tokens</title>
       </Head>
       <MarkdownRenderer content={tokensContent} />
     </PageContent>

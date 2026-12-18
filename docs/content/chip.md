@@ -9,7 +9,7 @@ Chips help people enter information, make selections, filter content, or trigger
 Import `Chip` from `react-native-materia`. You can render the unified `Chip` component with a `variant` prop (defaulting to `"assist"`), use dot-notation sub-components such as `Chip.Assist`, or import variant components like `AssistChip` directly. Wrap chips in a `View` with explicit alignment (see the Layout section below):
 
 ```tsx
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { Chip, useMateriaTokens } from "react-native-materia";
 import type { Tokens } from "react-native-materia/types";
@@ -60,6 +60,8 @@ Assist chips trigger smart or automated actions related to primary screen conten
 </Chip.Assist>
 ```
 
+Examples on this page use `"alarm-rounded"`, `"search-rounded"`, `"schedule-rounded"`, `"wifi-rounded"`, `"bluetooth-rounded"`, and `"keyboard-arrow-down-rounded"`, which are not part of the built-in icon set. Register them in your icon registry before using these snippets, as described in [Iconography](/about/iconography).
+
 ### Filter
 
 Filter chips use descriptive labels to toggle filters over a collection. Setting `selected` to `true` switches the chip to a filled active container and displays a leading checkmark icon by default.
@@ -67,8 +69,8 @@ Filter chips use descriptive labels to toggle filters over a collection. Setting
 <!-- SLOT: DEMO_FILTER -->
 
 ```tsx
-import React, { useState } from "react";
-import { View } from "react-native";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 import { Chip } from "react-native-materia";
 
 export const FilterExample = () => {
@@ -92,6 +94,15 @@ export const FilterExample = () => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  chipGroup: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
+    gap: 8,
+  },
+});
 ```
 
 ### Input
@@ -101,8 +112,8 @@ Input chips represent discrete pieces of user-entered information such as contac
 <!-- SLOT: DEMO_INPUT -->
 
 ```tsx
-import React, { useState } from "react";
-import { View } from "react-native";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 import { Chip } from "react-native-materia";
 
 export const InputExample = () => {
@@ -128,6 +139,15 @@ export const InputExample = () => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  chipGroup: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
+    gap: 8,
+  },
+});
 ```
 
 ### Suggestion
@@ -155,7 +175,7 @@ When rendering a group of chips, wrap them in a `View` with row wrapping, start-
 <!-- SLOT: DEMO_LAYOUT -->
 
 ```tsx
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Chip, useMateriaTokens } from "react-native-materia";
 import type { Tokens } from "react-native-materia/types";
@@ -445,7 +465,7 @@ type ChipVariant = "assist" | "filter" | "input" | "suggestion";
 
 ### BaseChipProps
 
-Shared props extended by every chip variant interface.
+Internal base interface shared by every chip variant interface. Not exported directly from `react-native-materia`.
 
 ```typescript
 interface BaseChipProps extends Omit<PressableProps, "style" | "children"> {
