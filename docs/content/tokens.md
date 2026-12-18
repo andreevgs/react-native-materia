@@ -12,23 +12,23 @@ Tokens are provided through React context and should always be accessed via the 
 
 The recommended pattern for applying tokens to component styles is using a dedicated style factory function combined with `useMemo`.
 
-Define a `createStyle` function outside the component that receives `Tokens` (and optionally `MateriaScheme` for theme colors) and returns a `StyleSheet.create` object. Inside the component, read tokens with `useMateriaTokens` and memoize the styles:
+Define a `createStyles` function outside the component that receives `Tokens` (and optionally `MateriaScheme` for theme colors) and returns a `StyleSheet.create` object. Inside the component, read tokens with `useMateriaTokens` and memoize the styles:
 
 ```tsx
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import { useMateriaTokens, useMateriaColors } from "react-native-materia";
-import { Tokens, MateriaScheme } from "react-native-materia/types";
+import type { Tokens, MateriaScheme } from "react-native-materia/types";
 
 export const Card = () => {
   const tokens = useMateriaTokens();
   const colors = useMateriaColors();
-  const styles = useMemo(() => createStyle(tokens, colors), [tokens, colors]);
+  const styles = useMemo(() => createStyles(tokens, colors), [tokens, colors]);
 
   return <View style={styles.card} />;
 };
 
-const createStyle = (tokens: Tokens, colors: MateriaScheme) =>
+const createStyles = (tokens: Tokens, colors: MateriaScheme) =>
   StyleSheet.create({
     card: {
       padding: tokens.spacing.l,
@@ -168,6 +168,46 @@ Standardized icon dimensions are defined under `tokens.iconSize`:
 `iconSize["40dp"]`: `40` density points, used for avatar placeholders and medium graphics.
 
 `iconSize["48dp"]`: `48` density points, used for hero icons and empty states.
+
+## Component Sizing
+
+Component size scales provide container dimension objects for components with Material Design 3 size steps. Unlike numeric tokens such as `spacing` and `iconSize`, each entry is a style object containing `height` (and `width` for `iconButtonScale`), so you can spread it into a style or read its numeric fields directly.
+
+`Button` and `IconButton` currently render the `s` step, and `Chip` uses `chipScale.default`. The remaining steps are available for custom components that need to match these sizes.
+
+### Button Scale
+
+Each step in `tokens.buttonScale` is an object with a `height` field:
+
+`buttonScale.xs`: `height` of `32` density points.
+
+`buttonScale.s`: `height` of `40` density points, the standard button height.
+
+`buttonScale.m`: `height` of `56` density points.
+
+`buttonScale.l`: `height` of `96` density points.
+
+`buttonScale.xl`: `height` of `136` density points.
+
+### Icon Button Scale
+
+Each step in `tokens.iconButtonScale` is an object with `width` and `height` fields:
+
+`iconButtonScale.xs`: `width` and `height` of `32` density points.
+
+`iconButtonScale.s`: `width` and `height` of `40` density points, the standard icon button size.
+
+`iconButtonScale.m`: `width` and `height` of `56` density points.
+
+`iconButtonScale.l`: `width` and `height` of `96` density points.
+
+`iconButtonScale.xl`: `width` and `height` of `136` density points.
+
+### Chip Scale
+
+Each step in `tokens.chipScale` is an object with a `height` field:
+
+`chipScale.default`: `height` of `32` density points, the standard chip container height.
 
 ## Related Links
 

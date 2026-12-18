@@ -3,7 +3,8 @@ import { View, StyleSheet } from "react-native";
 
 import { useMateriaColors, useMateriaTokens } from "../../core";
 import { Tokens } from "../../core/theme/types";
-import { RippleHost, useRipple } from "../TouchableRipple";
+import { RippleHost } from "../TouchableRipple/RippleHost";
+import { useRipple } from "../TouchableRipple/useRipple";
 import { extractBorderRadiusStyles } from "../TouchableRipple/utils";
 import { ChipContent } from "./ChipContent";
 import { ChipTrailingButton } from "./ChipTrailingButton";

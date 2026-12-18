@@ -1,13 +1,16 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Head from "expo-router/head";
 import { View, StyleSheet } from "react-native";
-import { TextField } from "react-native-materia";
+import { TextField, useMateriaTokens } from "react-native-materia";
+import type { Tokens } from "react-native-materia/types";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Figure } from "@/components/Figure";
 import textFieldContent from "@/content/text-field.md";
 
 const TextFieldPage = () => {
+  const tokens = useMateriaTokens();
+  const styles = useMemo(() => createStyles(tokens), [tokens]);
   const [mainFilled, setMainFilled] = useState("");
   const [mainOutlined, setMainOutlined] = useState("");
   const [filledVal, setFilledVal] = useState("");
@@ -119,11 +122,7 @@ const TextFieldPage = () => {
           DEMO_DISABLED: (
             <Figure>
               <View style={styles.container}>
-                <TextField
-                  label="Account ID"
-                  value="USR-94820"
-                  disabled
-                />
+                <TextField label="Account ID" value="USR-94820" disabled />
               </View>
             </Figure>
           ),
@@ -133,16 +132,17 @@ const TextFieldPage = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-    maxWidth: 360,
-  },
-  stack: {
-    width: "100%",
-    maxWidth: 360,
-    gap: 16,
-  },
-});
+const createStyles = (tokens: Tokens) =>
+  StyleSheet.create({
+    container: {
+      width: "100%",
+      maxWidth: 360,
+    },
+    stack: {
+      width: "100%",
+      maxWidth: 360,
+      gap: tokens.spacing.l,
+    },
+  });
 
 export default TextFieldPage;

@@ -9,7 +9,7 @@ Navigation bars provide switching between primary destinations in an application
 Import `NavigationBar` from `react-native-materia` and pass an array of `routes`, the controlled `selectedIndex`, and an `onTabPress` callback:
 
 ```tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { NavigationBar } from "react-native-materia";
 import type { NavigationRoute } from "react-native-materia";
 
@@ -58,7 +58,7 @@ Each route accepts both `icon` and `activeIcon`. Supplying `activeIcon` lets a d
 <!-- SLOT: DEMO_ICONS -->
 
 ```tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { NavigationBar } from "react-native-materia";
 import type { NavigationRoute } from "react-native-materia";
 
@@ -102,7 +102,7 @@ export const IconVariationExample = () => {
 <!-- SLOT: DEMO_FIVE_ROUTES -->
 
 ```tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { NavigationBar } from "react-native-materia";
 import type { NavigationRoute } from "react-native-materia";
 
@@ -157,7 +157,7 @@ Both `icon` and `activeIcon` accept any `IconSource`, including custom React com
 <!-- SLOT: DEMO_CUSTOM_ICONS -->
 
 ```tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import Svg, { Path } from "react-native-svg";
 import { NavigationBar } from "react-native-materia";
 import type { NavigationRoute } from "react-native-materia";
@@ -231,11 +231,11 @@ When `selectedIndex` changes, the active pill indicator animates horizontally ar
 
 ## Safe Area Support
 
-The component integrates with `react-native-safe-area-context` to automatically detect bottom gesture bar and home indicator heights. It applies bottom safe area insets to `paddingBottom` and container `height` so navigation items remain clear of system bars. Ensure your application root is wrapped in `SafeAreaProvider`.
+The component integrates with `react-native-safe-area-context` to automatically detect bottom gesture bar and home indicator heights. It applies bottom safe area insets to `paddingBottom` and container `height` so navigation items remain clear of system bars. Ensure your application root is wrapped in `SafeAreaProvider` (see [Getting Started](/about/getting-started)).
 
 ## Accessibility
 
-`NavigationBar` assigns `accessibilityRole="tablist"` to its outer container, and each tab item applies `accessibilityRole="tab"` and `accessibilityState={{ selected: isActive }}`. By default, `accessibilityLabel` uses `route.label`, or you can set `accessibilityLabel` on a `NavigationRoute` object to supply a more descriptive announcement for assistive technologies.
+`NavigationBar` assigns the `"tablist"` accessibility role to its outer container, and each tab item applies the `"tab"` role along with the `selected` accessibility state for the active destination. By default, `accessibilityLabel` uses `route.label`, or you can set `accessibilityLabel` on a `NavigationRoute` object to supply a more descriptive announcement for assistive technologies.
 
 ## Props
 

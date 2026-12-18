@@ -9,6 +9,8 @@ import { Figure } from "@/components/Figure";
 import { RowWrap } from "@/components/RowWrap";
 import iconContent from "@/content/icon.md";
 
+const PREVIEW_ICON_SIZE = 28;
+
 const CustomBookmarkIcon = ({
   color,
   size,
@@ -38,11 +40,14 @@ const IconPage = () => {
           DEMO_MAIN: (
             <Figure>
               <RowWrap>
-                <Icon source="home-rounded" size={28} />
-                <Icon source="settings-outline-rounded" size={28} />
-                <Icon source="check-rounded" size={28} />
-                <Icon source="delete-rounded" size={28} />
-                <Icon source="info-rounded" size={28} />
+                <Icon source="home-rounded" size={PREVIEW_ICON_SIZE} />
+                <Icon
+                  source="settings-outline-rounded"
+                  size={PREVIEW_ICON_SIZE}
+                />
+                <Icon source="check-rounded" size={PREVIEW_ICON_SIZE} />
+                <Icon source="delete-rounded" size={PREVIEW_ICON_SIZE} />
+                <Icon source="info-rounded" size={PREVIEW_ICON_SIZE} />
               </RowWrap>
             </Figure>
           ),

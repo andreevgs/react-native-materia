@@ -13,7 +13,8 @@ import { IconButton } from "react-native-materia";
 
 export const Example = () => (
   <IconButton
-    icon="settings-outline-rounded"
+    mode="filled"
+    icon="check-rounded"
     onPress={() => console.log("Pressed")}
   />
 );
@@ -82,7 +83,7 @@ The `IconButton` component accepts the following properties:
 
 `IconSource`
 
-Specifies the icon to display inside the button. Accepts a built-in icon name string, a custom React component, or an SVG component. Refer to the [Iconography](/about/iconography) guide for details.
+Specifies the icon to display inside the button. Accepts a registered icon name, a custom icon component, or a render function. Refer to the [Iconography](/about/iconography) guide for details.
 
 ### mode
 
@@ -141,17 +142,5 @@ interface IconButtonProps extends Omit<PressableProps, "style" | "children"> {
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
-}
-```
-
-### IconButtonStyleConfig
-
-Internal styling configuration computed based on the active mode, theme colors, and interaction states.
-
-```typescript
-interface IconButtonStyleConfig {
-  backgroundColor: string;
-  iconColor: string;
-  borderColor: string;
 }
 ```

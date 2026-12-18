@@ -13,7 +13,7 @@ import { Button } from "react-native-materia";
 
 export const Example = () => (
   <Button mode="filled" onPress={() => console.log("Pressed")}>
-    Click Me
+    Filled
   </Button>
 );
 ```
@@ -76,7 +76,7 @@ Low-emphasis button suitable for less prominent actions, such as inside cards or
 
 Buttons can display a leading icon alongside the label to reinforce action intent and improve visual recognition.
 
-The `icon` prop accepts a string name from the built-in Materia icon set, a custom component, or an image source. To explore all available icons and learn how to use custom iconography, visit the [Iconography](/about/iconography) page.
+The `icon` prop accepts a registered icon name, a custom icon component, or a render function. To explore all available icons and learn how to use custom iconography, visit the [Iconography](/about/iconography) page.
 
 <!-- SLOT: DEMO_ICON -->
 
@@ -139,7 +139,7 @@ Default value: `false`
 
 `IconSource`
 
-Specifies an optional leading icon to display before the button label. Accepts a built-in icon name string, a custom React component, or an SVG component. Refer to the [Iconography](/about/iconography) guide for details.
+Specifies an optional leading icon to display before the button label. Accepts a registered icon name, a custom icon component, or a render function. Refer to the [Iconography](/about/iconography) guide for details.
 
 ### style
 
@@ -182,17 +182,5 @@ interface ButtonProps extends Omit<PressableProps, "style"> {
   icon?: IconSource;
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
-}
-```
-
-### ButtonStyleConfig
-
-Internal styling configuration computed based on the active button mode, theme colors, and interaction states.
-
-```typescript
-interface ButtonStyleConfig {
-  backgroundColor: string;
-  textColor: string;
-  borderColor: string;
 }
 ```
