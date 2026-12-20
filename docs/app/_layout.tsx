@@ -23,8 +23,10 @@ import {
   CurrentThemeProvider,
   useCurrentTheme,
 } from "@/providers/CurrentThemeProvider";
+import { useWebDocumentTheme } from "@/hooks/useWebDocumentTheme";
 
 const DocsLayout = () => {
+  useWebDocumentTheme();
   const colors = useMateriaColors();
 
   const { width } = useWindowDimensions();

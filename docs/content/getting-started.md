@@ -1,6 +1,6 @@
-# Getting started
+# Getting Started
 
-React Native Materia is a UI component library for React Native implementing [Material Design 3](https://m3.material.io/). Install the package and its peer dependencies, then wrap your root component in `MateriaProvider` to configure theming, typography, iconography, and portals.
+React Native Materia is a UI component library for React Native implementing [Material Design 3](https://m3.material.io/). Install the package and its peer dependencies, then wrap your root component in `MateriaProvider` to configure theming, typography, and iconography.
 
 ## Installation
 
@@ -20,32 +20,32 @@ pnpm add react-native-materia
 
 ## Peer Dependencies
 
-React Native Materia requires several peer dependencies for fluid animations, gesture handling, and vector iconography:
+React Native Materia requires several peer dependencies for animations, gesture handling, safe area insets, and vector iconography:
 
 ```bash
-npm install react-native-reanimated react-native-gesture-handler react-native-svg
+npm install react-native-reanimated react-native-gesture-handler react-native-safe-area-context react-native-svg
 ```
 
 ```bash
-yarn add react-native-reanimated react-native-gesture-handler react-native-svg
+yarn add react-native-reanimated react-native-gesture-handler react-native-safe-area-context react-native-svg
 ```
 
 ```bash
-pnpm add react-native-reanimated react-native-gesture-handler react-native-svg
+pnpm add react-native-reanimated react-native-gesture-handler react-native-safe-area-context react-native-svg
 ```
 
 If you are using Expo, install matching dependency versions with:
 
 ```bash
-npx expo install react-native-reanimated react-native-gesture-handler react-native-svg
+npx expo install react-native-reanimated react-native-gesture-handler react-native-safe-area-context react-native-svg
 ```
 
 ## Setup
 
-Wrap your application's root component with `MateriaProvider`. To support overlay components like modal dialogs and bottom sheets, also wrap your content with `PortalProvider` and render a root `PortalHost`:
+Wrap your application's root component with `SafeAreaProvider` and `MateriaProvider`. To support overlay components such as `ModalBottomSheet`, also wrap your content with `PortalProvider` and render a root `PortalHost`:
 
 ```tsx
-import React from "react";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import {
   MateriaProvider,
   PortalProvider,
@@ -55,26 +55,29 @@ import { MainNavigation } from "./navigation";
 
 export default function App() {
   return (
-    <MateriaProvider>
-      <PortalProvider>
-        <MainNavigation />
-        <PortalHost />
-      </PortalProvider>
-    </MateriaProvider>
+    <SafeAreaProvider>
+      <MateriaProvider>
+        <PortalProvider>
+          <MainNavigation />
+          <PortalHost />
+        </PortalProvider>
+      </MateriaProvider>
+    </SafeAreaProvider>
   );
 }
 ```
 
-By default, `MateriaProvider` automatically integrates `GestureHandlerRootView` with full-screen flex layout, so no separate gesture handler root wrapper is required.
+`SafeAreaProvider` supplies the device insets used by `AppBar`, `NavigationBar`, and `BottomSheet`. Expo Router already mounts a `SafeAreaProvider` at the root, so in Expo Router projects you can omit it.
+
+`MateriaProvider` wraps its children in `GestureHandlerRootView` with full-screen flex layout, so no separate gesture handler root wrapper is required.
 
 ## Usage
 
 You can now import and use any pre-built component across your application:
 
 ```tsx
-import React from "react";
-import { Button } from "react-native-materia";
 import { View, StyleSheet } from "react-native";
+import { Button } from "react-native-materia";
 
 export const Example = () => {
   return (
@@ -132,6 +135,6 @@ Read more in the [Iconography](/about/iconography) documentation.
 
 ### Portal System
 
-Overlays such as Bottom Sheets, Snackbars, and Dialogs rely on the portal architecture. The `Portal` and `PortalHost` primitives teleport floating elements to the top of the view hierarchy without breaking React context or introducing z-index clipping.
+Overlay components such as `ModalBottomSheet` rely on the portal architecture. The `Portal` and `PortalHost` primitives render floating elements at the top of the view hierarchy, avoiding parent clipping and z-index conflicts.
 
 Read more in the [Portal](/about/portal) documentation.

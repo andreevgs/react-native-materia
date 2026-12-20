@@ -18,7 +18,7 @@ The generator accepts a `TypographyConfig` configuration object:
 
 ```tsx
 import { generateMateriaTypography } from "react-native-materia";
-import {
+import type {
   TypefaceStaticFonts,
   Typeface,
   TypographyConfig,
@@ -67,7 +67,7 @@ When static font assets are used, the font weight is already physically baked in
 
 On certain Android devices and iOS versions, if React Native also specifies an explicit `fontWeight` such as `"500"` on top of a font asset that is already medium, the underlying operating system text renderer may apply synthetic faux-bolding. This causes the text to look unnaturally thick and distorted.
 
-To prevent this automatic double-bolding, `Typeface` provides the `fontWeight` property. Setting `fontWeight: "normal"` or `"400"` explicitly overrides the default token weight applied to the generated styles. This instructs the platform to render the loaded font file as-is, preserving crisp and clean letterforms.
+To prevent this automatic double-bolding, `Typeface` provides the `fontWeight` property. Setting `fontWeight: "normal"` or `"400"` explicitly overrides the default token weight applied to the generated styles. The platform then renders the loaded font file as-is, without synthetic bolding.
 
 ### Brand and Plain Typefaces
 
@@ -94,7 +94,7 @@ export default function App() {
 }
 ```
 
-Once passed, all pre-built library components such as `Button`, `Chip`, `ListItem`, `AppBar`, and `TextField` will automatically use your custom font families and metric adjustments.
+Once passed, library components such as `Button`, `Chip`, `List.Item`, `AppBar`, and `TextField` use your custom font families and metric adjustments.
 
 ## Using Typography in Components
 
@@ -102,7 +102,7 @@ You can consume your typography configuration in two primary ways:
 
 ### MateriaText Component
 
-The simplest and recommended way to render styled text is through the `MateriaText` component. It accepts a `variant` prop matching any of the fifteen type scale names and automatically tints text with `colors.onSurface`.
+The simplest and recommended way to render styled text is through the `MateriaText` component. It accepts a `variant` prop matching any of the fifteen type scale names and applies the primary content color of the active theme.
 
 ```tsx
 import { MateriaText } from "react-native-materia";

@@ -1,7 +1,12 @@
-import React from "react";
+import React, { useMemo } from "react";
 import Head from "expo-router/head";
 import { View, StyleSheet } from "react-native";
-import { MateriaText, useMateriaColors } from "react-native-materia";
+import {
+  MateriaText,
+  useMateriaColors,
+  useMateriaTokens,
+} from "react-native-materia";
+import type { Tokens } from "react-native-materia/types";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Figure } from "@/components/Figure";
@@ -9,6 +14,8 @@ import textContent from "@/content/text.md";
 
 const TextPage = () => {
   const colors = useMateriaColors();
+  const tokens = useMateriaTokens();
+  const styles = useMemo(() => createStyles(tokens), [tokens]);
 
   return (
     <PageContent>
@@ -21,8 +28,12 @@ const TextPage = () => {
           DEMO_MAIN: (
             <Figure>
               <View style={styles.largeStack}>
-                <MateriaText variant="headlineMedium">Typography in Materia</MateriaText>
-                <MateriaText variant="titleMedium">Harmonious and Expressive</MateriaText>
+                <MateriaText variant="headlineMedium">
+                  Typography in Materia
+                </MateriaText>
+                <MateriaText variant="titleMedium">
+                  Harmonious and Expressive
+                </MateriaText>
                 <MateriaText variant="bodyMedium">
                   Built on Material Design 3 type scales, automatically adapting
                   to the active theme colors and font metrics.
@@ -35,7 +46,9 @@ const TextPage = () => {
             <Figure>
               <View style={styles.largeStack}>
                 <MateriaText variant="displayLarge">Display Large</MateriaText>
-                <MateriaText variant="displayMedium">Display Medium</MateriaText>
+                <MateriaText variant="displayMedium">
+                  Display Medium
+                </MateriaText>
                 <MateriaText variant="displaySmall">Display Small</MateriaText>
               </View>
             </Figure>
@@ -43,9 +56,15 @@ const TextPage = () => {
           DEMO_HEADLINE: (
             <Figure>
               <View style={styles.stack}>
-                <MateriaText variant="headlineLarge">Headline Large</MateriaText>
-                <MateriaText variant="headlineMedium">Headline Medium</MateriaText>
-                <MateriaText variant="headlineSmall">Headline Small</MateriaText>
+                <MateriaText variant="headlineLarge">
+                  Headline Large
+                </MateriaText>
+                <MateriaText variant="headlineMedium">
+                  Headline Medium
+                </MateriaText>
+                <MateriaText variant="headlineSmall">
+                  Headline Small
+                </MateriaText>
               </View>
             </Figure>
           ),
@@ -88,10 +107,16 @@ const TextPage = () => {
           DEMO_COLORS: (
             <Figure>
               <View style={styles.stack}>
-                <MateriaText variant="bodyMedium" style={{ color: colors.primary }}>
+                <MateriaText
+                  variant="bodyMedium"
+                  style={{ color: colors.primary }}
+                >
                   Primary colored text
                 </MateriaText>
-                <MateriaText variant="bodyMedium" style={{ color: colors.error }}>
+                <MateriaText
+                  variant="bodyMedium"
+                  style={{ color: colors.error }}
+                >
                   Error colored text
                 </MateriaText>
                 <MateriaText
@@ -109,15 +134,16 @@ const TextPage = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  stack: {
-    width: "100%",
-    gap: 12,
-  },
-  largeStack: {
-    width: "100%",
-    gap: 16,
-  },
-});
+const createStyles = (tokens: Tokens) =>
+  StyleSheet.create({
+    stack: {
+      width: "100%",
+      gap: tokens.spacing.m,
+    },
+    largeStack: {
+      width: "100%",
+      gap: tokens.spacing.l,
+    },
+  });
 
 export default TextPage;

@@ -20,7 +20,7 @@ To create a custom icon compatible with the Materia design system, create a comp
 
 ```tsx
 import Svg, { Path } from "react-native-svg";
-import { MateriaIconProps } from "react-native-materia/types";
+import type { MateriaIconProps } from "react-native-materia/types";
 
 export const GithubIcon = ({ color, size, style }: MateriaIconProps) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" style={style}>
@@ -64,7 +64,7 @@ Create a file such as `types/icons.d.ts` and augment the `MateriaIconography` in
 
 ```typescript
 import "react-native-materia";
-import { MateriaIcon } from "react-native-materia/types";
+import type { MateriaIcon } from "react-native-materia/types";
 
 declare module "react-native-materia/types" {
   export interface MateriaIconography {
@@ -73,7 +73,7 @@ declare module "react-native-materia/types" {
 }
 ```
 
-Once declared, `"github"` becomes a first-class citizen in `MateriaIconName`. Your IDE will provide autocomplete hints whenever passing icon names to `source` in `Icon` or `icon` in `Button` and `IconButton`.
+Once declared, `"github"` is included in the `MateriaIconName` union. Your IDE will provide autocomplete hints whenever passing icon names to `source` in `Icon` or `icon` in `Button` and `IconButton`.
 
 ```tsx
 import { IconButton } from "react-native-materia";

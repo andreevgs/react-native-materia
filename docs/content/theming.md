@@ -4,7 +4,7 @@ Theming in React Native Materia is built around the Material Design 3 color syst
 
 ## Overview
 
-The theming system is designed to give developers total control over how themes are generated and applied. Rather than imposing opinionated state management, React Native Materia simply consumes a theme definition, visual mode, and contrast level through `MateriaProvider`.
+React Native Materia does not manage theme state itself. It consumes a theme definition, visual mode, and contrast level through `MateriaProvider`, leaving theme generation and preference persistence to your application.
 
 Themes can be generated programmatically from a single seed color using the official `@material/material-color-utilities` algorithm, or imported directly from [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/) JSON exports.
 
@@ -16,7 +16,7 @@ The easiest way to create a full Material Design 3 theme is with `generateMateri
 
 ```tsx
 import { generateMateriaTheme, MateriaProvider } from "react-native-materia";
-import { MateriaTheme } from "react-native-materia/types";
+import type { MateriaTheme } from "react-native-materia/types";
 
 const appTheme: MateriaTheme = generateMateriaTheme("#00668B");
 
@@ -50,7 +50,7 @@ export default function App() {
 }
 ```
 
-Because the object structure is identical between Material Theme Builder and React Native Materia, all custom schemes, contrast variations, and tonal palettes work out of the box without any manual transformation.
+Because the object structure is identical between Material Theme Builder and React Native Materia, all custom schemes, contrast variations, and tonal palettes can be used without manual transformation.
 
 ## Theme Modes and System Switching
 
@@ -61,10 +61,10 @@ When set to `"system"`, the provider monitors React Native's `useColorScheme` ho
 To implement an in-app theme toggle, store the preference in your own application state and pass the active mode into `MateriaProvider`:
 
 ```tsx
-import React, { useState } from "react";
-import { MateriaProvider, Button, MateriaText } from "react-native-materia";
-import { MateriaThemeMode } from "react-native-materia/types";
+import { useState } from "react";
 import { View, StyleSheet } from "react-native";
+import { MateriaProvider, Button, MateriaText } from "react-native-materia";
+import type { MateriaThemeMode } from "react-native-materia/types";
 
 export default function App() {
   const [themeMode, setThemeMode] = useState<MateriaThemeMode>("system");
@@ -103,7 +103,7 @@ Material Design 3 specifies three contrast levels: standard, medium, and high. Y
 
 Supported contrast levels are `"standard"`, `"medium"`, and `"high"`.
 
-Under the hood, `MateriaProvider` resolves the color scheme by combining `mode` and `contrastLevel`. Standard contrast resolves to `light` or `dark`, while medium contrast resolves to `light-medium-contrast` or `dark-medium-contrast`, and high contrast selects `light-high-contrast` or `dark-high-contrast`. This allows your application to satisfy accessibility requirements and honor system-level high-contrast settings seamlessly.
+Under the hood, `MateriaProvider` resolves the color scheme by combining `mode` and `contrastLevel`. Standard contrast resolves to `light` or `dark`, while medium contrast resolves to `light-medium-contrast` or `dark-medium-contrast`, and high contrast selects `light-high-contrast` or `dark-high-contrast`. The provider does not read the operating system contrast setting, so pass the desired level from your own application state or user settings.
 
 ## Color Roles in Material Design 3
 
@@ -138,43 +138,50 @@ Five container levels offer progressive elevation and visual separation: `surfac
 The recommended way to access active colors in your components is with the `useMateriaColors` hook.
 
 ```tsx
-import { useMateriaColors, useMateriaMode } from "react-native-materia";
+import { useMemo } from "react";
 import { View, Text, StyleSheet } from "react-native";
+import {
+  useMateriaColors,
+  useMateriaMode,
+  useMateriaTokens,
+} from "react-native-materia";
+import type { MateriaScheme, Tokens } from "react-native-materia/types";
 
 export const CustomCard = () => {
   const colors = useMateriaColors();
+  const tokens = useMateriaTokens();
   const { isDark } = useMateriaMode();
+  const styles = useMemo(() => createStyles(tokens, colors), [tokens, colors]);
 
   return (
-    <View
-      style={[
-        styles.card,
-        {
-          backgroundColor: colors.surfaceContainer,
-          borderColor: colors.outlineVariant,
-        },
-      ]}
-    >
-      <Text style={{ color: colors.onSurface }}>
-        Active theme: {isDark ? "Dark" : "Light"}
-      </Text>
-      <Text style={{ color: colors.onSurfaceVariant }}>
+    <View style={styles.card}>
+      <Text style={styles.title}>Active theme: {isDark ? "Dark" : "Light"}</Text>
+      <Text style={styles.description}>
         Card description rendered with semantic theme colors.
       </Text>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
-  card: {
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-  },
-});
+const createStyles = (tokens: Tokens, colors: MateriaScheme) =>
+  StyleSheet.create({
+    card: {
+      padding: tokens.spacing.l,
+      borderRadius: tokens.shape.medium,
+      borderWidth: 1,
+      backgroundColor: colors.surfaceContainer,
+      borderColor: colors.outlineVariant,
+    },
+    title: {
+      color: colors.onSurface,
+    },
+    description: {
+      color: colors.onSurfaceVariant,
+    },
+  });
 ```
 
-All pre-built library components like `Button`, `Chip`, `TextField`, and `ListItem` consume these same color roles, ensuring complete visual harmony across custom and standard views.
+Library components such as `Button`, `Chip`, `TextField`, and `List.Item` consume the same color roles, so custom and library views stay visually consistent.
 
 ## Related Links
 

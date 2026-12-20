@@ -9,7 +9,6 @@ App bars appear at the top of a screen to display navigation controls, screen ti
 Import `AppBar` from `react-native-materia` along with `IconButton` for navigation controls:
 
 ```tsx
-import React from "react";
 import { AppBar, IconButton } from "react-native-materia";
 
 export const Example = () => (
@@ -73,20 +72,16 @@ The trailing slot positions secondary contextual actions. When multiple actions 
 
 ## Scroll State
 
-When content scrolls underneath the top app bar, setting `isScrolled` to `true` smoothly morphs the background color from `colors.surface` to `colors.surfaceContainer` using Reanimated timing transitions. This creates visual separation between the app bar and scrolling content without harsh border lines.
+When content scrolls underneath the top app bar, setting `isScrolled` to `true` animates the background to a contrasting surface container tone. This separates the app bar from scrolling content without a border line.
 
 In practice, bind `isScrolled` to the scroll position of your `ScrollView` or `FlatList` by checking if the scroll offset is greater than zero:
 
 <!-- SLOT: DEMO_SCROLLED -->
 
 ```tsx
-import React, { useState } from "react";
-import {
-  View,
-  ScrollView,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
-} from "react-native";
+import { useState } from "react";
+import { View, ScrollView, StyleSheet } from "react-native";
+import type { NativeSyntheticEvent, NativeScrollEvent } from "react-native";
 import { AppBar, IconButton } from "react-native-materia";
 
 export const ScrolledAppBarExample = () => {
@@ -98,7 +93,7 @@ export const ScrolledAppBarExample = () => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.screen}>
       <AppBar
         headline="App Bar"
         subtitle="With Subtitle"
@@ -112,16 +107,25 @@ export const ScrolledAppBarExample = () => {
         }
       />
       <ScrollView onScroll={handleScroll} scrollEventThrottle={16}>
-        <View style={{ height: 600 }} />
+        <View style={styles.content} />
       </ScrollView>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+  content: {
+    height: 320,
+  },
+});
 ```
 
 ## Safe Area Support
 
-The component integrates with `react-native-safe-area-context` to automatically detect device notch and status bar heights. It applies top safe area insets to `paddingTop` and `minHeight` so screen headers remain clear of device hardware cutouts.
+The component integrates with `react-native-safe-area-context` to automatically detect device notch and status bar heights. It applies top safe area insets to `paddingTop` and `minHeight` so screen headers remain clear of device hardware cutouts. Ensure your application root is wrapped in `SafeAreaProvider` (see [Getting Started](/about/getting-started)).
 
 ## Props
 
@@ -155,7 +159,7 @@ Component or fragment containing actions rendered at the end of the app bar.
 
 `boolean`
 
-Whether the underlying scroll view is scrolled. When `true`, transitions the background from `colors.surface` to `colors.surfaceContainer`.
+Whether the underlying scroll view is scrolled. When `true`, the background transitions from the base surface tone to a contrasting container tone.
 
 Default value: `false`
 

@@ -1,6 +1,6 @@
 # Icon
 
-Icons render vector symbols from the iconography registry or custom icon components. By default, they scale to `24dp` and use `colors.onSurfaceVariant` from the active theme.
+Icons render vector symbols from the iconography registry or custom icon components. By default, they render at `24dp` in the secondary content color of the active theme.
 
 <!-- SLOT: DEMO_MAIN -->
 
@@ -9,10 +9,9 @@ Icons render vector symbols from the iconography registry or custom icon compone
 Import the `Icon` component from `react-native-materia` and provide a valid `source` prop:
 
 ```tsx
-import React from "react";
 import { Icon } from "react-native-materia";
 
-export const Example = () => <Icon source="check-rounded" size={24} />;
+export const Example = () => <Icon source="check-rounded" />;
 ```
 
 ## Sizing
@@ -24,7 +23,6 @@ For consistent layout pacing across screens, access standard sizing tokens throu
 <!-- SLOT: DEMO_SIZES -->
 
 ```tsx
-import React from "react";
 import { Icon, useMateriaTokens } from "react-native-materia";
 
 export const IconSizing = () => {
@@ -43,14 +41,24 @@ export const IconSizing = () => {
 
 ## Colors
 
-Icons can be tinted using active theme colors or custom color values. When no color is specified, the icon automatically falls back to `colors.onSurfaceVariant` from the active theme.
+Icons can be tinted using active theme colors or custom color values. When no color is specified, the icon falls back to the secondary content color of the active theme.
 
 <!-- SLOT: DEMO_COLORS -->
 
 ```tsx
-<Icon source="info-rounded" color={colors.primary} />
-<Icon source="delete-rounded" color={colors.error} />
-<Icon source="check-rounded" color={colors.tertiary} />
+import { Icon, useMateriaColors } from "react-native-materia";
+
+export const IconColors = () => {
+  const colors = useMateriaColors();
+
+  return (
+    <>
+      <Icon source="info-rounded" color={colors.primary} />
+      <Icon source="delete-rounded" color={colors.error} />
+      <Icon source="check-rounded" color={colors.tertiary} />
+    </>
+  );
+};
 ```
 
 ## Custom Sources
@@ -62,10 +70,9 @@ Always declare custom icon components as standalone components outside the paren
 <!-- SLOT: DEMO_CUSTOM -->
 
 ```tsx
-import React from "react";
 import Svg, { Path } from "react-native-svg";
 import { Icon, useMateriaColors } from "react-native-materia";
-import { MateriaIconProps } from "react-native-materia/types";
+import type { MateriaIconProps } from "react-native-materia/types";
 
 export const CustomBookmarkIcon = ({
   color,
@@ -122,7 +129,7 @@ Default value: `24`
 
 `string`
 
-The tint color applied to the icon. When omitted, defaults to `colors.onSurfaceVariant` from the active theme.
+The tint color applied to the icon. When omitted, the secondary content color of the active theme is used.
 
 ### style
 
@@ -134,7 +141,7 @@ Custom view styles applied to the outer icon container.
 
 `string`
 
-A descriptive text label announced by screen readers. When provided, the icon becomes an accessible element; when omitted, it is hidden from accessibility tools.
+A descriptive text label announced by screen readers. When provided, the icon becomes an accessible element. Otherwise, it is hidden from accessibility tools.
 
 ## Inherited Props
 

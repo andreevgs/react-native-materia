@@ -12,7 +12,7 @@ Import the `List` component from `react-native-materia` to build vertical lists.
 import { List } from "react-native-materia";
 
 export const Example = () => (
-  <List>
+  <List variant="segmented">
     <List.Item headline="Item 1" />
     <List.Item headline="Item 2" />
   </List>
@@ -25,7 +25,7 @@ Lists can be displayed in standard or segmented formats to suit different organi
 
 ### Standard
 
-The default unstyled list format, suitable for seamless vertical collections.
+The default unstyled list format, suitable for continuous vertical collections.
 
 <!-- SLOT: DEMO_STANDARD -->
 
@@ -73,6 +73,8 @@ Use `leadingContent` and `trailingContent` to embed icons, switches, or avatars,
   />
 </List>
 ```
+
+This example uses `"wifi-rounded"` and `"bluetooth-rounded"`, which are not part of the built-in icon set. Register them in your icon registry before using the snippet, as described in [Iconography](/about/iconography).
 
 ## List Props
 
@@ -126,15 +128,11 @@ Component or element displayed at the start of the item, such as an icon, checkb
 
 Component or element displayed at the end of the item, such as a switch, icon, or value text.
 
-### pressDelay
-
-`number`
-
-Delay in milliseconds before the ripple touch effect begins. Recommended for scrollable lists to prevent accidental ripple triggers during scroll gestures.
-
 ## Inherited Props
 
-In addition to the component-specific props above, `ListItemProps` extends `Omit<TouchableRippleProps, "children">`, providing full support for standard touch interaction and accessibility properties such as `onPress`, `onLongPress`, `disabled`, and `accessibilityLabel`.
+`ListProps` extends `Omit<ViewProps, "style" | "children">`, so the `List` container accepts standard React Native view props such as `testID` and accessibility attributes. Its `accessibilityRole` defaults to `"list"`.
+
+`ListItemProps` extends `Omit<TouchableRippleProps, "children">`, providing full support for standard touch interaction and accessibility properties such as `onPress`, `onLongPress`, `disabled`, and `accessibilityLabel`. The inherited `pressDelay` prop sets the delay before the ripple appears, which helps prevent accidental ripples while scrolling long lists. See [TouchableRipple](/components/touchable-ripple) for all inherited props.
 
 ## Types
 
@@ -153,10 +151,10 @@ type ListVariant = "standard" | "segmented";
 Properties accepted by the parent `List` component.
 
 ```typescript
-interface ListProps {
+interface ListProps extends Omit<ViewProps, "style" | "children"> {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
-  variant?: "standard" | "segmented";
+  variant?: ListVariant;
 }
 ```
 
@@ -170,6 +168,5 @@ interface ListItemProps extends Omit<TouchableRippleProps, "children"> {
   supportingText?: string;
   leadingContent?: ReactNode;
   trailingContent?: ReactNode;
-  pressDelay?: number;
 }
 ```

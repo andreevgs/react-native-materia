@@ -9,7 +9,7 @@ Switches toggle the state of a single setting on or off. They provide a controll
 Import `Switch` from `react-native-materia` and provide `value` and `onValueChange`:
 
 ```tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { Switch } from "react-native-materia";
 
 export const Example = () => {
@@ -52,7 +52,7 @@ When embedding a switch inside a compound control such as a settings `List.Item`
 <!-- SLOT: DEMO_PRESSED -->
 
 ```tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { List, Switch, Icon } from "react-native-materia";
 
 export const CompoundSwitchExample = () => {
@@ -74,6 +74,8 @@ export const CompoundSwitchExample = () => {
   );
 };
 ```
+
+This example uses `"wifi-rounded"`, which is not part of the built-in icon set. Register it in your icon registry before using the snippet, as described in [Iconography](/about/iconography).
 
 ## Props
 
@@ -110,6 +112,10 @@ Custom view styles applied to the outer touchable pressable container.
 `boolean`
 
 Optional manual override for the pressed thumb expansion animation. Useful for synchronizing press state with a parent touchable element such as `List.Item`. When omitted, press state is tracked automatically by user touches.
+
+## Inherited Props
+
+In addition to the component-specific props above, `SwitchProps` extends `Omit<PressableProps, "style" | "children" | "onPress">`, providing support for standard React Native interaction handlers and accessibility attributes such as `onPressIn`, `onPressOut`, `onLongPress`, `testID`, and `accessibilityLabel`. The `accessibilityRole` defaults to `"switch"`.
 
 ## Types
 
