@@ -253,7 +253,7 @@ const createStyles = (tokens: Tokens) =>
 
 ## Icons and Trailing Actions
 
-Chip icons render at `18dp`, and horizontal padding adjusts automatically when leading or trailing icons are present. Both `leadingIcon` and `trailingIcon` accept any `IconSource`; see [Iconography](/about/iconography) and [Icon](/components/icon) for details on built-in and custom icons.
+Chip icons render at `18dp`, and horizontal padding adjusts automatically when leading or trailing icons are present. Both `leadingIcon` and `trailingIcon` accept any `IconSource`. See [Iconography](/about/iconography) and [Icon](/components/icon) for details on built-in and custom icons.
 
 ### Leading Icons
 

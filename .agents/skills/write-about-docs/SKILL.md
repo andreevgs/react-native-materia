@@ -50,6 +50,7 @@ The markdown file handles text explanations, conceptual architecture, and static
   - If a live demo or interactive figure is needed, do NOT write JSX inside markdown. Instead, use slot placeholders: `<!-- SLOT: DEMO_NAME -->`.
 - **Tone & Intro Style**:
   - Write in a concise, neutral, engineering tone rather than promotional or marketing copy.
+  - Avoid semicolons (`;`) in prose. Split into separate sentences with a period or use plain conjunctions instead.
   - Open `# <TopicTitle>` with 1–2 direct sentences stating what the subsystem does and what problem or capability it handles.
   - Avoid boilerplate phrasing and hype adjectives (`"seamlessly"`, `"mathematically balanced"`, `"fluid"`, `"comprehensive suite"`, `"total control"`).
 - **Code Snippets**:

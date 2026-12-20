@@ -48,6 +48,7 @@ The markdown file handles the text, structure, and static code snippets.
   - Separate all paragraphs and blocks with double newlines (`\n\n`).
 - **Tone & Intro Style**:
   - Write in a concise, neutral, engineering tone rather than promotional or marketing copy.
+  - Avoid semicolons (`;`) in prose. Split into separate sentences with a period or use plain conjunctions instead.
   - Keep the introductory paragraph under `# <ComponentName>` to 1–2 direct sentences describing what the component does, where/how it is used in the UI, and its primary capabilities.
   - Do NOT repeat boilerplate openers like `"implements the Material Design 3 ... specification with ..."` or hype adjectives (`"seamlessly"`, `"mathematically harmonious"`, `"organic"`, `"fluid"`, `"comprehensive"`), and do not cram internal animation or implementation details into the intro when they are already covered in dedicated sections below.
 - **Code Snippets**:

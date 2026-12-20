@@ -141,7 +141,7 @@ Custom view styles applied to the outer icon container.
 
 `string`
 
-A descriptive text label announced by screen readers. When provided, the icon becomes an accessible element; when omitted, it is hidden from accessibility tools.
+A descriptive text label announced by screen readers. When provided, the icon becomes an accessible element. Otherwise, it is hidden from accessibility tools.
 
 ## Inherited Props
 
