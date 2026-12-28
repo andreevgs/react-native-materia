@@ -10,8 +10,8 @@ import {
   TextField,
   useMateriaColors,
   useMateriaTokens,
-} from "react-native-materia";
-import { Tokens } from "react-native-materia/types";
+} from "@materia/react-native";
+import { Tokens } from "@materia/react-native/types";
 import { useMemo, useState } from "react";
 
 const ChevronIcon = () => {

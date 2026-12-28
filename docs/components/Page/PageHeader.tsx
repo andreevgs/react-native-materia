@@ -3,9 +3,9 @@ import {
   MateriaText,
   MateriaTextProps,
   useMateriaTokens,
-} from "react-native-materia";
+} from "@materia/react-native";
 import { StyleSheet, Text as RNText } from "react-native";
-import { Tokens } from "react-native-materia/types";
+import { Tokens } from "@materia/react-native/types";
 
 export const PageHeader = forwardRef<RNText, MateriaTextProps>(
   ({ style, ...props }, ref) => {

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { MateriaThemeMode } from "react-native-materia/types";
+import { MateriaThemeMode } from "@materia/react-native/types";
 
 interface CurrentThemeContextType {
   currentTheme: MateriaThemeMode;

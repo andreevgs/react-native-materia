@@ -6,10 +6,10 @@ The `Text` component is exported as `MateriaText` to avoid naming collisions wit
 
 ## Usage
 
-Import `MateriaText` from `react-native-materia`. When rendered without an explicit variant, the component defaults to the standard `"bodyMedium"` style:
+Import `MateriaText` from `@materia/react-native`. When rendered without an explicit variant, the component defaults to the standard `"bodyMedium"` style:
 
 ```tsx
-import { MateriaText } from "react-native-materia";
+import { MateriaText } from "@materia/react-native";
 
 export const Example = () => (
   <MateriaText>Default body medium text</MateriaText>
@@ -89,7 +89,7 @@ By default, `MateriaText` uses the primary content color of the active theme. Yo
 <!-- SLOT: DEMO_COLORS -->
 
 ```tsx
-import { MateriaText, useMateriaColors } from "react-native-materia";
+import { MateriaText, useMateriaColors } from "@materia/react-native";
 
 export const ColoredTextExample = () => {
   const colors = useMateriaColors();

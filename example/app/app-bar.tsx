@@ -6,10 +6,10 @@ import {
   useMateriaColors,
   MateriaText,
   useMateriaTokens,
-} from "react-native-materia";
+} from "@materia/react-native";
 import { useRouter } from "expo-router";
 import { ScreenWrapper } from "../components/ScreenWrapper";
-import { Tokens } from "react-native-materia/types";
+import { Tokens } from "@materia/react-native/types";
 
 const AppBarDemo = () => {
   const colors = useMateriaColors();

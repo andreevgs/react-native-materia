@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import { generateMateriaTypography } from "react-native-materia";
+import { generateMateriaTypography } from "@materia/react-native";
 
 const FONT_FAMILY_REGULAR = "Roboto_400Regular";
 const FONT_FAMILY_MEDIUM = "Roboto_500Medium";

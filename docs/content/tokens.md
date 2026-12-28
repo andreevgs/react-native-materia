@@ -17,8 +17,8 @@ Define a `createStyles` function outside the component that receives `Tokens` (a
 ```tsx
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
-import { useMateriaTokens, useMateriaColors } from "react-native-materia";
-import type { Tokens, MateriaScheme } from "react-native-materia/types";
+import { useMateriaTokens, useMateriaColors } from "@materia/react-native";
+import type { Tokens, MateriaScheme } from "@materia/react-native/types";
 
 export const Card = () => {
   const tokens = useMateriaTokens();

@@ -8,11 +8,11 @@ import {
   IconButton,
   useMateriaTokens,
   useMateriaColors,
-} from "react-native-materia";
+} from "@materia/react-native";
 import { useRouter } from "expo-router";
 import { ScreenWrapper } from "../components/ScreenWrapper";
 import { ScrollContent } from "../components/ScrollContent";
-import { Tokens } from "react-native-materia/types";
+import { Tokens } from "@materia/react-native/types";
 
 const SwitchDemo = () => {
   const router = useRouter();

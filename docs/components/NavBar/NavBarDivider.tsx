@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { View, StyleSheet } from "react-native";
-import { MateriaScheme } from "react-native-materia/types";
-import { useMateriaColors } from "react-native-materia";
+import { MateriaScheme } from "@materia/react-native/types";
+import { useMateriaColors } from "@materia/react-native";
 
 export const NavBarDivider = () => {
   const colors = useMateriaColors();

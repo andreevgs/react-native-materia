@@ -8,13 +8,13 @@ Bottom sheets are surfaces anchored to the bottom edge of the screen that displa
 
 ## Usage
 
-Import `BottomSheet` from `react-native-materia` and place it at the bottom of your screen layout:
+Import `BottomSheet` from `@materia/react-native` and place it at the bottom of your screen layout:
 
 ```tsx
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
-import { BottomSheet, useMateriaTokens } from "react-native-materia";
-import type { Tokens } from "react-native-materia/types";
+import { BottomSheet, useMateriaTokens } from "@materia/react-native";
+import type { Tokens } from "@materia/react-native/types";
 
 export const Example = () => {
   const tokens = useMateriaTokens();
@@ -69,7 +69,7 @@ Bottom sheets are available as an inline standard sheet and a modal overlay shee
 ```tsx
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { Button, ModalBottomSheet } from "react-native-materia";
+import { Button, ModalBottomSheet } from "@materia/react-native";
 
 export const ModalSheetExample = () => {
   const [visible, setVisible] = useState(false);

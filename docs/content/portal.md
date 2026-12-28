@@ -15,7 +15,7 @@ The system consists of three coordinated primitives. `PortalProvider` manages po
 To enable portals across your application, wrap your view hierarchy with `PortalProvider` and mount a `PortalHost` at the root of your layout, typically just inside your `MateriaProvider`:
 
 ```tsx
-import { MateriaProvider, PortalProvider, PortalHost } from "react-native-materia";
+import { MateriaProvider, PortalProvider, PortalHost } from "@materia/react-native";
 import { StatusBar } from "react-native";
 import { MainNavigation } from "./navigation";
 
@@ -49,8 +49,8 @@ import {
   MateriaText,
   useMateriaColors,
   useMateriaTokens,
-} from "react-native-materia";
-import type { Tokens, MateriaScheme } from "react-native-materia/types";
+} from "@materia/react-native";
+import type { Tokens, MateriaScheme } from "@materia/react-native/types";
 
 const SCRIM_OPACITY = 0.32;
 
@@ -113,7 +113,7 @@ Screen components can now render `CustomDialog` directly in their JSX tree witho
 ```tsx
 import { useState } from "react";
 import { View, StyleSheet } from "react-native";
-import { Button } from "react-native-materia";
+import { Button } from "@materia/react-native";
 import { CustomDialog } from "./CustomDialog";
 
 export const Screen = () => {
@@ -146,7 +146,7 @@ To target a custom host, specify matching names on `PortalHost` and `Portal`:
 
 ```tsx
 import { View, StyleSheet } from "react-native";
-import { Portal, PortalHost, MateriaText } from "react-native-materia";
+import { Portal, PortalHost, MateriaText } from "@materia/react-native";
 
 export const MultiHostDemo = () => {
   return (

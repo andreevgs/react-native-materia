@@ -1,7 +1,7 @@
 import { forwardRef, useMemo } from "react";
 import { Text, StyleSheet, TextProps } from "react-native";
-import { MateriaScheme, Tokens } from "react-native-materia/types";
-import { useMateriaColors, useMateriaTokens } from "react-native-materia";
+import { MateriaScheme, Tokens } from "@materia/react-native/types";
+import { useMateriaColors, useMateriaTokens } from "@materia/react-native";
 import { monospaceFont } from "@/const/typography";
 
 export const InlineCode = forwardRef<Text, TextProps>((props, ref) => {

@@ -1,11 +1,11 @@
 ---
 name: Write About Documentation
-description: Rules, stylistic guidelines, and patterns for creating documentation pages for the About section (guides, architecture, core concepts) in the react-native-materia library.
+description: Rules, stylistic guidelines, and patterns for creating documentation pages for the About section (guides, architecture, core concepts) in the @materia/react-native library.
 ---
 
 # Write About Documentation
 
-When tasked with writing or updating documentation for the **About** section (such as Getting Started, Provider, Theming, Tokens, Typography, Iconography, Portal, etc.) in `react-native-materia`, you MUST adhere to the custom architecture and stylistic guidelines established for this project.
+When tasked with writing or updating documentation for the **About** section (such as Getting Started, Provider, Theming, Tokens, Typography, Iconography, Portal, etc.) in `@materia/react-native`, you MUST adhere to the custom architecture and stylistic guidelines established for this project.
 
 ## 1. File Structure
 Documentation consists of two synchronized files per topic:

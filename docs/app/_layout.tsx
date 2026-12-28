@@ -5,8 +5,8 @@ import {
   PortalHost,
   PortalProvider,
   useMateriaColors,
-} from "react-native-materia";
-import { MateriaScheme } from "react-native-materia/types";
+} from "@materia/react-native";
+import { MateriaScheme } from "@materia/react-native/types";
 import { Slot } from "expo-router";
 import { useFonts } from "@expo-google-fonts/roboto/useFonts";
 import { Roboto_400Regular } from "@expo-google-fonts/roboto/400Regular";

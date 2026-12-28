@@ -1,6 +1,6 @@
 import React from "react";
 import Head from "expo-router/head";
-import { Button } from "react-native-materia";
+import { Button } from "@materia/react-native";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Figure } from "@/components/Figure";

@@ -11,11 +11,11 @@ import {
   Portal,
   useMateriaColors,
   useMateriaTokens,
-} from "react-native-materia";
+} from "@materia/react-native";
 import { NavBar } from "./NavBar";
 import { usePathname } from "expo-router";
 import { getScrimContainerStyle } from "./utils";
-import { MateriaScheme, Tokens } from "react-native-materia/types";
+import { MateriaScheme, Tokens } from "@materia/react-native/types";
 import { NAVBAR_DRAWER_WIDTH } from "./const";
 
 interface NavBarDrawerProps {

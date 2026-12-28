@@ -17,13 +17,13 @@ React Native Materia provides the `generateMateriaTypography` helper function to
 The generator accepts a `TypographyConfig` configuration object:
 
 ```tsx
-import { generateMateriaTypography } from "react-native-materia";
+import { generateMateriaTypography } from "@materia/react-native";
 import type {
   TypefaceStaticFonts,
   Typeface,
   TypographyConfig,
   MateriaTypography,
-} from "react-native-materia/types";
+} from "@materia/react-native/types";
 
 const brandStaticFonts: TypefaceStaticFonts = {
   fontFamilyRegular: "Poppins_400Regular",
@@ -82,7 +82,7 @@ Setting `fixVerticalRhythm: true` applies `includeFontPadding: false` on Android
 Pass your generated typography scale to the `typography` prop of `MateriaProvider`:
 
 ```tsx
-import { MateriaProvider } from "react-native-materia";
+import { MateriaProvider } from "@materia/react-native";
 import { customTypography } from "./typography";
 
 export default function App() {
@@ -105,7 +105,7 @@ You can consume your typography configuration in two primary ways:
 The simplest and recommended way to render styled text is through the `MateriaText` component. It accepts a `variant` prop matching any of the fifteen type scale names and applies the primary content color of the active theme.
 
 ```tsx
-import { MateriaText } from "react-native-materia";
+import { MateriaText } from "@materia/react-native";
 import { View } from "react-native";
 
 export const TypographyDemo = () => {
@@ -127,7 +127,7 @@ Detailed props and component behavior are covered in the [MateriaText Component 
 When building custom styled components, you can retrieve the active typography style map using `useMateriaTypography`.
 
 ```tsx
-import { useMateriaTypography } from "react-native-materia";
+import { useMateriaTypography } from "@materia/react-native";
 import { Text } from "react-native";
 
 export const CustomLabel = () => {

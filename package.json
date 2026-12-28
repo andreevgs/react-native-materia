@@ -1,10 +1,13 @@
 {
-  "name": "react-native-materia",
-  "version": "0.1.1",
+  "name": "@materia/react-native",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Lightweight and flexible React Native UI library implementing Material You (Material Design 3) specifications.",
   "author": "andreevgs (https://github.com/andreevgs)",
   "license": "MIT",
-  "homepage": "https://github.com/andreevgs/react-native-materia#readme",
+  "homepage": "https://rn.materiakit.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/andreevgs/react-native-materia.git"

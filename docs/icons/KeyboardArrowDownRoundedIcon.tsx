@@ -1,5 +1,5 @@
 import React from "react";
-import { MateriaIconProps } from "react-native-materia/types";
+import { MateriaIconProps } from "@materia/react-native/types";
 import Svg, { Path } from "react-native-svg";
 
 export const KeyboardArrowDownRoundedIcon = ({

@@ -1,4 +1,4 @@
-import { defaultMateriaIconography } from "react-native-materia";
+import { defaultMateriaIconography } from "@materia/react-native";
 import { GithubIcon } from "../icons/GithubIcon";
 import { LayersRoundedIcon } from "../icons/LayersRoundedIcon";
 import { WiFiRoundedIcon } from "@/icons/WiFiRoundedIcon";

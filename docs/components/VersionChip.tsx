@@ -1,4 +1,4 @@
-import { Chip } from "react-native-materia";
+import { Chip } from "@materia/react-native";
 import { StyleSheet, Text } from "react-native";
 import { monospaceFont } from "@/const/typography";
 
