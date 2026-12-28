@@ -4,7 +4,7 @@ import { monospaceFont } from "@/const/typography";
 
 export const VersionChip = () => (
   <Chip.Assist style={styles.versionChip}>
-    <Text style={styles.version}>v1.0.0</Text>
+    <Text style={styles.version}>v0.1.0</Text>
   </Chip.Assist>
 );
 
