@@ -1,11 +1,11 @@
 ---
 name: Write Component Documentation
-description: Rules and patterns for creating documentation pages for UI components in the @materia/react-native library.
+description: Rules and patterns for creating documentation pages for UI components in the @materiakit/react-native library.
 ---
 
 # Write Component Documentation
 
-When tasked with writing or updating documentation for a UI component in `@materia/react-native`, you MUST adhere to the custom architecture and stylistic guidelines established for this project.
+When tasked with writing or updating documentation for a UI component in `@materiakit/react-native`, you MUST adhere to the custom architecture and stylistic guidelines established for this project.
 
 ## 1. File Structure
 Documentation consists of two synchronized files per component:

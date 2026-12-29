@@ -20,7 +20,7 @@ To create a custom icon compatible with the Materia design system, create a comp
 
 ```tsx
 import Svg, { Path } from "react-native-svg";
-import type { MateriaIconProps } from "@materia/react-native/types";
+import type { MateriaIconProps } from "@materiakit/react-native/types";
 
 export const GithubIcon = ({ color, size, style }: MateriaIconProps) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" style={style}>
@@ -37,7 +37,7 @@ export const GithubIcon = ({ color, size, style }: MateriaIconProps) => (
 To register custom icons throughout your application, create a dictionary that combines `defaultMateriaIconography` with your custom icon components, and pass it to `MateriaProvider`.
 
 ```tsx
-import { defaultMateriaIconography, MateriaProvider } from "@materia/react-native";
+import { defaultMateriaIconography, MateriaProvider } from "@materiakit/react-native";
 import { GithubIcon } from "./icons/GithubIcon";
 
 export const icons = {
@@ -63,10 +63,10 @@ By default, TypeScript only knows about built-in icon names. To enable full type
 Create a file such as `types/icons.d.ts` and augment the `MateriaIconography` interface:
 
 ```typescript
-import "@materia/react-native";
-import type { MateriaIcon } from "@materia/react-native/types";
+import "@materiakit/react-native";
+import type { MateriaIcon } from "@materiakit/react-native/types";
 
-declare module "@materia/react-native/types" {
+declare module "@materiakit/react-native/types" {
   export interface MateriaIconography {
     "github": MateriaIcon;
   }
@@ -76,7 +76,7 @@ declare module "@materia/react-native/types" {
 Once declared, `"github"` is included in the `MateriaIconName` union. Your IDE will provide autocomplete hints whenever passing icon names to `source` in `Icon` or `icon` in `Button` and `IconButton`.
 
 ```tsx
-import { IconButton } from "@materia/react-native";
+import { IconButton } from "@materiakit/react-native";
 
 export const SocialButton = () => {
   return <IconButton icon="github" onPress={() => {}} />;

@@ -8,8 +8,8 @@ import {
   PortalHost,
   PortalProvider,
   useMateriaColors,
-} from "@materia/react-native";
-import { MateriaScheme } from "@materia/react-native/types";
+} from "@materiakit/react-native";
+import { MateriaScheme } from "@materiakit/react-native/types";
 
 const BOTTOM_FRAME_INSETS: EdgeInsets = {
   top: 0,

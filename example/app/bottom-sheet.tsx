@@ -9,10 +9,10 @@ import {
   useMateriaColors,
   MateriaText,
   useMateriaTokens,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 import { useRouter } from "expo-router";
 import { ScreenWrapper } from "../components/ScreenWrapper";
-import { Tokens } from "@materia/react-native/types";
+import { Tokens } from "@materiakit/react-native/types";
 
 const BottomSheetDemo = () => {
   const [modalVisible, setModalVisible] = useState(false);

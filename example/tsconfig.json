@@ -6,11 +6,11 @@
       "@/*": [
         "./*"
       ],
-      "@materia/react-native": [
+      "@materiakit/react-native": [
         "../src/index.ts",
         "../src/types/index.ts"
       ],
-      "@materia/react-native/types": [
+      "@materiakit/react-native/types": [
         "../src/types/index.ts"
       ],
       "react-native": [

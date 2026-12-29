@@ -1,6 +1,6 @@
 import React from "react";
 import Svg, { Path } from "react-native-svg";
-import { MateriaIconProps } from "@materia/react-native/types";
+import { MateriaIconProps } from "@materiakit/react-native/types";
 
 export const GithubIcon = ({ color, size, style }: MateriaIconProps) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" style={style}>

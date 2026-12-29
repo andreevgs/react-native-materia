@@ -1,8 +1,8 @@
 import { MAX_WIDTH_MOBILE } from "@/const/window";
 import { useMemo } from "react";
 import { View, StyleSheet, ViewStyle, useWindowDimensions } from "react-native";
-import { useMateriaTokens, PortalHost } from "@materia/react-native";
-import { Tokens } from "@materia/react-native/types";
+import { useMateriaTokens, PortalHost } from "@materiakit/react-native";
+import { Tokens } from "@materiakit/react-native/types";
 
 interface PageContainerProps {
   style?: ViewStyle;

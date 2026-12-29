@@ -6,10 +6,10 @@ Icons render vector symbols from the iconography registry or custom icon compone
 
 ## Usage
 
-Import the `Icon` component from `@materia/react-native` and provide a valid `source` prop:
+Import the `Icon` component from `@materiakit/react-native` and provide a valid `source` prop:
 
 ```tsx
-import { Icon } from "@materia/react-native";
+import { Icon } from "@materiakit/react-native";
 
 export const Example = () => <Icon source="check-rounded" />;
 ```
@@ -23,7 +23,7 @@ For consistent layout pacing across screens, access standard sizing tokens throu
 <!-- SLOT: DEMO_SIZES -->
 
 ```tsx
-import { Icon, useMateriaTokens } from "@materia/react-native";
+import { Icon, useMateriaTokens } from "@materiakit/react-native";
 
 export const IconSizing = () => {
   const tokens = useMateriaTokens();
@@ -46,7 +46,7 @@ Icons can be tinted using active theme colors or custom color values. When no co
 <!-- SLOT: DEMO_COLORS -->
 
 ```tsx
-import { Icon, useMateriaColors } from "@materia/react-native";
+import { Icon, useMateriaColors } from "@materiakit/react-native";
 
 export const IconColors = () => {
   const colors = useMateriaColors();
@@ -71,8 +71,8 @@ Always declare custom icon components as standalone components outside the paren
 
 ```tsx
 import Svg, { Path } from "react-native-svg";
-import { Icon, useMateriaColors } from "@materia/react-native";
-import type { MateriaIconProps } from "@materia/react-native/types";
+import { Icon, useMateriaColors } from "@materiakit/react-native";
+import type { MateriaIconProps } from "@materiakit/react-native/types";
 
 export const CustomBookmarkIcon = ({
   color,

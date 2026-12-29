@@ -5,11 +5,11 @@ import {
   List,
   MateriaText,
   useMateriaTokens,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 import { ScreenWrapper } from "../components/ScreenWrapper";
 import { ScrollContent } from "../components/ScrollContent";
-import { useMateriaColors } from "@materia/react-native";
-import { Tokens } from "@materia/react-native/types";
+import { useMateriaColors } from "@materiakit/react-native";
+import { Tokens } from "@materiakit/react-native/types";
 import { useMemo } from "react";
 
 const ComponentsScreen = () => {

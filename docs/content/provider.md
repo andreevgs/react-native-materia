@@ -16,7 +16,7 @@ Place `MateriaProvider` at the very root of your component tree, typically in `A
 
 ```tsx
 import { View, StyleSheet } from "react-native";
-import { MateriaProvider, Button, MateriaText } from "@materia/react-native";
+import { MateriaProvider, Button, MateriaText } from "@materiakit/react-native";
 
 export default function App() {
   return (
@@ -102,7 +102,7 @@ The React node hierarchy that will have access to the Materia design system cont
 Returns the active color scheme palette for the current mode and contrast level.
 
 ```tsx
-import { useMateriaColors } from "@materia/react-native";
+import { useMateriaColors } from "@materiakit/react-native";
 import { View, Text } from "react-native";
 
 export const CustomCard = () => {
@@ -126,7 +126,7 @@ export const CustomCard = () => {
 Provides access to design metrics including spacing, corner radii, elevation shadows, state layer opacities, and transition durations.
 
 ```tsx
-import { useMateriaTokens } from "@materia/react-native";
+import { useMateriaTokens } from "@materiakit/react-native";
 import { View } from "react-native";
 
 export const SpacedBox = () => {
@@ -148,7 +148,7 @@ export const SpacedBox = () => {
 Provides current color mode information and a boolean flag indicating whether dark mode is currently active.
 
 ```tsx
-import { useMateriaMode } from "@materia/react-native";
+import { useMateriaMode } from "@materiakit/react-native";
 import { Text } from "react-native";
 
 export const ThemeStatus = () => {
@@ -167,7 +167,7 @@ export const ThemeStatus = () => {
 Returns the active contrast level (`"standard"`, `"medium"`, or `"high"`).
 
 ```tsx
-import { useMateriaContrastLevel } from "@materia/react-native";
+import { useMateriaContrastLevel } from "@materiakit/react-native";
 import { Text } from "react-native";
 
 export const ContrastBadge = () => {
@@ -182,7 +182,7 @@ export const ContrastBadge = () => {
 Returns the active type scale configurations, including font families, sizes, weights, and line heights.
 
 ```tsx
-import { useMateriaTypography } from "@materia/react-native";
+import { useMateriaTypography } from "@materiakit/react-native";
 import { Text } from "react-native";
 
 export const CustomHeadline = () => {
@@ -197,7 +197,7 @@ export const CustomHeadline = () => {
 Returns the active icon registry, combining default icons with any custom icon overrides passed to `MateriaProvider`.
 
 ```tsx
-import { useMateriaIconography } from "@materia/react-native";
+import { useMateriaIconography } from "@materiakit/react-native";
 
 export const IconChecker = () => {
   const icons = useMateriaIconography();
@@ -212,7 +212,7 @@ export const IconChecker = () => {
 Returns the complete raw theme object containing light and dark schemes, core seed colors, and extended palettes.
 
 ```tsx
-import { useMateriaTheme } from "@materia/react-native";
+import { useMateriaTheme } from "@materiakit/react-native";
 import { Text } from "react-native";
 
 export const ThemeInspector = () => {

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { StyleSheet, View, ViewProps } from "react-native";
-import { useMateriaTokens } from "@materia/react-native";
-import { Tokens } from "@materia/react-native/types";
+import { useMateriaTokens } from "@materiakit/react-native";
+import { Tokens } from "@materiakit/react-native/types";
 
 export const RowWrap = ({ style, ...props }: ViewProps) => {
   const tokens = useMateriaTokens();

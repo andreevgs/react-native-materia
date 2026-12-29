@@ -6,11 +6,11 @@ Switches toggle the state of a single setting on or off. They provide a controll
 
 ## Usage
 
-Import `Switch` from `@materia/react-native` and provide `value` and `onValueChange`:
+Import `Switch` from `@materiakit/react-native` and provide `value` and `onValueChange`:
 
 ```tsx
 import { useState } from "react";
-import { Switch } from "@materia/react-native";
+import { Switch } from "@materiakit/react-native";
 
 export const Example = () => {
   const [checked, setChecked] = useState(false);
@@ -53,7 +53,7 @@ When embedding a switch inside a compound control such as a settings `List.Item`
 
 ```tsx
 import { useState } from "react";
-import { List, Switch, Icon } from "@materia/react-native";
+import { List, Switch, Icon } from "@materiakit/react-native";
 
 export const CompoundSwitchExample = () => {
   const [enabled, setEnabled] = useState(true);

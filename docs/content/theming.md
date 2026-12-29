@@ -15,8 +15,8 @@ Every theme encapsulates six complete color schemes spanning light and dark mode
 The easiest way to create a full Material Design 3 theme is with `generateMateriaTheme`. Pass any hex color as a seed color, and the utility will generate all light, dark, and contrast schemes along with five tonal palettes.
 
 ```tsx
-import { generateMateriaTheme, MateriaProvider } from "@materia/react-native";
-import type { MateriaTheme } from "@materia/react-native/types";
+import { generateMateriaTheme, MateriaProvider } from "@materiakit/react-native";
+import type { MateriaTheme } from "@materiakit/react-native/types";
 
 const appTheme: MateriaTheme = generateMateriaTheme("#00668B");
 
@@ -38,7 +38,7 @@ React Native Materia themes match the exact schema output by [Material Theme Bui
 While you can download a JSON file from Material Theme Builder, it is most convenient to save the exported object as a `theme.ts` or `theme.js` file typed with `MateriaTheme`. This gives you immediate compile-time type validation, avoids requiring `resolveJsonModule` in `tsconfig.json`, and allows clean static module imports.
 
 ```tsx
-import { MateriaProvider } from "@materia/react-native";
+import { MateriaProvider } from "@materiakit/react-native";
 import { theme } from "./theme";
 
 export default function App() {
@@ -63,8 +63,8 @@ To implement an in-app theme toggle, store the preference in your own applicatio
 ```tsx
 import { useState } from "react";
 import { View, StyleSheet } from "react-native";
-import { MateriaProvider, Button, MateriaText } from "@materia/react-native";
-import type { MateriaThemeMode } from "@materia/react-native/types";
+import { MateriaProvider, Button, MateriaText } from "@materiakit/react-native";
+import type { MateriaThemeMode } from "@materiakit/react-native/types";
 
 export default function App() {
   const [themeMode, setThemeMode] = useState<MateriaThemeMode>("system");
@@ -144,8 +144,8 @@ import {
   useMateriaColors,
   useMateriaMode,
   useMateriaTokens,
-} from "@materia/react-native";
-import type { MateriaScheme, Tokens } from "@materia/react-native/types";
+} from "@materiakit/react-native";
+import type { MateriaScheme, Tokens } from "@materiakit/react-native/types";
 
 export const CustomCard = () => {
   const colors = useMateriaColors();

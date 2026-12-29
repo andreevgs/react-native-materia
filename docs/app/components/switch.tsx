@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Head from "expo-router/head";
-import { Icon, List, Switch } from "@materia/react-native";
+import { Icon, List, Switch } from "@materiakit/react-native";
 import { StyleSheet } from "react-native";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";

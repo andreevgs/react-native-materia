@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { View, StyleSheet, ScrollView } from "react-native";
-import { useMateriaColors, useMateriaTokens } from "@materia/react-native";
-import { MateriaScheme, Tokens } from "@materia/react-native/types";
+import { useMateriaColors, useMateriaTokens } from "@materiakit/react-native";
+import { MateriaScheme, Tokens } from "@materiakit/react-native/types";
 
 interface PageContentProps {
   children: React.ReactNode;

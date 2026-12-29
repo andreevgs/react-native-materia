@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, View, ViewProps } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useMateriaColors } from "@materia/react-native";
+import { useMateriaColors } from "@materiakit/react-native";
 
 export interface ScreenWrapperProps extends ViewProps {
   withSafeArea?: boolean;

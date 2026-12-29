@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
-import { MateriaScheme } from "@materia/react-native/types";
-import { Icon, MateriaText, useMateriaColors } from "@materia/react-native";
+import { MateriaScheme } from "@materiakit/react-native/types";
+import { Icon, MateriaText, useMateriaColors } from "@materiakit/react-native";
 
 interface DeviceFrameTopProps {
   children: React.ReactNode;

@@ -6,13 +6,13 @@ Chips help people enter information, make selections, filter content, or trigger
 
 ## Usage
 
-Import `Chip` from `@materia/react-native`. You can render the unified `Chip` component with a `variant` prop (defaulting to `"assist"`), use dot-notation sub-components such as `Chip.Assist`, or import variant components like `AssistChip` directly. Wrap chips in a `View` with explicit alignment (see the Layout section below):
+Import `Chip` from `@materiakit/react-native`. You can render the unified `Chip` component with a `variant` prop (defaulting to `"assist"`), use dot-notation sub-components such as `Chip.Assist`, or import variant components like `AssistChip` directly. Wrap chips in a `View` with explicit alignment (see the Layout section below):
 
 ```tsx
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
-import { Chip, useMateriaTokens } from "@materia/react-native";
-import type { Tokens } from "@materia/react-native/types";
+import { Chip, useMateriaTokens } from "@materiakit/react-native";
+import type { Tokens } from "@materiakit/react-native/types";
 
 export const Example = () => {
   const tokens = useMateriaTokens();
@@ -71,7 +71,7 @@ Filter chips use descriptive labels to toggle filters over a collection. Setting
 ```tsx
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { Chip } from "@materia/react-native";
+import { Chip } from "@materiakit/react-native";
 
 export const FilterExample = () => {
   const [recent, setRecent] = useState(true);
@@ -114,7 +114,7 @@ Input chips represent discrete pieces of user-entered information such as contac
 ```tsx
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { Chip } from "@materia/react-native";
+import { Chip } from "@materiakit/react-native";
 
 export const InputExample = () => {
   const [tags, setTags] = useState(["React Native", "TypeScript"]);
@@ -177,8 +177,8 @@ When rendering a group of chips, wrap them in a `View` with row wrapping, start-
 ```tsx
 import { useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { Chip, useMateriaTokens } from "@materia/react-native";
-import type { Tokens } from "@materia/react-native/types";
+import { Chip, useMateriaTokens } from "@materiakit/react-native";
+import type { Tokens } from "@materiakit/react-native/types";
 
 const TOPICS = [
   "Design Systems",
@@ -465,7 +465,7 @@ type ChipVariant = "assist" | "filter" | "input" | "suggestion";
 
 ### BaseChipProps
 
-Internal base interface shared by every chip variant interface. Not exported directly from `@materia/react-native`.
+Internal base interface shared by every chip variant interface. Not exported directly from `@materiakit/react-native`.
 
 ```typescript
 interface BaseChipProps extends Omit<PressableProps, "style" | "children"> {

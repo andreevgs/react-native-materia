@@ -6,7 +6,7 @@ import {
   View,
   StyleSheet,
 } from "react-native";
-import { AppBar, IconButton } from "@materia/react-native";
+import { AppBar, IconButton } from "@materiakit/react-native";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Figure } from "@/components/Figure";

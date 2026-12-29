@@ -1,11 +1,11 @@
 ---
 name: Develop Components
-description: Architecture, file organization, decomposition patterns, and styling standards for developing UI components in @materia/react-native.
+description: Architecture, file organization, decomposition patterns, and styling standards for developing UI components in @materiakit/react-native.
 ---
 
-# Component Development Guide for @materia/react-native
+# Component Development Guide for @materiakit/react-native
 
-When implementing, refactoring, or extending UI components in `src/components/`, strictly follow the Material Design 3 (MD3) architecture and code decomposition conventions established in `@materia/react-native`.
+When implementing, refactoring, or extending UI components in `src/components/`, strictly follow the Material Design 3 (MD3) architecture and code decomposition conventions established in `@materiakit/react-native`.
 
 ---
 

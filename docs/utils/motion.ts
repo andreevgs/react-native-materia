@@ -1,5 +1,5 @@
 import { FadeInDown, Easing } from "react-native-reanimated";
-import { Tokens } from "@materia/react-native/types";
+import { Tokens } from "@materiakit/react-native/types";
 
 /**
  * Creates an entrance transition animation complying with Material Design 3 guidelines:

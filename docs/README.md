@@ -1,6 +1,6 @@
 # React Native Materia Docs
 
-This project serves as the official documentation website and interactive component showcase for the `@materia/react-native` library. Built with Expo, Expo Router, and React Native for Web, it provides cross-platform documentation with native Material Design 3 (Material You) styling.
+This project serves as the official documentation website and interactive component showcase for the `@materiakit/react-native` library. Built with Expo, Expo Router, and React Native for Web, it provides cross-platform documentation with native Material Design 3 (Material You) styling.
 
 ## Architecture
 

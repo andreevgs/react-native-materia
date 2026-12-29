@@ -7,8 +7,8 @@ import {
   Icon,
   useMateriaColors,
   useMateriaTokens,
-} from "@materia/react-native";
-import type { Tokens } from "@materia/react-native/types";
+} from "@materiakit/react-native";
+import type { Tokens } from "@materiakit/react-native/types";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Figure } from "@/components/Figure";

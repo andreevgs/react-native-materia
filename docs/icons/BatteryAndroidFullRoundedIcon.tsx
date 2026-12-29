@@ -1,5 +1,5 @@
 import Svg, { Path } from "react-native-svg";
-import { MateriaIconProps } from "@materia/react-native/types";
+import { MateriaIconProps } from "@materiakit/react-native/types";
 
 export const BatteryAndroidFullRoundedIcon = ({
   color,

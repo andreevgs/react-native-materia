@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
-import { Tokens } from "@materia/react-native/types";
+import { Tokens } from "@materiakit/react-native/types";
 import {
   MateriaText,
   MateriaTextProps,
   useMateriaTokens,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 
 export const NavBarSubheader = ({ style, ...props }: MateriaTextProps) => {
   const tokens = useMateriaTokens();

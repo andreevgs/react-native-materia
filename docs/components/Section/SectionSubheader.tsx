@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { MateriaText, MateriaTextProps } from "@materia/react-native";
+import { MateriaText, MateriaTextProps } from "@materiakit/react-native";
 import { Text as RNText } from "react-native";
 
 export const SectionSubheader = forwardRef<RNText, MateriaTextProps>(

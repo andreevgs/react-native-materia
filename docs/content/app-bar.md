@@ -6,10 +6,10 @@ App bars appear at the top of a screen to display navigation controls, screen ti
 
 ## Usage
 
-Import `AppBar` from `@materia/react-native` along with `IconButton` for navigation controls:
+Import `AppBar` from `@materiakit/react-native` along with `IconButton` for navigation controls:
 
 ```tsx
-import { AppBar, IconButton } from "@materia/react-native";
+import { AppBar, IconButton } from "@materiakit/react-native";
 
 export const Example = () => (
   <AppBar
@@ -82,7 +82,7 @@ In practice, bind `isScrolled` to the scroll position of your `ScrollView` or `F
 import { useState } from "react";
 import { View, ScrollView, StyleSheet } from "react-native";
 import type { NativeSyntheticEvent, NativeScrollEvent } from "react-native";
-import { AppBar, IconButton } from "@materia/react-native";
+import { AppBar, IconButton } from "@materiakit/react-native";
 
 export const ScrolledAppBarExample = () => {
   const [isScrolled, setIsScrolled] = useState(false);

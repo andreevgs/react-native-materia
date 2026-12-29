@@ -2,8 +2,8 @@
 
 React Native Materia is a React Native UI library built on the [Material Design 3 specification](https://m3.material.io/). It provides dynamic color schemes, design tokens, a fifteen-variant type scale, and UI-thread animated components for iOS, Android, and Web.
 
-[![npm version](https://img.shields.io/npm/v/@materia/react-native.svg)](https://www.npmjs.com/package/@materia/react-native)
-[![license](https://img.shields.io/npm/l/@materia/react-native.svg)](https://github.com/andreevgs/react-native-materia/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@materiakit/react-native.svg)](https://www.npmjs.com/package/@materiakit/react-native)
+[![license](https://img.shields.io/npm/l/@materiakit/react-native.svg)](https://github.com/andreevgs/react-native-materia/blob/main/LICENSE)
 [![documentation](https://img.shields.io/badge/docs-rn.materiakit.dev-6750A4)](https://rn.materiakit.dev)
 
 Live documentation and interactive component showcase: [rn.materiakit.dev](https://rn.materiakit.dev).
@@ -31,7 +31,7 @@ Live documentation and interactive component showcase: [rn.materiakit.dev](https
 Install the package:
 
 ```bash
-npm install @materia/react-native
+npm install @materiakit/react-native
 ```
 
 Install the required peer dependencies:
@@ -57,7 +57,7 @@ import {
   PortalProvider,
   PortalHost,
   Button,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 
 export default function App() {
   return (

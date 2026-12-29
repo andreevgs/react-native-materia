@@ -8,9 +8,9 @@ import {
   IconButton,
   useMateriaColors,
   useMateriaTokens,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 import { useRouter } from "expo-router";
-import { Tokens } from "@materia/react-native/types";
+import { Tokens } from "@materiakit/react-native/types";
 import { ScreenWrapper } from "../components/ScreenWrapper";
 import { ScrollContent } from "../components/ScrollContent";
 

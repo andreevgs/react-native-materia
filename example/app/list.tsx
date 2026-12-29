@@ -1,10 +1,10 @@
 import React, { useMemo } from "react";
 import { View, StyleSheet } from "react-native";
-import { Icon, List, AppBar, IconButton, useMateriaTokens } from "@materia/react-native";
+import { Icon, List, AppBar, IconButton, useMateriaTokens } from "@materiakit/react-native";
 import { useRouter } from "expo-router";
 import { ScreenWrapper } from "../components/ScreenWrapper";
 import { ScrollContent } from "../components/ScrollContent";
-import { Tokens } from "@materia/react-native/types";
+import { Tokens } from "@materiakit/react-native/types";
 
 const ListDemo = () => {
   const router = useRouter();

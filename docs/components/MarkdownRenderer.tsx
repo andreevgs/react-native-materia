@@ -2,7 +2,7 @@ import { Fragment, ReactNode, useMemo } from "react";
 import { View } from "react-native";
 import Animated from "react-native-reanimated";
 import { usePathname } from "expo-router";
-import { useMateriaTokens } from "@materia/react-native";
+import { useMateriaTokens } from "@materiakit/react-native";
 import { getMarkdownBlockSpacing } from "@/utils/md-parser";
 import { MarkdownBlock } from "@/types/md-parser";
 import { usePreparedMarkdown } from "@/hooks/usePreparedMarkdown";

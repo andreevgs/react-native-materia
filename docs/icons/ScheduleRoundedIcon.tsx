@@ -1,5 +1,5 @@
 import React from "react";
-import { MateriaIconProps } from "@materia/react-native/types";
+import { MateriaIconProps } from "@materiakit/react-native/types";
 import Svg, { Path } from "react-native-svg";
 
 export const ScheduleRoundedIcon = ({

@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from "react";
 import Head from "expo-router/head";
 import { View, StyleSheet } from "react-native";
-import { TextField, useMateriaTokens } from "@materia/react-native";
-import type { Tokens } from "@materia/react-native/types";
+import { TextField, useMateriaTokens } from "@materiakit/react-native";
+import type { Tokens } from "@materiakit/react-native/types";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Figure } from "@/components/Figure";

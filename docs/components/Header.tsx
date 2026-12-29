@@ -5,10 +5,10 @@ import {
   useMateriaColors,
   useMateriaMode,
   useMateriaTokens,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 import { useCallback, useMemo } from "react";
 import { View, StyleSheet, Pressable, useWindowDimensions } from "react-native";
-import { MateriaScheme, Tokens } from "@materia/react-native/types";
+import { MateriaScheme, Tokens } from "@materiakit/react-native/types";
 import { Link } from "expo-router";
 import { MAX_WIDTH_MOBILE } from "@/const/window";
 import { VersionChip } from "./VersionChip";

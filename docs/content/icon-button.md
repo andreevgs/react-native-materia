@@ -6,10 +6,10 @@ Icon buttons help people take supplementary actions with a single tap. They are 
 
 ## Usage
 
-Import the `IconButton` component from `@materia/react-native` and provide a valid `icon` name or component:
+Import the `IconButton` component from `@materiakit/react-native` and provide a valid `icon` name or component:
 
 ```tsx
-import { IconButton } from "@materia/react-native";
+import { IconButton } from "@materiakit/react-native";
 
 export const Example = () => (
   <IconButton

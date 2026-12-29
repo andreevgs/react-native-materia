@@ -6,7 +6,7 @@ TouchableRipple is a pressable surface primitive that renders interaction state 
 
 ## Usage
 
-Import `TouchableRipple` from `@materia/react-native` and wrap any content or surface component:
+Import `TouchableRipple` from `@materiakit/react-native` and wrap any content or surface component:
 
 ```tsx
 import { useMemo } from "react";
@@ -16,8 +16,8 @@ import {
   MateriaText,
   useMateriaColors,
   useMateriaTokens,
-} from "@materia/react-native";
-import type { MateriaScheme, Tokens } from "@materia/react-native/types";
+} from "@materiakit/react-native";
+import type { MateriaScheme, Tokens } from "@materiakit/react-native/types";
 
 export const Example = () => {
   const colors = useMateriaColors();
@@ -68,7 +68,7 @@ Setting `borderless` to `true` allows the ripple to expand outside the component
 
 ```tsx
 import { StyleSheet } from "react-native";
-import { TouchableRipple, Icon } from "@materia/react-native";
+import { TouchableRipple, Icon } from "@materiakit/react-native";
 
 const CIRCLE_SIZE = 48;
 
@@ -103,8 +103,8 @@ import {
   MateriaText,
   useMateriaColors,
   useMateriaTokens,
-} from "@materia/react-native";
-import type { MateriaScheme, Tokens } from "@materia/react-native/types";
+} from "@materiakit/react-native";
+import type { MateriaScheme, Tokens } from "@materiakit/react-native/types";
 
 export const ColoredRippleDemo = () => {
   const colors = useMateriaColors();

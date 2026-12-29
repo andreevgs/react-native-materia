@@ -6,10 +6,10 @@ Lists are continuous, vertical indexes of text or images. They present multiple 
 
 ## Usage
 
-Import the `List` component from `@materia/react-native` to build vertical lists. The `List.Item` sub-component is used to render individual rows:
+Import the `List` component from `@materiakit/react-native` to build vertical lists. The `List.Item` sub-component is used to render individual rows:
 
 ```tsx
-import { List } from "@materia/react-native";
+import { List } from "@materiakit/react-native";
 
 export const Example = () => (
   <List variant="segmented">

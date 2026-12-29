@@ -6,7 +6,7 @@ import {
   useMateriaColors,
   PortalProvider,
   PortalHost,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import * as SystemUI from "expo-system-ui";

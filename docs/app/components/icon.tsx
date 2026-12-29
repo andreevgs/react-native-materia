@@ -1,8 +1,8 @@
 import React from "react";
 import Head from "expo-router/head";
 import Svg, { Path } from "react-native-svg";
-import { Icon, useMateriaColors, useMateriaTokens } from "@materia/react-native";
-import type { MateriaIconProps } from "@materia/react-native/types";
+import { Icon, useMateriaColors, useMateriaTokens } from "@materiakit/react-native";
+import type { MateriaIconProps } from "@materiakit/react-native/types";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Figure } from "@/components/Figure";

@@ -1,5 +1,5 @@
 {
-  "name": "@materia/react-native",
+  "name": "@materiakit/react-native",
   "version": "0.1.0",
   "publishConfig": {
     "access": "public"

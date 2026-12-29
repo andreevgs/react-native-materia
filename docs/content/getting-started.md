@@ -7,15 +7,15 @@ React Native Materia is a UI component library for React Native implementing [Ma
 Install the package into your project using your package manager of choice:
 
 ```bash
-npm install @materia/react-native
+npm install @materiakit/react-native
 ```
 
 ```bash
-yarn add @materia/react-native
+yarn add @materiakit/react-native
 ```
 
 ```bash
-pnpm add @materia/react-native
+pnpm add @materiakit/react-native
 ```
 
 ## Peer Dependencies
@@ -50,7 +50,7 @@ import {
   MateriaProvider,
   PortalProvider,
   PortalHost,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 import { MainNavigation } from "./navigation";
 
 export default function App() {
@@ -77,7 +77,7 @@ You can now import and use any pre-built component across your application:
 
 ```tsx
 import { View, StyleSheet } from "react-native";
-import { Button } from "@materia/react-native";
+import { Button } from "@materiakit/react-native";
 
 export const Example = () => {
   return (

@@ -1,13 +1,13 @@
 import { Link, type Href, usePathname } from "expo-router";
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
-import { Tokens, MateriaScheme } from "@materia/react-native/types";
+import { Tokens, MateriaScheme } from "@materiakit/react-native/types";
 import {
   MateriaText,
   TouchableRipple,
   useMateriaTokens,
   useMateriaColors,
-} from "@materia/react-native";
+} from "@materiakit/react-native";
 
 interface NavBarItemProps {
   href: Href;
