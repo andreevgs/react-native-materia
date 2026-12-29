@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useMateriaColors, useMateriaMode } from "react-native-materia";
+import { useMateriaColors, useMateriaMode } from "@materia/react-native";
 
 export const useWebDocumentTheme = () => {
   const colors = useMateriaColors();

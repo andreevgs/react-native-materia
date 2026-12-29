@@ -1,7 +1,7 @@
-import "react-native-materia";
-import { MateriaIcon } from "react-native-materia/types";
+import "@materia/react-native";
+import { MateriaIcon } from "@materia/react-native/types";
 
-declare module "react-native-materia/types" {
+declare module "@materia/react-native/types" {
   export interface MateriaIconography {
     "github": MateriaIcon;
     "layers-rounded": MateriaIcon;

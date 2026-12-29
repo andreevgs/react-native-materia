@@ -6,10 +6,10 @@ Buttons express actions that users can take. They guide user interaction through
 
 ## Usage
 
-Import the `Button` component from `react-native-materia` and pass the label as children:
+Import the `Button` component from `@materia/react-native` and pass the label as children:
 
 ```tsx
-import { Button } from "react-native-materia";
+import { Button } from "@materia/react-native";
 
 export const Example = () => (
   <Button mode="filled" onPress={() => console.log("Pressed")}>

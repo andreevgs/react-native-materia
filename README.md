@@ -1,147 +1,108 @@
 # React Native Materia
 
-A customizable component library implementing the modern [Material Design 3](https://m3.material.io/) specification for React Native.
+React Native Materia is a React Native UI library built on the [Material Design 3 specification](https://m3.material.io/). It provides dynamic color schemes, design tokens, a fifteen-variant type scale, and UI-thread animated components for iOS, Android, and Web.
 
-[![npm version](https://img.shields.io/npm/v/react-native-materia.svg)](https://www.npmjs.com/package/react-native-materia)
-[![license](https://img.shields.io/npm/l/react-native-materia.svg)](https://github.com/andreevgs/react-native-materia/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/@materia/react-native.svg)](https://www.npmjs.com/package/@materia/react-native)
+[![license](https://img.shields.io/npm/l/@materia/react-native.svg)](https://github.com/andreevgs/react-native-materia/blob/main/LICENSE)
+[![documentation](https://img.shields.io/badge/docs-rn.materiakit.dev-6750A4)](https://rn.materiakit.dev)
+
+Live documentation and interactive component showcase: [rn.materiakit.dev](https://rn.materiakit.dev).
+
+<p align="center">
+  <a href="https://rn.materiakit.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/andreevgs/react-native-materia/main/.github/assets/preview-dark.jpg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/andreevgs/react-native-materia/main/.github/assets/preview-light.jpg" />
+      <img alt="React Native Materia component showcase" src="https://raw.githubusercontent.com/andreevgs/react-native-materia/main/.github/assets/preview-light.jpg" width="100%" />
+    </picture>
+  </a>
+</p>
 
 ## Overview
 
-React Native Materia is built around the modern Material Design 3 specification, treating color, shape, elevation, and motion as unified primitives. It provides faithful implementations of MD3 components with dynamic color schemes, tonal surfaces, and adaptive contrast levels.
-
-At the center of the library is `MateriaProvider`, an unopinionated runtime root that coordinates dynamic theming (`"light"`, `"dark"`, `"system"`), contrast levels (`"standard"`, `"medium"`, `"high"`), 8dp grid spacing tokens, fifteen typography variants, and global icon registries. Palettes can be generated programmatically from a seed color or imported directly from [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/).
-
-All animations and interactions run directly on the UI thread via `react-native-reanimated` and `react-native-gesture-handler` for smooth and consistent performance across iOS, Android, and Web. A built-in portal subsystem ensures floating elements like dialogs, menus, and bottom sheets render reliably above navigation hierarchies without context loss or layout clipping.
+- Material Design 3 tokens for color, shape, elevation, typography, 8dp grid spacing, and motion
+- Dynamic theming with `"light"`, `"dark"`, and `"system"` modes, three contrast levels, seed-color palette generation, and [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/) import support
+- UI-thread gestures, touch ripples, and state transitions built with `react-native-reanimated` and `react-native-gesture-handler`
+- Built-in portal subsystem for overlays and a typed vector iconography registry
+- Cross-platform support for iOS, Android, and Web
 
 ## Installation
 
-Install the package into your project using your package manager of choice:
+Install the package:
 
 ```bash
-npm install react-native-materia
+npm install @materia/react-native
 ```
 
+Install the required peer dependencies:
+
 ```bash
-yarn add react-native-materia
+npm install react-native-reanimated react-native-gesture-handler react-native-safe-area-context react-native-svg
 ```
 
-```bash
-pnpm add react-native-materia
-```
-
-### Peer Dependencies
-
-React Native Materia requires several peer dependencies for animations, gesture interactions, and vector iconography:
+If you are using Expo:
 
 ```bash
-npm install react-native-reanimated react-native-gesture-handler react-native-svg
-```
-
-```bash
-yarn add react-native-reanimated react-native-gesture-handler react-native-svg
-```
-
-```bash
-pnpm add react-native-reanimated react-native-gesture-handler react-native-svg
-```
-
-If you are using Expo, install matching dependency versions with:
-
-```bash
-npx expo install react-native-reanimated react-native-gesture-handler react-native-svg
+npx expo install react-native-reanimated react-native-gesture-handler react-native-safe-area-context react-native-svg
 ```
 
 ## Quick Start
 
-Wrap your application's root component with `MateriaProvider`. To support overlay components like modal dialogs and bottom sheets, also wrap your content with `PortalProvider` and render a root `PortalHost`:
+Wrap your root component with `SafeAreaProvider` and `MateriaProvider`. To support overlay components such as `ModalBottomSheet`, also wrap your content with `PortalProvider` and render a root `PortalHost`:
 
 ```tsx
-import React from "react";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import {
   MateriaProvider,
   PortalProvider,
   PortalHost,
-} from "react-native-materia";
-import { MainNavigation } from "./navigation";
+  Button,
+} from "@materia/react-native";
 
 export default function App() {
   return (
-    <MateriaProvider>
-      <PortalProvider>
-        <MainNavigation />
-        <PortalHost />
-      </PortalProvider>
-    </MateriaProvider>
+    <SafeAreaProvider>
+      <MateriaProvider>
+        <PortalProvider>
+          <Button mode="filled" icon="check-rounded" onPress={() => {}}>
+            Save Changes
+          </Button>
+          <PortalHost />
+        </PortalProvider>
+      </MateriaProvider>
+    </SafeAreaProvider>
   );
 }
 ```
 
-> **Note:** `MateriaProvider` automatically integrates `GestureHandlerRootView` with full-screen flex layout, so no separate gesture handler root wrapper is required.
+`MateriaProvider` wraps its children in `GestureHandlerRootView`, so no separate gesture handler root is required. Expo Router mounts `SafeAreaProvider` at the root automatically, so it can be omitted in Expo Router projects.
 
-### Using Components
+## Components
 
-You can now import and use any pre-built component across your application:
-
-```tsx
-import React from "react";
-import { View, StyleSheet } from "react-native";
-import { Button } from "react-native-materia";
-
-export const ExampleScreen = () => {
-  return (
-    <View style={styles.container}>
-      <Button
-        mode="filled"
-        icon="check-rounded"
-        onPress={() => console.log("Pressed")}
-      >
-        Save Changes
-      </Button>
-    </View>
-  );
-};
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});
-```
+| Component | Description | Reference |
+| --- | --- | --- |
+| `AppBar` | Top app bars across small, medium, large, and search variants | [Docs](https://rn.materiakit.dev/components/app-bar) |
+| `BottomSheet` | Standard and modal bottom sheets with gesture-driven snap points | [Docs](https://rn.materiakit.dev/components/bottom-sheet) |
+| `Button` | Actions across elevated, filled, tonal, outlined, and text modes | [Docs](https://rn.materiakit.dev/components/button) |
+| `Chip` | Assist, filter, input, and suggestion chips | [Docs](https://rn.materiakit.dev/components/chip) |
+| `Icon` | Vector icons backed by a typed icon registry | [Docs](https://rn.materiakit.dev/components/icon) |
+| `IconButton` | Compact icon-only actions with toggle and emphasis variants | [Docs](https://rn.materiakit.dev/components/icon-button) |
+| `List` | Standard and segmented list items with leading and trailing slots | [Docs](https://rn.materiakit.dev/components/list) |
+| `NavigationBar` | Bottom navigation bar for switching top-level destinations | [Docs](https://rn.materiakit.dev/components/navigation-bar) |
+| `Switch` | Binary toggle control with animated thumb and optional icons | [Docs](https://rn.materiakit.dev/components/switch) |
+| `Text` | `MateriaText` across all 15 MD3 typography roles | [Docs](https://rn.materiakit.dev/components/text) |
+| `TextField` | Filled and outlined text inputs with labels, icons, and error states | [Docs](https://rn.materiakit.dev/components/text-field) |
+| `TouchableRipple` | Press feedback with animated state layers and ripple effect | [Docs](https://rn.materiakit.dev/components/touchable-ripple) |
 
 ## Documentation
 
-Comprehensive interactive documentation, live component playgrounds, and architecture guides are available in the dedicated documentation app.
+API references, theming guides, and interactive component demos are available at [rn.materiakit.dev](https://rn.materiakit.dev).
 
-To launch the documentation app locally:
+To run the documentation workspace locally:
 
 ```bash
 npm run docs
 ```
-
-### Core Architecture
-
-- [Getting Started](docs/content/getting-started.md) — install dependencies and configure the root provider.
-- [Provider](docs/content/provider.md) — manage theme modes, contrast levels, and gesture roots.
-- [Theming](docs/content/theming.md) — seed color palettes and Material Theme Builder integration.
-- [Tokens](docs/content/tokens.md) — spacing, corner shapes, elevation shadows, and motion curves.
-- [Typography](docs/content/typography.md) — configure font families across the 15 MD3 type roles.
-- [Iconography](docs/content/iconography.md) — system icons, custom SVG packs, and icon styling.
-- [Portal](docs/content/portal.md) — render dialogs and sheets above navigation layers.
-
-### Components
-
-- [Button](docs/content/button.md) — actions across five emphasis levels.
-- [IconButton](docs/content/icon-button.md) — compact icon-only actions with ripple feedback.
-- [Icon](docs/content/icon.md) — scalable vector icons with automatic accessibility support.
-- [List](docs/content/list.md) — standard and segmented rows with content slots.
-
-## Design Guidelines
-
-While React Native Materia implements the tokens, components, and motion curves of the design system, creating an effective user experience requires adhering to the official [Material Design 3 Guidelines](https://m3.material.io/).
-
-Structural decisions regarding screen composition, visual hierarchy, choosing appropriate component variants (such as filled vs. outlined buttons, or modal bottom sheets vs. dialogs), and spatial layout should always be guided by the official specification.
 
 ## License
 

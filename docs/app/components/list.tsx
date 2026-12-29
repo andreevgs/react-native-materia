@@ -1,5 +1,5 @@
 import Head from "expo-router/head";
-import { List, Icon, Switch } from "react-native-materia";
+import { List, Icon, Switch } from "@materia/react-native";
 import { StyleSheet } from "react-native";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";

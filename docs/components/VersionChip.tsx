@@ -1,10 +1,10 @@
-import { Chip } from "react-native-materia";
+import { Chip } from "@materia/react-native";
 import { StyleSheet, Text } from "react-native";
 import { monospaceFont } from "@/const/typography";
 
 export const VersionChip = () => (
   <Chip.Assist style={styles.versionChip}>
-    <Text style={styles.version}>v1.0.0</Text>
+    <Text style={styles.version}>v0.1.0</Text>
   </Chip.Assist>
 );
 

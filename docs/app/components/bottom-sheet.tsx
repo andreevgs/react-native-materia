@@ -6,8 +6,8 @@ import {
   Button,
   ModalBottomSheet,
   useMateriaTokens,
-} from "react-native-materia";
-import type { Tokens } from "react-native-materia/types";
+} from "@materia/react-native";
+import type { Tokens } from "@materia/react-native/types";
 import { PageContent } from "@/components/Page/PageContent";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { Figure } from "@/components/Figure";

@@ -6,12 +6,12 @@ import {
   IconButton,
   useMateriaTokens,
   useMateriaColors,
-} from "react-native-materia";
+} from "@materia/react-native";
 import { useRouter } from "expo-router";
 import { ScreenWrapper } from "../components/ScreenWrapper";
 import { ComponentDemo } from "../components/ComponentDemo";
 import { useMemo } from "react";
-import { MateriaScheme, Tokens } from "react-native-materia/types";
+import { MateriaScheme, Tokens } from "@materia/react-native/types";
 
 const TouchableRippleDemo = () => {
   const router = useRouter();

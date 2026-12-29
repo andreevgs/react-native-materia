@@ -1,8 +1,8 @@
 import { Link, type LinkProps } from "expo-router";
 import { useMemo, useState } from "react";
 import { StyleSheet, Text } from "react-native";
-import { useMateriaColors } from "react-native-materia";
-import { MateriaScheme } from "react-native-materia/types";
+import { useMateriaColors } from "@materia/react-native";
+import { MateriaScheme } from "@materia/react-native/types";
 
 export const InlineLink = ({ style, children, ...props }: LinkProps) => {
   const colors = useMateriaColors();

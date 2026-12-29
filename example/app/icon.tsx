@@ -1,5 +1,5 @@
 import React from "react";
-import { Icon, AppBar, IconButton, useMateriaColors } from "react-native-materia";
+import { Icon, AppBar, IconButton, useMateriaColors } from "@materia/react-native";
 import { useRouter } from "expo-router";
 import { ScreenWrapper } from "../components/ScreenWrapper";
 import { ComponentDemo } from "../components/ComponentDemo";

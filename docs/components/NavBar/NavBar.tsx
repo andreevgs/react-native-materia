@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
-import { useMateriaTokens } from "react-native-materia";
-import { Tokens } from "react-native-materia/types";
+import { useMateriaTokens } from "@materia/react-native";
+import { Tokens } from "@materia/react-native/types";
 import { NavBarItem } from "./NavBarItem";
 import { NavBarDivider } from "./NavBarDivider";
 import { NavBarSubheader } from "./NavBarSubheader";

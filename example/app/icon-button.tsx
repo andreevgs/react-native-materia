@@ -1,10 +1,10 @@
 import React from "react";
-import { IconButton, AppBar } from "react-native-materia";
+import { IconButton, AppBar } from "@materia/react-native";
 import { useRouter } from "expo-router";
 import { ScreenWrapper } from "../components/ScreenWrapper";
 import { ComponentDemo } from "../components/ComponentDemo";
 import Svg, { Path } from "react-native-svg";
-import { MateriaIconProps } from "react-native-materia/types";
+import { MateriaIconProps } from "@materia/react-native/types";
 
 const CustomIcon = ({ color, size, style, ...props }: MateriaIconProps) => {
   return (

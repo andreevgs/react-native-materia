@@ -7,10 +7,10 @@ import {
   useMateriaColors,
   MateriaText,
   useMateriaTokens,
-} from "react-native-materia";
+} from "@materia/react-native";
 import { useRouter } from "expo-router";
 import { ScreenWrapper } from "../components/ScreenWrapper";
-import { MateriaScheme, Tokens } from "react-native-materia/types";
+import { MateriaScheme, Tokens } from "@materia/react-native/types";
 
 const NavigationBarDemo = () => {
   const colors = useMateriaColors();

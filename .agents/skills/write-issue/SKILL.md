@@ -1,11 +1,11 @@
 ---
 name: Write Issue
-description: Rules, label selection, and templates for drafting GitHub issues of any type (bug, feature, enhancement, documentation, refactoring, task, etc.) in English for the react-native-materia library.
+description: Rules, label selection, and templates for drafting GitHub issues of any type (bug, feature, enhancement, documentation, refactoring, task, etc.) in English for the @materia/react-native library.
 ---
 
 # Write Issue
 
-When asked to draft a GitHub issue for `react-native-materia`, write it in **English**, select the appropriate repository label(s), phrase items as clear requirements (even when summarizing already completed work), and output the result directly in chat.
+When asked to draft a GitHub issue for `@materia/react-native`, write it in **English**, select the appropriate repository label(s), phrase items as clear requirements (even when summarizing already completed work), and output the result directly in chat.
 
 ## 1. General Rules
 

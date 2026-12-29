@@ -8,8 +8,8 @@ import {
   StyleProp,
   ViewStyle,
 } from "react-native";
-import { useMateriaColors, useMateriaTokens } from "react-native-materia";
-import { MateriaScheme, Tokens } from "react-native-materia/types";
+import { useMateriaColors, useMateriaTokens } from "@materia/react-native";
+import { MateriaScheme, Tokens } from "@materia/react-native/types";
 
 interface FigureProps extends ViewProps {
   contentContainerStyle?: StyleProp<ViewStyle>;

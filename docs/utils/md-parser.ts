@@ -6,7 +6,7 @@ import {
   MarkdownBlockItem,
   ParsedMarkdownDocument,
 } from "@/types/md-parser";
-import { Tokens } from "react-native-materia/types";
+import { Tokens } from "@materia/react-native/types";
 
 const MARKDOWN_CODE_BLOCK_REGEX = /```.*?\n([\s\S]*?)```/g;
 const CODE_BLOCK_PLACEHOLDER_REGEX = /^<!-- CODE_BLOCK_(\d+) -->$/;

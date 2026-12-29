@@ -6,11 +6,11 @@ Text fields let users enter and edit text. They typically appear in forms and di
 
 ## Usage
 
-Import `TextField` from `react-native-materia`. Control input state using `value` and `onChangeText`:
+Import `TextField` from `@materia/react-native`. Control input state using `value` and `onChangeText`:
 
 ```tsx
 import { useState } from "react";
-import { TextField } from "react-native-materia";
+import { TextField } from "@materia/react-native";
 
 export const Example = () => {
   const [text, setText] = useState("");

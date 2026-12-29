@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { View, StyleSheet, ScrollView, Text, TextStyle } from "react-native";
-import { useMateriaColors, useMateriaTokens } from "react-native-materia";
-import { MateriaScheme, Tokens } from "react-native-materia/types";
+import { useMateriaColors, useMateriaTokens } from "@materia/react-native";
+import { MateriaScheme, Tokens } from "@materia/react-native/types";
 import { tokenizeCode } from "@/utils/tokenizer";
 import { CodeSnippetToken } from "@/types/tokenizer";
 import { monospaceFont } from "@/const/typography";

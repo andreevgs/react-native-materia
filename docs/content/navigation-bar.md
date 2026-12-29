@@ -6,12 +6,12 @@ Navigation bars provide switching between primary destinations in an application
 
 ## Usage
 
-Import `NavigationBar` from `react-native-materia` and pass an array of `routes`, the controlled `selectedIndex`, and an `onTabPress` callback:
+Import `NavigationBar` from `@materia/react-native` and pass an array of `routes`, the controlled `selectedIndex`, and an `onTabPress` callback:
 
 ```tsx
 import { useState } from "react";
-import { NavigationBar } from "react-native-materia";
-import type { NavigationRoute } from "react-native-materia";
+import { NavigationBar } from "@materia/react-native";
+import type { NavigationRoute } from "@materia/react-native";
 
 const routes: NavigationRoute[] = [
   {
@@ -59,8 +59,8 @@ Each route accepts both `icon` and `activeIcon`. Supplying `activeIcon` lets a d
 
 ```tsx
 import { useState } from "react";
-import { NavigationBar } from "react-native-materia";
-import type { NavigationRoute } from "react-native-materia";
+import { NavigationBar } from "@materia/react-native";
+import type { NavigationRoute } from "@materia/react-native";
 
 const routes: NavigationRoute[] = [
   {
@@ -103,8 +103,8 @@ export const IconVariationExample = () => {
 
 ```tsx
 import { useState } from "react";
-import { NavigationBar } from "react-native-materia";
-import type { NavigationRoute } from "react-native-materia";
+import { NavigationBar } from "@materia/react-native";
+import type { NavigationRoute } from "@materia/react-native";
 
 const routes: NavigationRoute[] = [
   {
@@ -159,9 +159,9 @@ Both `icon` and `activeIcon` accept any `IconSource`, including custom React com
 ```tsx
 import { useState } from "react";
 import Svg, { Path } from "react-native-svg";
-import { NavigationBar } from "react-native-materia";
-import type { NavigationRoute } from "react-native-materia";
-import type { MateriaIconProps } from "react-native-materia/types";
+import { NavigationBar } from "@materia/react-native";
+import type { NavigationRoute } from "@materia/react-native";
+import type { MateriaIconProps } from "@materia/react-native/types";
 
 const CustomBookmarkOutlineIcon = ({
   color,
