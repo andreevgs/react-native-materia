@@ -96,13 +96,16 @@ export const NavBarDrawer = ({ open, onClose }: NavBarDrawerProps) => {
     <Portal hostName="docs-drawer">
       <Animated.View
         style={[
-          styles.container,
+          StyleSheet.absoluteFill,
           scrimContainerStyle,
           scrimContainerAnimatedStyle,
         ]}
         pointerEvents={open ? "auto" : "none"}
       >
-        <Pressable style={styles.scrim} onPress={onClose} />
+        <Pressable
+          style={[StyleSheet.absoluteFill, styles.scrim]}
+          onPress={onClose}
+        />
       </Animated.View>
 
       <Animated.View
@@ -124,11 +127,7 @@ export const NavBarDrawer = ({ open, onClose }: NavBarDrawerProps) => {
 
 const createStyle = (tokens: Tokens, colors: MateriaScheme) =>
   StyleSheet.create({
-    container: {
-      ...StyleSheet.absoluteFillObject,
-    },
     scrim: {
-      ...StyleSheet.absoluteFillObject,
       cursor: "auto",
     },
     drawer: {

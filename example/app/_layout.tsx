@@ -24,7 +24,11 @@ const RootLayout = () => {
 const App = () => {
   return (
     <SafeAreaProvider>
-      <KeyboardProvider>
+      <KeyboardProvider
+        navigationBarTranslucent
+        statusBarTranslucent
+        preserveEdgeToEdge
+      >
         <MateriaProvider mode="light">
           <PortalProvider>
             <RootLayout />
