@@ -1,5 +1,6 @@
 import React, { memo } from "react";
 import { StyleSheet, View } from "react-native";
+import { absoluteFillStyle } from "../../core/const";
 import { RippleHostProps } from "./types";
 import { StateLayer } from "./StateLayer";
 import { RippleOverlay } from "./RippleOverlay";
@@ -46,7 +47,7 @@ export const RippleHost = memo(
 
 const styles = StyleSheet.create({
   host: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFillStyle,
   },
   clipping: {
     overflow: "hidden",
