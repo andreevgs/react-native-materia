@@ -13,6 +13,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { Portal, useMateriaColors, useMateriaTokens } from "../../core";
+import { absoluteFillStyle } from "../../core/const";
 import { BottomSheetCore } from "./BottomSheetCore";
 import {
   BOTTOM_SHEET_SCRIM_DEFAULT_ACCESSIBILITY_LABEL,
@@ -123,10 +124,10 @@ export const ModalBottomSheet = ({
 
 const styles = StyleSheet.create({
   container: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFillStyle,
     zIndex: 1,
   },
   scrim: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFillStyle,
   },
 });

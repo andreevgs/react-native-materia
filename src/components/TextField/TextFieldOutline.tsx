@@ -6,6 +6,7 @@ import Animated, {
   interpolateColor,
 } from "react-native-reanimated";
 import { useMateriaTokens } from "../../core";
+import { absoluteFillStyle } from "../../core/const";
 import { Tokens } from "../../core/theme/types";
 import { TextFieldOutlineProps } from "./types";
 import {
@@ -113,7 +114,7 @@ export const TextFieldOutline = ({
 const createStyles = (tokens: Tokens) =>
   StyleSheet.create({
     container: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFillStyle,
       flexDirection: "row",
     },
     left: {

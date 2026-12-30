@@ -51,7 +51,7 @@ export const AppBar = ({
     return {
       backgroundColor,
     };
-  }, [colors, progress]);
+  });
 
   const styles = useMemo(() => createStyles(tokens, insets), [tokens, insets]);
 

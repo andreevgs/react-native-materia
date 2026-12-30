@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { View, StyleSheet } from "react-native";
 
 import { useMateriaColors, useMateriaTokens } from "../../core";
+import { absoluteFillStyle } from "../../core/const";
 import { Tokens } from "../../core/theme/types";
 import { RippleHost } from "../TouchableRipple/RippleHost";
 import { useRipple } from "../TouchableRipple/useRipple";
@@ -227,7 +228,7 @@ const createStyles = (tokens: Tokens) =>
       borderRadius: tokens.shape.small,
     },
     borderOverlay: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFillStyle,
       borderRadius: tokens.shape.small,
       borderStyle: "solid",
     },

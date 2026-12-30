@@ -8,6 +8,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { NavigationBarItemProps } from "./types";
 import { useMateriaColors, useMateriaTokens } from "../../core";
+import { absoluteFillStyle } from "../../core/const";
 import { Icon } from "../Icon";
 import { useRipple } from "../TouchableRipple/useRipple";
 import { RippleHost } from "../TouchableRipple/RippleHost";
@@ -41,7 +42,7 @@ export const NavigationBarItem = React.memo(
         transform: [{ scaleX: activeProgress.value }],
         backgroundColor: colors.secondaryContainer,
       };
-    }, [colors, activeProgress]);
+    });
 
     const iconColor = isActive
       ? colors.onSecondaryContainer
@@ -120,7 +121,7 @@ const createStyles = (tokens: Tokens) =>
       alignItems: "center",
     },
     indicator: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFillStyle,
       borderRadius: tokens.shape.full,
       zIndex: 0,
     },
